@@ -1,0 +1,11 @@
+# Sistemski fajlovi
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editori
+.vscode/
+.idea/
+
+# Logovi
+*.log
