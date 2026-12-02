@@ -1,10 +1,6 @@
 <?php
 $naslovStranice = $naslovStranice ?? 'SkoroDzabe';
-$putanjaDoKorijena = '';
-
-if (realpath(dirname($_SERVER['SCRIPT_FILENAME'])) === realpath(__DIR__ . '/../biznis')) {
-    $putanjaDoKorijena = '../';
-}
+$putanjaDoKorijena = $putanjaDoKorijena ?? '';
 ?>
 <!DOCTYPE html>
 <html lang="sr-Latn">
