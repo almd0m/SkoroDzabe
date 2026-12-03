@@ -1,0 +1,81 @@
+/* Stil liste ponuda (Jovan). Koristi samo promjenljive iz style.css. */
+
+.ponudeStranica {
+    padding: var(--razmak-veliki) 0 3rem;
+}
+
+.ponudeStranica h1 {
+    margin-bottom: 0;
+    color: var(--boja-crvena-tamna);
+}
+
+.alatiPonuda {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: var(--razmak-srednji);
+    margin: var(--razmak-veliki) 0;
+}
+
+/* Kartica je kolona, da bi dugme moglo stati na dno. */
+.ponudeStranica .kartica {
+    display: flex;
+    flex-direction: column;
+    gap: var(--razmak-mali);
+}
+
+.ponudeStranica .kartica h2,
+.ponudeStranica .kartica p {
+    margin: 0;
+}
+
+.ponudeStranica .kartica h2 {
+    color: var(--boja-crvena-tamna);
+}
+
+.kesaPodaci {
+    font-size: 0.9rem;
+}
+
+.ponudeStranica .cijena del {
+    margin-right: var(--razmak-mali);
+}
+
+/* Cifre iste širine, da se tekst ne pomjera svake sekunde. */
+.odbrojavanje {
+    font-weight: 600;
+    color: var(--boja-crvena);
+    font-variant-numeric: tabular-nums;
+}
+
+.ranaPonuda {
+    align-self: flex-start;
+    padding: 0.2rem var(--razmak-mali);
+    border-radius: var(--zaobljenje);
+    background-color: var(--boja-zuta);
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Dugme ide na dno kartice, pa su dugmad u istom redu bez obzira na dužinu opisa. */
+.ponudeStranica .kartica .dugme {
+    margin-top: auto;
+    width: 100%;
+}
+
+@media (max-width: 900px) {
+    .ponudeStranica .kartice {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .alatiPonuda {
+        grid-template-columns: 1fr;
+    }
+
+    /* Ponavljamo jednu kolonu: pravilo iznad je jače od onog u style.css. */
+    .ponudeStranica .kartice {
+        grid-template-columns: 1fr;
+    }
+}
