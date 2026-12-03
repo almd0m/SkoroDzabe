@@ -1,6 +1,7 @@
 <?php
 $naslovStranice = $naslovStranice ?? 'SkoroDzabe';
 $putanjaDoKorijena = $putanjaDoKorijena ?? '';
+$dodatniCss = $dodatniCss ?? '';
 ?>
 <!DOCTYPE html>
 <html lang="sr-Latn">
@@ -9,6 +10,9 @@ $putanjaDoKorijena = $putanjaDoKorijena ?? '';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($naslovStranice, ENT_QUOTES, 'UTF-8') ?></title>
     <link rel="stylesheet" href="<?= $putanjaDoKorijena ?>css/style.css">
+<?php if ($dodatniCss !== ''): ?>
+    <link rel="stylesheet" href="<?= $putanjaDoKorijena ?>css/<?= htmlspecialchars($dodatniCss, ENT_QUOTES, 'UTF-8') ?>">
+<?php endif; ?>
 </head>
 <body>
 <header>
