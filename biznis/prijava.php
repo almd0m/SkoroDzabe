@@ -27,6 +27,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         // password_verify poredi upisanu lozinku sa hash-om iz baze.
         if ($biznis !== null && password_verify($lozinka, $biznis['lozinka_hash'])) {
+            // Nakon prijave dobijamo novi ID sesije, da stari ID (ako ga je neko podmetnuo) ne postane prijavljen.
+            session_regenerate_id(true);
             $_SESSION['biznis_id'] = (int) $biznis['id'];
             header('Location: panel.php');
             exit;
@@ -39,9 +41,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $naslovStranice = 'Prijava za biznise – SkoroDzabe';
 $putanjaDoKorijena = '../';
+$dodatniCss = 'biznis.css';
 require __DIR__ . '/../includes/header.php';
 ?>
-<link rel="stylesheet" href="../css/biznis.css">
 <main class="sadrzaj biznisStranica">
     <h1>Prijava za biznise</h1>
     <p>Pekare, restorani i kafići se ovdje prijavljuju da objave kese i potvrde preuzimanje.</p>

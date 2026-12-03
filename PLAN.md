@@ -290,10 +290,10 @@ Redosljed spajanja: (1) Almedin struktura/baza → (2) Jovana CSS/header/footer 
 - [x] `rezervacija.php` (prikaz po kodu i telefonu, otkazivanje)
 
 ### Lazar
-- [ ] `biznis/prijava.php`, `biznis/odjava.php` (sesija, `password_verify`)
-- [ ] `biznis/nova-kesa.php` + `js/biznis.js` (forma i validacija)
-- [ ] `biznis/panel.php` (moje kese, rezervacije, potvrda koda)
-- [ ] `includes/nedolasci.php`
+- [x] `biznis/prijava.php`, `biznis/odjava.php` (sesija, `password_verify`)
+- [x] `biznis/nova-kesa.php` + `js/biznis.js` (forma i validacija)
+- [x] `biznis/panel.php` (moje kese, rezervacije, potvrda koda)
+- [x] `includes/nedolasci.php`
 
 ---
 
