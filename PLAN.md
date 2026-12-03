@@ -285,9 +285,9 @@ Redosljed spajanja: (1) Almedin struktura/baza → (2) Jovana CSS/header/footer 
 - [ ] `css/ponude.css`
 
 ### Monika
-- [ ] Forma za rezervaciju + `js/rezervacija.js` (validacija imena i telefona)
-- [ ] `rezervisi.php` (blokada, pravilo 15 minuta, posljednja kesa, kod)
-- [ ] `rezervacija.php` (prikaz po kodu i telefonu, otkazivanje)
+- [x] Forma za rezervaciju + `js/rezervacija.js` (validacija imena i telefona)
+- [x] `rezervisi.php` (blokada, pravilo 15 minuta, posljednja kesa, kod)
+- [x] `rezervacija.php` (prikaz po kodu i telefonu, otkazivanje)
 
 ### Lazar
 - [ ] `biznis/prijava.php`, `biznis/odjava.php` (sesija, `password_verify`)
