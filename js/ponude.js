@@ -3,6 +3,12 @@ const filterGrad = document.getElementById('filterGrad');
 const sortiranje = document.getElementById('sortiranje');
 const listaKesa = document.getElementById('listaKesa');
 
+// Prvih 15 minuta od objave kesu mogu rezervisati samo vjerni kupci.
+const MINUTA_RANE_PONUDE = 15;
+
+// Elementi prikazanih kartica koji se osvježavaju svake sekunde, sa svojim vremenima.
+let odbrojavanja = [];
+
 function formatirajCijenu(broj) {
     return broj.toFixed(2).replace('.', ',') + ' €';
 }
@@ -17,6 +23,18 @@ function dvijeCifre(broj) {
 function formatirajVrijeme(tekst) {
     const datum = new Date(tekst);
     return dvijeCifre(datum.getHours()) + ':' + dvijeCifre(datum.getMinutes());
+}
+
+function formatirajPreostalo(milisekunde) {
+    const ukupnoSekundi = Math.floor(milisekunde / 1000);
+    const sati = Math.floor(ukupnoSekundi / 3600);
+    const minuti = Math.floor((ukupnoSekundi % 3600) / 60);
+    const sekunde = ukupnoSekundi % 60;
+
+    if (sati > 0) {
+        return sati + ' h ' + dvijeCifre(minuti) + ' min ' + dvijeCifre(sekunde) + ' s';
+    }
+    return minuti + ' min ' + dvijeCifre(sekunde) + ' s';
 }
 
 function nazivTipa(tip) {
@@ -76,6 +94,8 @@ function napraviKarticu(kesa) {
     preuzimanje.textContent = 'Preuzimanje: ' + formatirajVrijeme(kesa.preuzimanjeOd) +
         ' – ' + formatirajVrijeme(kesa.preuzimanjeDo);
 
+    const tekstOdbrojavanja = document.createElement('p');
+
     const kolicina = document.createElement('p');
     kolicina.textContent = 'Slobodnih kesa: ' + kesa.kolicina;
 
@@ -84,8 +104,56 @@ function napraviKarticu(kesa) {
     dugme.href = 'rezervisi.php?kesa_id=' + kesa.id;
     dugme.textContent = 'Rezerviši';
 
-    kartica.append(naziv, tip, mjesto, opis, cijena, preuzimanje, kolicina, dugme);
+    kartica.append(naziv, tip, mjesto, opis, cijena, preuzimanje, tekstOdbrojavanja, kolicina, dugme);
+
+    const krajRanePonude = new Date(new Date(kesa.kreirano).getTime() + MINUTA_RANE_PONUDE * 60 * 1000);
+
+    // Oznaku dobija samo kesa kojoj rana ponuda još traje.
+    let oznakaRane = null;
+    if (krajRanePonude.getTime() > new Date().getTime()) {
+        oznakaRane = document.createElement('p');
+        oznakaRane.className = 'ranaPonuda';
+        naziv.after(oznakaRane);
+    }
+
+    odbrojavanja.push({
+        tekstOdbrojavanja: tekstOdbrojavanja,
+        oznakaRane: oznakaRane,
+        dugme: dugme,
+        krajPreuzimanja: new Date(kesa.preuzimanjeDo),
+        krajRanePonude: krajRanePonude
+    });
+
     return kartica;
+}
+
+function osvjeziOdbrojavanja() {
+    const sada = new Date().getTime();
+
+    for (const stavka of odbrojavanja) {
+        const doKrajaPreuzimanja = stavka.krajPreuzimanja.getTime() - sada;
+
+        if (doKrajaPreuzimanja > 0) {
+            stavka.tekstOdbrojavanja.textContent = 'Do kraja preuzimanja: ' +
+                formatirajPreostalo(doKrajaPreuzimanja);
+        } else {
+            stavka.tekstOdbrojavanja.textContent = 'Vrijeme za preuzimanje je isteklo';
+            stavka.dugme.remove();
+        }
+
+        if (stavka.oznakaRane !== null) {
+            const doKrajaRane = stavka.krajRanePonude.getTime() - sada;
+
+            if (doKrajaRane > 0) {
+                stavka.oznakaRane.textContent = 'Rana ponuda za vjerne kupce još ' +
+                    formatirajPreostalo(doKrajaRane);
+            } else {
+                // Rana ponuda je prošla: kesa je od sada otvorena za sve kupce.
+                stavka.oznakaRane.remove();
+                stavka.oznakaRane = null;
+            }
+        }
+    }
 }
 
 function prikaziKese() {
@@ -113,6 +181,7 @@ function prikaziKese() {
     }
 
     listaKesa.textContent = '';
+    odbrojavanja = [];
 
     if (izabrane.length === 0) {
         const poruka = document.createElement('p');
@@ -124,6 +193,8 @@ function prikaziKese() {
     for (const kesa of izabrane) {
         listaKesa.append(napraviKarticu(kesa));
     }
+
+    osvjeziOdbrojavanja();
 }
 
 pretraga.addEventListener('input', prikaziKese);
@@ -132,3 +203,6 @@ sortiranje.addEventListener('input', prikaziKese);
 
 napuniGradove();
 prikaziKese();
+
+// Jedan interval za cijelu stranicu; kartice se ne prave ponovo, mijenja se samo tekst.
+setInterval(osvjeziOdbrojavanja, 1000);
