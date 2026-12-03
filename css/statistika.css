@@ -1,0 +1,60 @@
+/* Stil statistike (Almedin). Koristi samo promjenljive iz style.css. */
+
+.statistika {
+    padding: 4rem 0;
+    background: var(--boja-zuta);
+}
+
+.statistika h1 {
+    margin: 0;
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: var(--boja-crvena-tamna);
+}
+
+.statistikaUvod {
+    max-width: 45ch;
+    margin: var(--razmak-srednji) 0 3rem;
+    font-size: 1.25rem;
+}
+
+.statistika .kartica {
+    border: none;
+    border-top: 8px solid var(--boja-crvena);
+    box-shadow: 6px 7px 0 var(--boja-sjenke);
+    text-align: center;
+}
+
+.brojka {
+    margin: 0;
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.05em;
+    color: var(--boja-crvena-tamna);
+    white-space: nowrap;
+}
+
+.opisBrojke {
+    margin: var(--razmak-mali) 0 0;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+/* Iznos u eurima ne smije da se prelomi, pa na užim ekranima tri kolone nemaju dovoljno mjesta. */
+@media (max-width: 800px) {
+    .statistika .kartice {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .statistika {
+        padding: 2rem 0;
+    }
+
+    .statistikaUvod {
+        margin-bottom: 2rem;
+    }
+}
