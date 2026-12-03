@@ -104,7 +104,7 @@ function napraviKarticu(kesa) {
 
     const dugme = document.createElement('a');
     dugme.className = 'dugme';
-    dugme.href = 'rezervisi.php?kesa_id=' + kesa.id;
+    dugme.href = 'rezervisi.php?kesa=' + kesa.id;
     dugme.textContent = 'Rezerviši';
 
     kartica.append(naziv, tip, mjesto, opis, cijena, preuzimanje, tekstOdbrojavanja, kolicina, dugme);
