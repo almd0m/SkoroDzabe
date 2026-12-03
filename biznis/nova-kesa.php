@@ -81,9 +81,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $naslovStranice = 'Nova kesa – SkoroDzabe';
 $putanjaDoKorijena = '../';
+$dodatniCss = 'biznis.css';
 require __DIR__ . '/../includes/header.php';
 ?>
-<link rel="stylesheet" href="../css/biznis.css">
 <main class="sadrzaj biznisStranica">
     <p><a href="panel.php">&larr; Nazad na panel</a></p>
     <h1>Objavi novu kesu</h1>

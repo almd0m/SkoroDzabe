@@ -9,7 +9,7 @@ if (!isset($_SESSION['biznis_id'])) {
 }
 
 // Prvo obradimo nedolaske, da isteklo preuzimanje ne ostane prikazano kao aktivno.
-require __DIR__ . '/../includes/nedolasci.php';
+require_once __DIR__ . '/../includes/nedolasci.php';
 
 $biznisId = (int) $_SESSION['biznis_id'];
 $greska = '';
@@ -141,9 +141,9 @@ $sada = new DateTimeImmutable('now', new DateTimeZone('Europe/Podgorica'));
 
 $naslovStranice = 'Panel – ' . $biznis['naziv'];
 $putanjaDoKorijena = '../';
+$dodatniCss = 'biznis.css';
 require __DIR__ . '/../includes/header.php';
 ?>
-<link rel="stylesheet" href="../css/biznis.css">
 <main class="sadrzaj biznisStranica">
     <h1><?= e($biznis['naziv']) ?></h1>
     <p><?= e($biznis['grad']) ?></p>
