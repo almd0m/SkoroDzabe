@@ -267,10 +267,10 @@ Redosljed spajanja: (1) Almedin struktura/baza → (2) Jovana CSS/header/footer 
 ## 9. Lista zadataka
 
 ### Almedin
-- [ ] Struktura foldera, `.gitignore`, README sa uputstvom
-- [ ] `baza.sql` (4 tabele + probni podaci: 3 lokala, 6–8 kesa, nekoliko rezervacija)
-- [ ] `includes/db.php` (konekcija, `utf8mb4`, funkcija `e()`)
-- [ ] `statistika.php`
+- [x] Struktura foldera, `.gitignore`, README sa uputstvom
+- [x] `baza.sql` (4 tabele + probni podaci: 3 lokala, 6–8 kesa, nekoliko rezervacija)
+- [x] `includes/db.php` (konekcija, `utf8mb4`, funkcija `e()`)
+- [x] `statistika.php`
 - [ ] Spajanje, završno testiranje, postavljanje na hosting, QR kod
 
 ### Jovana
