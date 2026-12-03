@@ -1,0 +1,60 @@
+/* Stil biznis panela (Lazar). Koristi samo promjenljive iz style.css. */
+
+.biznisStranica {
+    padding: var(--razmak-veliki) 0 3rem;
+}
+
+.biznisStranica h1 {
+    margin-bottom: 0;
+    color: var(--boja-crvena-tamna);
+}
+
+.biznisStranica h2 {
+    margin-top: 2.5rem;
+}
+
+.formaUzana {
+    max-width: 32rem;
+}
+
+.formaIzbor {
+    margin-top: var(--razmak-mali);
+}
+
+.poruka,
+.greska {
+    max-width: 32rem;
+    padding: var(--razmak-srednji);
+    border-radius: var(--zaobljenje);
+}
+
+.poruka {
+    background: var(--boja-zuta-svijetla);
+}
+
+.greska {
+    background: var(--boja-crvena);
+    color: var(--boja-povrsine);
+}
+
+.kartica h3,
+.kartica p {
+    margin: 0 0 var(--razmak-mali);
+}
+
+.status {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.statusrezervisano {
+    color: var(--boja-crvena);
+}
+
+@media (max-width: 600px) {
+    .biznisStranica {
+        padding-top: var(--razmak-srednji);
+    }
+}
