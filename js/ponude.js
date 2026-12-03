@@ -74,9 +74,11 @@ function napraviKarticu(kesa) {
     naziv.textContent = kesa.naziv;
 
     const tip = document.createElement('p');
+    tip.className = 'kesaPodaci';
     tip.textContent = nazivTipa(kesa.tip);
 
     const mjesto = document.createElement('p');
+    mjesto.className = 'kesaPodaci';
     mjesto.textContent = kesa.grad + ', ' + kesa.adresa;
 
     const opis = document.createElement('p');
@@ -95,6 +97,7 @@ function napraviKarticu(kesa) {
         ' – ' + formatirajVrijeme(kesa.preuzimanjeDo);
 
     const tekstOdbrojavanja = document.createElement('p');
+    tekstOdbrojavanja.className = 'odbrojavanje';
 
     const kolicina = document.createElement('p');
     kolicina.textContent = 'Slobodnih kesa: ' + kesa.kolicina;

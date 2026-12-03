@@ -42,7 +42,7 @@ $naslovStranice = 'Ponude | SkoroDzabe';
 require __DIR__ . '/includes/header.php';
 ?>
 <link rel="stylesheet" href="css/ponude.css">
-<main class="sadrzaj">
+<main class="sadrzaj ponudeStranica">
     <h1>Ponude</h1>
     <p>Kese koje lokali danas nude po sniženoj cijeni. Rezerviši i pokupi u navedeno vrijeme.</p>
 
