@@ -19,9 +19,9 @@ $spasenoObroka = (int) $statistika['spaseno'];
 $usteda = number_format((float) $statistika['usteda'], 2, ',', '') . ' €';
 
 $naslovStranice = 'Statistika | SkoroDzabe';
+$dodatniCss = 'statistika.css';
 require __DIR__ . '/includes/header.php';
 ?>
-<link rel="stylesheet" href="css/statistika.css">
 
 <main class="statistika">
     <div class="sadrzaj">
