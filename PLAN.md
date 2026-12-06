@@ -20,6 +20,11 @@ Web aplikacija na kojoj pekare, restorani i kafići pred zatvaranje prodaju hran
 3. Kupac dobije kod od 4 cifre. Plaća na licu mjesta, **online plaćanja nema**.
 4. Biznis u panelu unese kod → rezervacija postaje „preuzeto“.
 5. Statistika: spaseno obroka i ušteđeno €.
+6. Platforma (admin) otvara naloge lokalima, prati koliko je koji lokal prodao i jednom mjesečno pravi **obračun provizije** (Faza 2, sekcija 11).
+
+### Model zarade
+
+Platforma uzima **procenat provizije** od snižene cijene svake **preuzete** kese (podrazumijevano 15%, admin ga mijenja po lokalu). Kupac ne plaća ništa preko cijene kese. Pošto kupac plaća u lokalu, platforma lokalu jednom mjesečno izdaje obračun provizije. Lokal ne plaća ništa za kese koje nijesu preuzete.
 
 ### Pravila za kupce (kazne i nagrade)
 
@@ -32,6 +37,7 @@ Kupac se prepoznaje po broju telefona.
 | Blokada | 3 nedolaska u posljednjih 30 dana → `blokiran_do` = sada + 7 dana. Blokiran broj ne može rezervisati. |
 | Vjerni kupac | 6 preuzimanja zaredom (`preuzeto_zaredom >= 6`). Nedolazak vraća brojač na 0. |
 | Nagrada | Vjerni kupci mogu rezervisati kesu u prvih 15 minuta od objave (`kese.kreirano`). Ostali tek poslije. |
+| Ograničenje (Faza 2) | Jedan broj može imati najviše **2 aktivne** rezervacije ukupno i najviše **1 aktivnu** za istu kesu. Aktivna = status „rezervisano“. |
 
 Van projekta (namjerno): online plaćanje, nalozi za kupce, mobilna aplikacija, SMS potvrda broja (na prezentaciji se pominje kao „sljedeći korak“).
 
@@ -47,7 +53,18 @@ Van projekta (namjerno): online plaćanje, nalozi za kupce, mobilna aplikacija, 
 | Monika Velimirović | Rezervacija i otkazivanje | `rezervisi.php`, `rezervacija.php`, `js/rezervacija.js` |
 | Lazar Bulatović | Biznis panel, nedolasci | `biznis/prijava.php`, `biznis/odjava.php`, `biznis/panel.php`, `biznis/nova-kesa.php`, `includes/nedolasci.php`, `js/biznis.js` |
 
-**Pravilo vlasništva:** svako mijenja samo svoje fajlove. Ako zadatak traži izmjenu tuđeg fajla (npr. novu klasu u `style.css` ili kolonu u `baza.sql`), ne mijenjaj ga sam, nego napiši vlasniku tačno šta treba promijeniti.
+**Pravilo vlasništva (Faza 1):** svako mijenja samo svoje fajlove. Ako zadatak traži izmjenu tuđeg fajla (npr. novu klasu u `style.css` ili kolonu u `baza.sql`), ne mijenjaj ga sam, nego napiši vlasniku tačno šta treba promijeniti.
+
+### Faza 2 (od 6. 12. 2026.)
+
+Nadogradnju rade **samo Jovan i Monika**. Pravilo vlasništva iz Faze 1 za njih **ne važi**: smiju mijenjati i fajlove drugih članova kad zadatak to traži. Da ne bi bilo konflikata pri spajanju, svaki fajl u Fazi 2 ipak mijenja **samo jedna osoba**, po tabeli:
+
+| Član | Dio | Fajlovi koje mijenja |
+| --- | --- | --- |
+| Jovan Vojinović | Baza za Fazu 2, admin panel, obračun provizije | `baza.sql`, `README.md`, `admin/*.php`, `css/admin.css`, `js/admin.js` |
+| Monika Velimirović | Ograničenje rezervacija, statistika za biznis, „Objavi ponovo“, „Otvori u mapama“ | `rezervisi.php`, `biznis/statistika.php`, `css/statistika-biznis.css`, `biznis/panel.php`, `biznis/nova-kesa.php`, `js/ponude.js` |
+
+Ako nekom zatreba izmjena fajla sa tuđeg spiska (npr. nova klasa u `css/style.css`), dogovore se u grupi ko je radi. Detaljna specifikacija je u sekciji 11.
 
 ---
 
@@ -59,6 +76,8 @@ Van projekta (namjerno): online plaćanje, nalozi za kupce, mobilna aplikacija, 
 - Za prezentaciju: besplatni hosting sa PHP + MySQL (npr. InfinityFree). Linux server razlikuje velika i mala slova u putanjama, zato putanje pišemo tačno kako se fajl zove.
 
 **Zabranjeno:** frameworci i biblioteke (Bootstrap, jQuery, Laravel, React...), Composer/npm paketi, `fetch`/AJAX, PDO, ORM, TypeScript, CSS preprocesori.
+
+**Ovo važi i za Fazu 2.** Admin panel, obračun i statistika prave se istim tehnologijama i istim stilom kao ostatak projekta: obični PHP + `mysqli` sa prepared statements, forme sa POST-om, JS samo u pregledaču, bez biblioteka za PDF, grafikone, mape ili QR kodove. Obračun se „pretvara u PDF“ štampom iz pregledača (`window.print()` → Sačuvaj kao PDF).
 
 ---
 
@@ -83,7 +102,7 @@ Kod mora izgledati kao kod sa vježbi, i student mora umjeti da objasni svaku li
 - Komentari objašnjavaju poslovno pravilo, ne očigledan kod.
 
 **Dozvoljeni izuzeci (nisu rađeni na vježbama, objasniti ih pri uvođenju):**
-- `session_start()` i `$_SESSION['biznis_id']` – samo za prijavu biznisa.
+- `session_start()` i `$_SESSION['biznis_id']` – samo za prijavu biznisa. U Fazi 2 i `$_SESSION['admin_id']` za prijavu admina (odvojeno od biznisa).
 - `password_hash()` / `password_verify()` – lozinke biznisa.
 - `json_encode($niz, JSON_HEX_TAG | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_HEX_APOS)` – predaja podataka iz PHP-a u JS.
 
@@ -136,6 +155,7 @@ Sve tabele: `ENGINE=InnoDB`, `DEFAULT CHARSET=utf8mb4`, `COLLATE=utf8mb4_unicode
 | grad | VARCHAR(50) NOT NULL | |
 | email | VARCHAR(100) NOT NULL UNIQUE | za prijavu |
 | lozinka_hash | VARCHAR(255) NOT NULL | `password_hash()` |
+| provizija_procenat | DECIMAL(5,2) NOT NULL DEFAULT 15.00 | Faza 2: procenat provizije za ovaj lokal, 0–100 |
 | kreirano | DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP | |
 
 **kese**
@@ -174,6 +194,32 @@ Sve tabele: `ENGINE=InnoDB`, `DEFAULT CHARSET=utf8mb4`, `COLLATE=utf8mb4_unicode
 
 Red u `kupci` se pravi pri prvoj rezervaciji (`INSERT ... ON DUPLICATE KEY UPDATE telefon = telefon` ili `INSERT IGNORE`).
 
+**admini** (Faza 2)
+
+| Kolona | Tip | Napomena |
+| --- | --- | --- |
+| id | INT AUTO_INCREMENT PK | |
+| email | VARCHAR(100) NOT NULL UNIQUE | za prijavu |
+| lozinka_hash | VARCHAR(255) NOT NULL | `password_hash()` |
+| kreirano | DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP | |
+
+**obracuni** (Faza 2) – mjesečni obračun provizije po lokalu. Vrijednosti se upisuju jednom i više se ne mijenjaju (osim statusa).
+
+| Kolona | Tip | Napomena |
+| --- | --- | --- |
+| id | INT AUTO_INCREMENT PK | |
+| biznis_id | INT NOT NULL | FK → biznisi.id |
+| mjesec | CHAR(7) NOT NULL | format `GGGG-MM`, npr. `2026-11` |
+| broj_kesa | INT NOT NULL | broj preuzetih kesa u tom mjesecu |
+| promet | DECIMAL(8,2) NOT NULL | zbir `cijena_popust` preuzetih kesa |
+| procenat | DECIMAL(5,2) NOT NULL | procenat lokala u trenutku pravljenja obračuna |
+| iznos | DECIMAL(8,2) NOT NULL | `ROUND(promet * procenat / 100, 2)` |
+| status | ENUM('neplaceno','placeno') NOT NULL DEFAULT 'neplaceno' | |
+| kreirano | DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP | datum izdavanja |
+| placeno | DATETIME NULL | kad je admin označio uplatu |
+
+`UNIQUE KEY (biznis_id, mjesec)`: jedan lokal ima najviše jedan obračun za isti mjesec.
+
 ### Ključna pravila u kodu
 
 **Posljednja kesa (Monika, `rezervisi.php`):** količina se smanjuje atomskim upitom, a rezervacija se upisuje samo ako je `$stmt->affected_rows === 1`:
@@ -198,6 +244,10 @@ Prije toga se provjeri: broj nije blokiran (`blokiran_do IS NULL OR blokiran_do 
 
 **Statistika (Almedin):** spaseno obroka = broj rezervacija „preuzeto“; ušteđeno = zbir `cijena_prava - cijena_popust` za te rezervacije.
 
+**Mjesec prodaje (Faza 2):** preuzeta kesa pripada mjesecu svog `kese.preuzimanje_do`: `DATE_FORMAT(k.preuzimanje_do, '%Y-%m') = ?`. Ovo pravilo koriste i admin panel, i obračun, i statistika za biznis, da bi brojevi svuda bili isti.
+
+**Provizija (Faza 2):** promet = zbir `kese.cijena_popust` za rezervacije sa statusom „preuzeto“; provizija = `ROUND(promet * procenat / 100, 2)`. Za mjesec koji već ima obračun uvijek se prikazuje iznos iz tabele `obracuni`, a ne ponovo izračunat.
+
 ---
 
 ## 6. Struktura foldera
@@ -215,8 +265,15 @@ SkoroDzabe/
 ├── biznis/
 │   ├── prijava.php      prijava (Lazar)
 │   ├── odjava.php       odjava (Lazar)
-│   ├── panel.php        rezervacije + potvrda koda (Lazar)
-│   └── nova-kesa.php    forma za objavu (Lazar)
+│   ├── panel.php        rezervacije + potvrda koda (Lazar; Faza 2: Monika)
+│   ├── nova-kesa.php    forma za objavu (Lazar; Faza 2: Monika)
+│   └── statistika.php   statistika za biznis (Faza 2: Monika)
+├── admin/               (Faza 2: Jovan)
+│   ├── prijava.php      prijava admina
+│   ├── odjava.php       odjava admina
+│   ├── panel.php        lokali, prodaja po mjesecu, provizija, pravljenje obračuna
+│   ├── novi-biznis.php  otvaranje naloga lokalu
+│   └── obracun.php      jedan obračun provizije, za štampu
 ├── includes/
 │   ├── db.php           konekcija + funkcija e() (Almedin)
 │   ├── nedolasci.php    nedolasci i blokade (Lazar)
@@ -224,17 +281,21 @@ SkoroDzabe/
 │   └── footer.php       podnožje (Jovana)
 ├── css/
 │   ├── style.css        zajednički dizajn (Jovana)
-│   └── ponude.css       (Jovan)
+│   ├── ponude.css       (Jovan)
+│   ├── admin.css        (Faza 2: Jovan)
+│   └── statistika-biznis.css (Faza 2: Monika)
 ├── js/
-│   ├── ponude.js        (Jovan)
+│   ├── ponude.js        (Jovan; Faza 2: Monika)
 │   ├── rezervacija.js   (Monika)
-│   └── biznis.js        (Lazar)
+│   ├── biznis.js        (Lazar)
+│   └── admin.js         (Faza 2: Jovan)
 └── slike/               fotografije i logo
 ```
 
-Stranice u korijenu: `require __DIR__ . '/includes/db.php';`. Stranice u `biznis/`: `require __DIR__ . '/../includes/db.php';`. Uvijek `__DIR__`, da putanje rade i na hostingu.
+Stranice u korijenu: `require __DIR__ . '/includes/db.php';`. Stranice u `biznis/` i `admin/`: `require __DIR__ . '/../includes/db.php';`. Uvijek `__DIR__`, da putanje rade i na hostingu.
 
 Probni nalog za biznis (iz `baza.sql`): `pekara@skorodzabe.me` / `demo1234`.
+Probni nalog za admina (Faza 2): `admin@skorodzabe.me` / `admin1234`. **Na hostingu se lozinka admina odmah mijenja**, jer je ovaj nalog javan u repou.
 
 ---
 
@@ -262,6 +323,8 @@ Probni nalog za biznis (iz `baza.sql`): `pekara@skorodzabe.me` / `demo1234`.
 
 Redosljed spajanja: (1) Almedin struktura/baza → (2) Jovana CSS/header/footer → (3) Lazar i Jovan paralelno → (4) Monika → (5) Almedin statistika i spajanje.
 
+Redosljed spajanja u Fazi 2: (1) Jovan J1 (baza), sam u Pull Request-u, i poslije njega **svi rade ponovni Import `baza.sql`** → (2) Monika M1 (ne zavisi od baze, može i prije) → (3) ostali zadaci Jovana i Monike paralelno, svaki u svojoj grani. Pull Request pregleda i spaja Almedin.
+
 ---
 
 ## 9. Lista zadataka
@@ -274,15 +337,15 @@ Redosljed spajanja: (1) Almedin struktura/baza → (2) Jovana CSS/header/footer 
 - [ ] Spajanje, završno testiranje, postavljanje na hosting, QR kod
 
 ### Jovana
-- [ ] `css/style.css` (promjenljive, dugmad, kartice, forme, mobilni prikaz)
-- [ ] `includes/header.php` i `includes/footer.php`
-- [ ] `index.php` (ideja, kako radi, za biznise, slogan)
+- [x] `css/style.css` (promjenljive, dugmad, kartice, forme, mobilni prikaz)
+- [x] `includes/header.php` i `includes/footer.php`
+- [x] `index.php` (ideja, kako radi, za biznise, slogan)
 
 ### Jovan
-- [ ] `ponude.php` (SELECT aktivnih kesa sa podacima o biznisu, predaja u JS)
-- [ ] `js/ponude.js` (prikaz kartica, pretraga, filter po gradu, sortiranje po cijeni)
-- [ ] Odbrojavanje do kraja preuzimanja, oznaka „rana ponuda za vjerne kupce“
-- [ ] `css/ponude.css`
+- [x] `ponude.php` (SELECT aktivnih kesa sa podacima o biznisu, predaja u JS)
+- [x] `js/ponude.js` (prikaz kartica, pretraga, filter po gradu, sortiranje po cijeni)
+- [x] Odbrojavanje do kraja preuzimanja, oznaka „rana ponuda za vjerne kupce“
+- [x] `css/ponude.css`
 
 ### Monika
 - [x] Forma za rezervaciju + `js/rezervacija.js` (validacija imena i telefona)
@@ -295,16 +358,159 @@ Redosljed spajanja: (1) Almedin struktura/baza → (2) Jovana CSS/header/footer 
 - [x] `biznis/panel.php` (moje kese, rezervacije, potvrda koda)
 - [x] `includes/nedolasci.php`
 
+### Faza 2 – Jovan (specifikacija u 11.2)
+- [ ] J1 `baza.sql`: `provizija_procenat`, tabele `admini` i `obracuni`, probni podaci za prošla dva mjeseca, README
+- [ ] J2 `admin/prijava.php`, `admin/odjava.php`, zaštita admin stranica
+- [ ] J3 `admin/panel.php`: lokali po mjesecu, izmjena procenta, pravljenje obračuna
+- [ ] J4 `admin/novi-biznis.php`: otvaranje naloga lokalu
+- [ ] J5 `admin/obracun.php` + `js/admin.js` + `css/admin.css`: obračun za štampu, „Označi kao plaćeno“
+
+### Faza 2 – Monika (specifikacija u 11.3)
+- [ ] M1 `rezervisi.php`: najviše 2 aktivne rezervacije po broju, najviše 1 po kesi
+- [ ] M2 `biznis/statistika.php` + `css/statistika-biznis.css` + link u `biznis/panel.php`
+- [ ] M3 „Objavi ponovo“: `biznis/panel.php` + `biznis/nova-kesa.php`
+- [ ] M4 „Otvori u mapama“: `js/ponude.js`
+
 ---
 
 ## 10. Demo na prezentaciji
 
-1. Lazar se prijavi kao „Pekara Centar“ i objavi kesu.
+1. Lazar se prijavi kao „Pekara Centar“ i objavi kesu (može preko „Objavi ponovo“).
 2. QR kod na platnu → neko iz publike rezerviše i dobije kod.
 3. Jovan pokaže listu: broj slobodnih kesa se smanjio.
 4. Monika pokaže „moja rezervacija“.
 5. Lazar unese kod → „preuzeto“.
-6. Almedin pokaže statistiku.
-7. Jovana zatvara: korist za biznise i model zarade (mala provizija po kesi).
+6. Monika pokaže statistiku za biznis „Pekara Centar“: prodato, prihod, procenat preuzimanja, provizija.
+7. Jovan se prijavi kao admin: pregled lokala, procenat provizije, „Napravi obračune“ za prošli mjesec, otvori obračun i sačuva ga kao PDF. Ako ima vremena, otvori nalog novom lokalu.
+8. Almedin pokaže javnu statistiku.
+9. Jovana zatvara: korist za biznise i model zarade (procenat provizije po preuzetoj kesi, mjesečni obračun).
 
 Rezerva: isti demo sa WAMP-a na Almedinovom laptopu.
+
+---
+
+## 11. Faza 2: nadogradnja (Jovan i Monika)
+
+Sve iz sekcija 3 i 4 i dalje važi bez izuzetka. Pravila iz sekcije 5 („Mjesec prodaje“ i „Provizija“) koriste svi zadaci ispod, da brojevi u admin panelu, obračunu i statistici za biznis budu isti.
+
+### 11.1 Redosljed i grane
+
+1. **J1** (Jovan, grana `jovan-baza-faza2`) ide prvi i sam u Pull Request. Poslije spajanja svi rade ponovni Import `baza.sql`.
+2. **M1** (Monika, grana `monika-ogranicenje`) ne zavisi od baze i radi se odmah.
+3. Poslije J1, paralelno: Jovan `jovan-admin` (J2–J4) i `jovan-obracun` (J5); Monika `monika-statistika` (M2), `monika-objavi-ponovo` (M3), `monika-mape` (M4).
+
+### 11.2 Jovan
+
+**J1 – baza (`baza.sql`, `README.md`)**
+- `DROP TABLE IF EXISTS` redom od djeteta ka roditelju: `obracuni`, `rezervacije`, `kupci`, `kese`, `biznisi`, `admini`.
+- Kolona `provizija_procenat` ide u sam `CREATE TABLE biznisi` (ne `ALTER`), jer fajl pravi tabele iznova.
+- `CREATE TABLE admini` i `CREATE TABLE obracuni` po sekciji 5, sa `FOREIGN KEY (biznis_id) REFERENCES biznisi(id)` i `UNIQUE KEY jedanObracunPoMjesecu (biznis_id, mjesec)`.
+- Probni podaci (sva vremena preko `NOW() ± INTERVAL`, kao postojeći):
+  - Procenti: Pekara Centar 15.00, Restoran Kod mosta 15.00, Kafić Lungo 10.00 (da se vidi da procenat može biti različit).
+  - Admin `admin@skorodzabe.me`, lozinka `admin1234`. Hash se pravi jednom sa `password_hash('admin1234', PASSWORD_DEFAULT)` u privremenom PHP fajlu koji se ne commit-uje, pa se zalijepi u `baza.sql`.
+  - **Prije dva mjeseca:** kesa 9 (Pekara, prava 9.00, snižena 3.00, količina 0, `preuzimanje_od/do` = `NOW() - INTERVAL 2 MONTH` i +2 sata) sa 2 rezervacije „preuzeto“. Za taj mjesec gotov obračun: `mjesec` = `DATE_FORMAT(NOW() - INTERVAL 2 MONTH, '%Y-%m')`, broj_kesa 2, promet 6.00, procenat 15.00, iznos 0.90, status `placeno`, `placeno` = `NOW() - INTERVAL 1 MONTH`.
+  - **Prošli mjesec (bez obračuna, za live demo):** kesa 10 (Pekara, prava 9.00, snižena 3.00, količina 1) sa 3 rezervacije „preuzeto“ i 1 „nije_preuzeto“; kesa 11 (Kafić, prava 7.20, snižena 2.40, količina 0) sa 2 rezervacije „preuzeto“. `preuzimanje_do` = `NOW() - INTERVAL 1 MONTH`.
+  - Rezervacije koriste brojeve koji već postoje u `kupci`.
+- U README dodati probni nalog admina i napomenu da se njegova lozinka na hostingu odmah mijenja.
+- Test: Import bez greške; sve postojeće stranice rade kao prije.
+
+**J2 – prijava i odjava (`admin/prijava.php`, `admin/odjava.php`)**
+- Isti tok kao `biznis/prijava.php`: `session_start()` prije ispisa; ako `$_SESSION['admin_id']` postoji → `panel.php`; POST `email` i `lozinka`; `SELECT id, lozinka_hash FROM admini WHERE email = ?`; `password_verify`; `session_regenerate_id(true)`; ista poruka za pogrešan email i pogrešnu lozinku.
+- Odjava briše samo `$_SESSION['admin_id']` (`unset`), ne cijelu sesiju, da se ne odjavi i biznis prijavljen u istom pregledaču. Zatim `Location: prijava.php`.
+- Na vrhu svake druge admin stranice: `session_start()`, `db.php`, provjera `admin_id` → inače `prijava.php` + `exit`; zatim provjera da admin još postoji u bazi (kao u `biznis/panel.php`) → inače `odjava.php`.
+- Link ka adminu se **ne** stavlja u javno zaglavlje; admin otvara `/admin/prijava.php` direktno.
+- Zaglavlje: `$putanjaDoKorijena = '../'`, `$dodatniCss = 'admin.css'`.
+- Poruke poslije preusmjerenja: `$_SESSION['porukaAdmin']` (ne `poruka`, jer nju koristi biznis panel).
+
+**J3 – pregled lokala (`admin/panel.php`)**
+- Poslije zaštite: `require_once __DIR__ . '/../includes/nedolasci.php';`, da istekle rezervacije budu „nije_preuzeto“ prije brojanja.
+- Izbor mjeseca: GET `mjesec` u formatu `GGGG-MM`, provjera `preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', $mjesec) === 1`, inače tekući mjesec. Padajući meni sa tekućim i 11 prethodnih mjeseci, napravljen u PHP-u petljom sa `DateTimeImmutable`.
+- Prvo `SELECT` svih lokala, pa za svaki lokal u `foreach` prepared upiti za izabrani mjesec. Kolone tabele:
+  - Lokal (naziv, grad, tip) · Procenat · Objavljeno kesa (redovi u `kese`) · Preuzeto · Promet · Provizija · Obračun.
+  - Provizija: ako obračun za taj mjesec postoji → `iznos` iz `obracuni`; inače izračun po sekciji 5 uz oznaku „procjena“.
+  - Obračun: ako postoji → link `obracun.php?id=…` i status „Plaćeno“/„Neplaćeno“; inače „—“.
+  - Prikazuju se svi lokali, i oni sa 0.
+- Ispod tabele: ukupan promet i ukupna provizija za mjesec.
+- **Izmjena procenta:** u svakom redu mala POST forma (`akcija=procenat`, `biznisId`, `procenat`, skriveno `mjesec`). Server: `is_numeric`, 0–100; `UPDATE biznisi SET provizija_procenat = ? WHERE id = ?`; poruka; `Location: panel.php?mjesec=…`. Uz polje tekst: „Novi procenat važi za obračune koji se tek prave.“
+- **Pravljenje obračuna:** dugme „Napravi obračune za …“ vidi se samo kad je izabrani mjesec prije tekućeg. POST `akcija=obracuni`, `mjesec`; server ponovo provjerava format i da je mjesec prošao. Jedan upit:
+  ```sql
+  INSERT IGNORE INTO obracuni (biznis_id, mjesec, broj_kesa, promet, procenat, iznos)
+  SELECT b.id, ?, COUNT(*), SUM(k.cijena_popust), b.provizija_procenat,
+         ROUND(SUM(k.cijena_popust) * b.provizija_procenat / 100, 2)
+  FROM rezervacije r
+  JOIN kese k ON k.id = r.kesa_id
+  JOIN biznisi b ON b.id = k.biznis_id
+  WHERE r.status = 'preuzeto' AND DATE_FORMAT(k.preuzimanje_do, '%Y-%m') = ?
+  GROUP BY b.id, b.provizija_procenat
+  ```
+  `$stmt->affected_rows` = broj novih obračuna → poruka „Napravljeno obračuna: N“. Ponovni klik ne pravi duplikate (`UNIQUE` + `INSERT IGNORE`). Lokal bez preuzetih kesa ne dobija obračun.
+- Linkovi: „Otvori nalog novom lokalu“ → `novi-biznis.php`, „Odjava“.
+- Mobilni prikaz: tabela u omotaču sa `overflow-x: auto`.
+
+**J4 – otvaranje naloga (`admin/novi-biznis.php`)**
+- Polja: naziv (1–100 znakova), tip (`select`: pekara, restoran, kafić), adresa (1–150), grad (1–50), email (`filter_var(..., FILTER_VALIDATE_EMAIL)`, do 100), početna lozinka (najmanje 8 znakova), procenat (podrazumijevano 15, 0–100).
+- PHP provjera redom, prva greška prekida (kao `biznis/nova-kesa.php`). Ista provjera u `js/admin.js`: polje po polje, `alert` + `return`.
+- Prije upisa `SELECT id FROM biznisi WHERE email = ?` → „Lokal sa tim emailom već postoji.“
+- `INSERT` prepared, `lozinka_hash = password_hash($lozinka, PASSWORD_DEFAULT)`.
+- Poslije: poruka „Nalog otvoren: {naziv}. Pošalji lokalu email i početnu lozinku.“ i `Location: panel.php`. Lozinka se nigdje ne ispisuje.
+- Test: novi lokal se prijavi na `biznis/prijava.php` i objavi kesu.
+
+**J5 – obračun za štampu (`admin/obracun.php`, `js/admin.js`, `css/admin.css`)**
+- GET `id` (`FILTER_VALIDATE_INT`); `SELECT` obračuna sa podacima lokala; ako ne postoji → poruka i link nazad.
+- Sadržaj:
+  - naslov „Obračun provizije“, broj `OP-{mjesec}-{biznis_id}` (npr. `OP-2026-11-1`), datum izdavanja iz `kreirano`;
+  - izdavalac: SkoroDzabe, Podgorica; primalac: naziv, adresa, grad i email lokala;
+  - period: naziv mjeseca i godina (niz naziva mjeseci u PHP-u, npr. „novembar 2026.“);
+  - stavke: preuzete kese tog lokala u tom mjesecu (datum preuzimanja, opis, snižena cijena);
+  - zbir: broj kesa, promet, procenat, **iznos za uplatu**, sve iz reda u `obracuni` (ne računa se ponovo);
+  - status i, ako je plaćeno, datum uplate;
+  - napomena na dnu: „Ovo je obračun provizije platforme, a ne fiskalni račun.“
+- Dugme „Štampaj / sačuvaj kao PDF“: u `js/admin.js` `addEventListener('click', ...)` koji poziva `window.print()`.
+- Forma „Označi kao plaćeno“ (POST, samo dok je neplaćeno): `UPDATE obracuni SET status = 'placeno', placeno = NOW() WHERE id = ? AND status = 'neplaceno'`, zatim preusmjerenje na isti obračun.
+- `css/admin.css`: `@media print` sakriva zaglavlje, podnožje, dugmad i forme; crni tekst na bijelom; tabela preko cijele širine.
+
+### 11.3 Monika
+
+**M1 – ograničenje rezervacija (`rezervisi.php`)**
+- Konstanta `const MAKS_AKTIVNIH_REZERVACIJA = 2;`
+- Mjesto: poslije provjere blokade, prije pravila rane ponude, u istom lancu `if ($greska === '')`. Koristi već normalizovan `$telefon`.
+- Upit 1: broj rezervacija sa `telefon = ? AND kesa_id = ? AND status = 'rezervisano'`; ako je veći od 0 → „Već imaš aktivnu rezervaciju za ovu kesu. Kod možeš vidjeti na stranici Moja rezervacija.“
+- Upit 2: broj rezervacija sa `telefon = ? AND status = 'rezervisano'`; ako je `>= MAKS_AKTIVNIH_REZERVACIJA` → „Već imaš 2 aktivne rezervacije. Preuzmi ili otkaži jednu prije nove.“
+- `includes/nedolasci.php` je već uključen na vrhu, pa istekle rezervacije više nijesu „rezervisano“ i ne računaju se. Otkazane se ne računaju.
+- Samo u PHP-u; JS ne zna za postojeće rezervacije.
+- Test: isti broj na istoj kesi dvaput; isti broj na tri različite kese; otkaži jednu pa rezerviši ponovo.
+
+**M2 – statistika za biznis (`biznis/statistika.php`, `css/statistika-biznis.css`, link u `biznis/panel.php`)**
+- Zaštita i početak kao u `biznis/panel.php`: `session_start()`, `db.php`, provjera `biznis_id`, `require_once` nedolasci, provjera da lokal postoji.
+- Period: GET `period` = `ovaj` (podrazumijevano), `prosli` ili `ukupno`; nepoznata vrijednost → `ovaj`. Mjeseci se računaju sa `DateTimeImmutable('first day of this month')` i `modify('-1 month')`, format `Y-m`. Uslov u upitima: `DATE_FORMAT(k.preuzimanje_do, '%Y-%m') BETWEEN ? AND ?`; za mjesec su obje granice isti mjesec, za `ukupno` su `0000-01` i `9999-12`.
+- Kartice sa brojkama (svi upiti filtriraju `k.biznis_id = ?`):
+  1. Preuzete kese (= spaseni obroci).
+  2. Prihod lokala: zbir `cijena_popust` preuzetih.
+  3. Ušteda kupcima: zbir `cijena_prava - cijena_popust` preuzetih.
+  4. Nedolasci (`nije_preuzeto`) i otkazivanja (`otkazano`).
+  5. Procenat preuzimanja: preuzeto / (preuzeto + nije_preuzeto) × 100, zaokruženo na cijeli broj; ako je imenilac 0 → „—“.
+  6. Neprodato: zbir `kese.kolicina` za kese lokala u periodu kojima je `preuzimanje_do < NOW()`.
+  7. Provizija (samo za `ovaj` i `prosli`): ako obračun za taj mjesec postoji → `iznos` i status; inače procjena po sekciji 5 uz tekst „procjena, obračun se pravi poslije kraja mjeseca“. Za `ukupno`: zbir svih obračuna lokala i koliko je od toga plaćeno.
+- Tabela „Moji obračuni“: svi redovi iz `obracuni` za taj lokal, najnoviji prvi (mjesec, broj kesa, promet, procenat, iznos, status). Lokal ne vidi admin stranicu `obracun.php`.
+- Iznosi: `number_format(..., 2, ',', '') . ' €'`, svaki ispis kroz `e()`. Izgled kartica kao u `css/statistika.css`, samo sa postojećim promjenljivim iz `style.css`.
+- U `biznis/panel.php` pored „Objavi novu kesu“ dodati link „Statistika“.
+- Test sa probnim podacima (Pekara, prošli mjesec): 3 preuzete, prihod 9,00 €, ušteda 18,00 €, 1 nedolazak, 75%, neprodato 1, procjena provizije 1,35 €; u tabeli obračun od prije dva mjeseca: 0,90 €, plaćeno.
+
+**M3 – „Objavi ponovo“ (`biznis/panel.php`, `biznis/nova-kesa.php`)**
+- U dijelu „Moje kese“ svaka kartica dobija link „Objavi ponovo“ → `nova-kesa.php?kopija={id}`.
+- U `nova-kesa.php`, za GET `kopija` (`FILTER_VALIDATE_INT`): `SELECT ... FROM kese WHERE id = ? AND biznis_id = ?`, pa se tuđa kesa ne može kopirati. Ako postoji, popunjavaju se opis, prava i snižena cijena. Količina ostaje prazna, jer se u bazi čuva samo preostala količina.
+- Vremena preuzimanja: isti sati i minuti kao u originalu, za danas; ako je današnji kraj već prošao, za sutra. Format `FORMAT_POLJA`.
+- Forma se šalje kao i do sada, sa svim postojećim provjerama; novi način upisa se ne pravi.
+- Test: kopija svoje kese; `?kopija=` sa id-em tuđe kese daje praznu formu.
+
+**M4 – „Otvori u mapama“ (`js/ponude.js`)**
+- U `napraviKarticu`, odmah poslije reda sa adresom, element `a` sa tekstom „Otvori u mapama“.
+- `href` = `'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(kesa.adresa + ', ' + kesa.grad + ', Crna Gora')`; `target = '_blank'`, `rel = 'noopener'`.
+- `encodeURIComponent` je potreban zbog razmaka i slova č, ć, š, ž, đ u adresi; objasniti ga pri odbrani.
+
+### 11.4 Kad je zadatak gotov
+
+- Radi na `http://localhost/SkoroDzabe/...`, konzola (F12) bez grešaka, provjeren prikaz na telefonu (do 600 px).
+- Svaki ispis kroz `e()`, svaki upit sa spoljnim podatkom kao prepared statement, svaka izmjena podataka preko POST-a i preusmjerenja.
+- Član tima umije objasniti svaku liniju.
+- Zadatak je označen sa `[x]` u sekciji 9, a Pull Request je otvoren za svoju granu.
