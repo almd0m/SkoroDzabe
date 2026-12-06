@@ -61,7 +61,7 @@ Nadogradnju rade **Almedin, Jovan i Monika**. Pravilo vlasništva iz Faze 1 za n
 
 | Član | Dio | Fajlovi koje mijenja |
 | --- | --- | --- |
-| Almedin Mekić | Baza za Fazu 2, admin panel, obračun provizije | `baza.sql`, `README.md`, `admin/panel.php`, `admin/obracun.php`, `css/admin.css`, `js/obracun.js` |
+| Almedin Mekić | Baza za Fazu 2, admin panel, obračun provizije | `baza.sql`, `README.md`, `admin/panel.php`, `admin/obracun.php`, `css/admin.css`, `js/obracun.js`, `includes/mjeseci.php` |
 | Jovan Vojinović | Prijava admina, otvaranje naloga lokalu | `admin/prijava.php`, `admin/odjava.php`, `admin/novi-biznis.php`, `js/admin.js` |
 | Monika Velimirović | Ograničenje rezervacija, statistika za biznis, „Objavi ponovo“, „Otvori u mapama“ | `rezervisi.php`, `biznis/statistika.php`, `css/statistika-biznis.css`, `biznis/panel.php`, `biznis/nova-kesa.php`, `js/ponude.js` |
 
@@ -278,6 +278,7 @@ SkoroDzabe/
 ├── includes/
 │   ├── db.php           konekcija + funkcija e() (Almedin)
 │   ├── nedolasci.php    nedolasci i blokade (Lazar)
+│   ├── mjeseci.php      nazivi mjeseci (Faza 2: Almedin)
 │   ├── header.php       zaglavlje (Jovana)
 │   └── footer.php       podnožje (Jovana)
 ├── css/
