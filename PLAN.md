@@ -57,11 +57,12 @@ Van projekta (namjerno): online plaćanje, nalozi za kupce, mobilna aplikacija, 
 
 ### Faza 2 (od 6. 12. 2026.)
 
-Nadogradnju rade **samo Jovan i Monika**. Pravilo vlasništva iz Faze 1 za njih **ne važi**: smiju mijenjati i fajlove drugih članova kad zadatak to traži. Da ne bi bilo konflikata pri spajanju, svaki fajl u Fazi 2 ipak mijenja **samo jedna osoba**, po tabeli:
+Nadogradnju rade **Almedin, Jovan i Monika**. Pravilo vlasništva iz Faze 1 za njih **ne važi**: smiju mijenjati i fajlove drugih članova kad zadatak to traži. Da ne bi bilo konflikata pri spajanju, svaki fajl u Fazi 2 ipak mijenja **samo jedna osoba**, po tabeli:
 
 | Član | Dio | Fajlovi koje mijenja |
 | --- | --- | --- |
-| Jovan Vojinović | Baza za Fazu 2, admin panel, obračun provizije | `baza.sql`, `README.md`, `admin/*.php`, `css/admin.css`, `js/admin.js` |
+| Almedin Mekić | Baza za Fazu 2, admin panel, obračun provizije | `baza.sql`, `README.md`, `admin/panel.php`, `admin/obracun.php`, `css/admin.css`, `js/obracun.js` |
+| Jovan Vojinović | Prijava admina, otvaranje naloga lokalu | `admin/prijava.php`, `admin/odjava.php`, `admin/novi-biznis.php`, `js/admin.js` |
 | Monika Velimirović | Ograničenje rezervacija, statistika za biznis, „Objavi ponovo“, „Otvori u mapama“ | `rezervisi.php`, `biznis/statistika.php`, `css/statistika-biznis.css`, `biznis/panel.php`, `biznis/nova-kesa.php`, `js/ponude.js` |
 
 Ako nekom zatreba izmjena fajla sa tuđeg spiska (npr. nova klasa u `css/style.css`), dogovore se u grupi ko je radi. Detaljna specifikacija je u sekciji 11.
@@ -268,12 +269,12 @@ SkoroDzabe/
 │   ├── panel.php        rezervacije + potvrda koda (Lazar; Faza 2: Monika)
 │   ├── nova-kesa.php    forma za objavu (Lazar; Faza 2: Monika)
 │   └── statistika.php   statistika za biznis (Faza 2: Monika)
-├── admin/               (Faza 2: Jovan)
-│   ├── prijava.php      prijava admina
-│   ├── odjava.php       odjava admina
-│   ├── panel.php        lokali, prodaja po mjesecu, provizija, pravljenje obračuna
-│   ├── novi-biznis.php  otvaranje naloga lokalu
-│   └── obracun.php      jedan obračun provizije, za štampu
+├── admin/               (Faza 2)
+│   ├── prijava.php      prijava admina (Jovan)
+│   ├── odjava.php       odjava admina (Jovan)
+│   ├── panel.php        lokali, prodaja po mjesecu, provizija, pravljenje obračuna (Almedin)
+│   ├── novi-biznis.php  otvaranje naloga lokalu (Jovan)
+│   └── obracun.php      jedan obračun provizije, za štampu (Almedin)
 ├── includes/
 │   ├── db.php           konekcija + funkcija e() (Almedin)
 │   ├── nedolasci.php    nedolasci i blokade (Lazar)
@@ -282,13 +283,14 @@ SkoroDzabe/
 ├── css/
 │   ├── style.css        zajednički dizajn (Jovana)
 │   ├── ponude.css       (Jovan)
-│   ├── admin.css        (Faza 2: Jovan)
+│   ├── admin.css        (Faza 2: Almedin)
 │   └── statistika-biznis.css (Faza 2: Monika)
 ├── js/
 │   ├── ponude.js        (Jovan; Faza 2: Monika)
 │   ├── rezervacija.js   (Monika)
 │   ├── biznis.js        (Lazar)
-│   └── admin.js         (Faza 2: Jovan)
+│   ├── admin.js         (Faza 2: Jovan)
+│   └── obracun.js       (Faza 2: Almedin)
 └── slike/               fotografije i logo
 ```
 
@@ -323,7 +325,7 @@ Probni nalog za admina (Faza 2): `admin@skorodzabe.me` / `admin1234`. **Na hosti
 
 Redosljed spajanja: (1) Almedin struktura/baza → (2) Jovana CSS/header/footer → (3) Lazar i Jovan paralelno → (4) Monika → (5) Almedin statistika i spajanje.
 
-Redosljed spajanja u Fazi 2: (1) Jovan J1 (baza), sam u Pull Request-u, i poslije njega **svi rade ponovni Import `baza.sql`** → (2) Monika M1 (ne zavisi od baze, može i prije) → (3) ostali zadaci Jovana i Monike paralelno, svaki u svojoj grani. Pull Request pregleda i spaja Almedin.
+Redosljed spajanja u Fazi 2: (1) Almedin A1 (baza), sam u Pull Request-u, i poslije njega **svi rade ponovni Import `baza.sql`** → (2) Monika M1 (ne zavisi od baze, može i prije) → (3) Jovan J1 (prijava admina), što prije → (4) ostali zadaci paralelno, svaki u svojoj grani. Pull Request pregleda i spaja Almedin; svoje Pull Request-ove Almedin spaja tek kad ih neko od ostalih pregleda.
 
 ---
 
@@ -358,14 +360,16 @@ Redosljed spajanja u Fazi 2: (1) Jovan J1 (baza), sam u Pull Request-u, i poslij
 - [x] `biznis/panel.php` (moje kese, rezervacije, potvrda koda)
 - [x] `includes/nedolasci.php`
 
-### Faza 2 – Jovan (specifikacija u 11.2)
-- [ ] J1 `baza.sql`: `provizija_procenat`, tabele `admini` i `obracuni`, probni podaci za prošla dva mjeseca, README
-- [ ] J2 `admin/prijava.php`, `admin/odjava.php`, zaštita admin stranica
-- [ ] J3 `admin/panel.php`: lokali po mjesecu, izmjena procenta, pravljenje obračuna
-- [ ] J4 `admin/novi-biznis.php`: otvaranje naloga lokalu
-- [ ] J5 `admin/obracun.php` + `js/admin.js` + `css/admin.css`: obračun za štampu, „Označi kao plaćeno“
+### Faza 2 – Almedin (specifikacija u 11.2)
+- [ ] A1 `baza.sql`: `provizija_procenat`, tabele `admini` i `obracuni`, probni podaci za prošla dva mjeseca, README
+- [ ] A2 `admin/panel.php` + `css/admin.css`: lokali po mjesecu, izmjena procenta, pravljenje obračuna
+- [ ] A3 `admin/obracun.php` + `js/obracun.js`: obračun za štampu, „Označi kao plaćeno“
 
-### Faza 2 – Monika (specifikacija u 11.3)
+### Faza 2 – Jovan (specifikacija u 11.3)
+- [ ] J1 `admin/prijava.php`, `admin/odjava.php`: prijava i odjava admina
+- [ ] J2 `admin/novi-biznis.php` + `js/admin.js`: otvaranje naloga lokalu
+
+### Faza 2 – Monika (specifikacija u 11.4)
 - [ ] M1 `rezervisi.php`: najviše 2 aktivne rezervacije po broju, najviše 1 po kesi
 - [ ] M2 `biznis/statistika.php` + `css/statistika-biznis.css` + link u `biznis/panel.php`
 - [ ] M3 „Objavi ponovo“: `biznis/panel.php` + `biznis/nova-kesa.php`
@@ -381,27 +385,32 @@ Redosljed spajanja u Fazi 2: (1) Jovan J1 (baza), sam u Pull Request-u, i poslij
 4. Monika pokaže „moja rezervacija“.
 5. Lazar unese kod → „preuzeto“.
 6. Monika pokaže statistiku za biznis „Pekara Centar“: prodato, prihod, procenat preuzimanja, provizija.
-7. Jovan se prijavi kao admin: pregled lokala, procenat provizije, „Napravi obračune“ za prošli mjesec, otvori obračun i sačuva ga kao PDF. Ako ima vremena, otvori nalog novom lokalu.
-8. Almedin pokaže javnu statistiku.
+7. Jovan se prijavi kao admin i otvori nalog novom lokalu.
+8. Almedin u admin panelu pokaže lokale i procente provizije, klikne „Napravi obračune“ za prošli mjesec, otvori obračun i sačuva ga kao PDF. Zatim pokaže javnu statistiku.
 9. Jovana zatvara: korist za biznise i model zarade (procenat provizije po preuzetoj kesi, mjesečni obračun).
 
 Rezerva: isti demo sa WAMP-a na Almedinovom laptopu.
 
 ---
 
-## 11. Faza 2: nadogradnja (Jovan i Monika)
+## 11. Faza 2: nadogradnja (Almedin, Jovan i Monika)
 
 Sve iz sekcija 3 i 4 i dalje važi bez izuzetka. Pravila iz sekcije 5 („Mjesec prodaje“ i „Provizija“) koriste svi zadaci ispod, da brojevi u admin panelu, obračunu i statistici za biznis budu isti.
 
-### 11.1 Redosljed i grane
+### 11.1 Ko radi šta i redosljed
 
-1. **J1** (Jovan, grana `jovan-baza-faza2`) ide prvi i sam u Pull Request. Poslije spajanja svi rade ponovni Import `baza.sql`.
+Fazu 2 rade Almedin, Jovan i Monika. Almedin: baza, admin panel i obračun (A1–A3). Jovan: prijava admina i otvaranje naloga lokalu (J1–J2). Monika: M1–M4.
+
+1. **A1** (Almedin, grana `almedin-baza-faza2`) ide prvi i sam u Pull Request. Poslije spajanja svi rade ponovni Import `baza.sql`.
 2. **M1** (Monika, grana `monika-ogranicenje`) ne zavisi od baze i radi se odmah.
-3. Poslije J1, paralelno: Jovan `jovan-admin` (J2–J4) i `jovan-obracun` (J5); Monika `monika-statistika` (M2), `monika-objavi-ponovo` (M3), `monika-mape` (M4).
+3. **J1** (Jovan, grana `jovan-admin-prijava`) odmah poslije A1. Mali je, a A2, A3 i J2 zavise od prijave admina, pa treba da bude spojen što prije.
+4. Poslije J1, paralelno: Almedin `almedin-admin-panel` (A2) i `almedin-obracun` (A3); Jovan `jovan-novi-lokal` (J2); Monika `monika-statistika` (M2), `monika-objavi-ponovo` (M3), `monika-mape` (M4).
 
-### 11.2 Jovan
+**Zaštita admin stranica (isto u svim fajlovima u `admin/` osim `prijava.php`):** `session_start()`; `require __DIR__ . '/../includes/db.php';`; ako nema `$_SESSION['admin_id']` → `Location: prijava.php` + `exit`; zatim `SELECT id FROM admini WHERE id = ?` i, ako admin više ne postoji (npr. poslije Import-a), `Location: odjava.php` + `exit`. Poruke poslije preusmjerenja idu u `$_SESSION['porukaAdmin']`.
 
-**J1 – baza (`baza.sql`, `README.md`)**
+### 11.2 Almedin
+
+**A1 – baza (`baza.sql`, `README.md`)**
 - `DROP TABLE IF EXISTS` redom od djeteta ka roditelju: `obracuni`, `rezervacije`, `kupci`, `kese`, `biznisi`, `admini`.
 - Kolona `provizija_procenat` ide u sam `CREATE TABLE biznisi` (ne `ALTER`), jer fajl pravi tabele iznova.
 - `CREATE TABLE admini` i `CREATE TABLE obracuni` po sekciji 5, sa `FOREIGN KEY (biznis_id) REFERENCES biznisi(id)` i `UNIQUE KEY jedanObracunPoMjesecu (biznis_id, mjesec)`.
@@ -414,15 +423,7 @@ Sve iz sekcija 3 i 4 i dalje važi bez izuzetka. Pravila iz sekcije 5 („Mjesec
 - U README dodati probni nalog admina i napomenu da se njegova lozinka na hostingu odmah mijenja.
 - Test: Import bez greške; sve postojeće stranice rade kao prije.
 
-**J2 – prijava i odjava (`admin/prijava.php`, `admin/odjava.php`)**
-- Isti tok kao `biznis/prijava.php`: `session_start()` prije ispisa; ako `$_SESSION['admin_id']` postoji → `panel.php`; POST `email` i `lozinka`; `SELECT id, lozinka_hash FROM admini WHERE email = ?`; `password_verify`; `session_regenerate_id(true)`; ista poruka za pogrešan email i pogrešnu lozinku.
-- Odjava briše samo `$_SESSION['admin_id']` (`unset`), ne cijelu sesiju, da se ne odjavi i biznis prijavljen u istom pregledaču. Zatim `Location: prijava.php`.
-- Na vrhu svake druge admin stranice: `session_start()`, `db.php`, provjera `admin_id` → inače `prijava.php` + `exit`; zatim provjera da admin još postoji u bazi (kao u `biznis/panel.php`) → inače `odjava.php`.
-- Link ka adminu se **ne** stavlja u javno zaglavlje; admin otvara `/admin/prijava.php` direktno.
-- Zaglavlje: `$putanjaDoKorijena = '../'`, `$dodatniCss = 'admin.css'`.
-- Poruke poslije preusmjerenja: `$_SESSION['porukaAdmin']` (ne `poruka`, jer nju koristi biznis panel).
-
-**J3 – pregled lokala (`admin/panel.php`)**
+**A2 – pregled lokala i pravljenje obračuna (`admin/panel.php`, `css/admin.css`)**
 - Poslije zaštite: `require_once __DIR__ . '/../includes/nedolasci.php';`, da istekle rezervacije budu „nije_preuzeto“ prije brojanja.
 - Izbor mjeseca: GET `mjesec` u formatu `GGGG-MM`, provjera `preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', $mjesec) === 1`, inače tekući mjesec. Padajući meni sa tekućim i 11 prethodnih mjeseci, napravljen u PHP-u petljom sa `DateTimeImmutable`.
 - Prvo `SELECT` svih lokala, pa za svaki lokal u `foreach` prepared upiti za izabrani mjesec. Kolone tabele:
@@ -444,18 +445,11 @@ Sve iz sekcija 3 i 4 i dalje važi bez izuzetka. Pravila iz sekcije 5 („Mjesec
   GROUP BY b.id, b.provizija_procenat
   ```
   `$stmt->affected_rows` = broj novih obračuna → poruka „Napravljeno obračuna: N“. Ponovni klik ne pravi duplikate (`UNIQUE` + `INSERT IGNORE`). Lokal bez preuzetih kesa ne dobija obračun.
-- Linkovi: „Otvori nalog novom lokalu“ → `novi-biznis.php`, „Odjava“.
+- Linkovi: „Otvori nalog novom lokalu“ → `novi-biznis.php` (Jovanov J2), „Odjava“ → `odjava.php` (Jovanov J1).
+- Zaglavlje: `$putanjaDoKorijena = '../'`, `$dodatniCss = 'admin.css'`. U `css/admin.css` ide i stil poruka (može se preuzeti pravilo `.poruka` i `.greska` iz `css/biznis.css`).
 - Mobilni prikaz: tabela u omotaču sa `overflow-x: auto`.
 
-**J4 – otvaranje naloga (`admin/novi-biznis.php`)**
-- Polja: naziv (1–100 znakova), tip (`select`: pekara, restoran, kafić), adresa (1–150), grad (1–50), email (`filter_var(..., FILTER_VALIDATE_EMAIL)`, do 100), početna lozinka (najmanje 8 znakova), procenat (podrazumijevano 15, 0–100).
-- PHP provjera redom, prva greška prekida (kao `biznis/nova-kesa.php`). Ista provjera u `js/admin.js`: polje po polje, `alert` + `return`.
-- Prije upisa `SELECT id FROM biznisi WHERE email = ?` → „Lokal sa tim emailom već postoji.“
-- `INSERT` prepared, `lozinka_hash = password_hash($lozinka, PASSWORD_DEFAULT)`.
-- Poslije: poruka „Nalog otvoren: {naziv}. Pošalji lokalu email i početnu lozinku.“ i `Location: panel.php`. Lozinka se nigdje ne ispisuje.
-- Test: novi lokal se prijavi na `biznis/prijava.php` i objavi kesu.
-
-**J5 – obračun za štampu (`admin/obracun.php`, `js/admin.js`, `css/admin.css`)**
+**A3 – obračun za štampu (`admin/obracun.php`, `js/obracun.js`, `css/admin.css`)**
 - GET `id` (`FILTER_VALIDATE_INT`); `SELECT` obračuna sa podacima lokala; ako ne postoji → poruka i link nazad.
 - Sadržaj:
   - naslov „Obračun provizije“, broj `OP-{mjesec}-{biznis_id}` (npr. `OP-2026-11-1`), datum izdavanja iz `kreirano`;
@@ -465,11 +459,32 @@ Sve iz sekcija 3 i 4 i dalje važi bez izuzetka. Pravila iz sekcije 5 („Mjesec
   - zbir: broj kesa, promet, procenat, **iznos za uplatu**, sve iz reda u `obracuni` (ne računa se ponovo);
   - status i, ako je plaćeno, datum uplate;
   - napomena na dnu: „Ovo je obračun provizije platforme, a ne fiskalni račun.“
-- Dugme „Štampaj / sačuvaj kao PDF“: u `js/admin.js` `addEventListener('click', ...)` koji poziva `window.print()`.
+- Dugme „Štampaj / sačuvaj kao PDF“: u `js/obracun.js` `addEventListener('click', ...)` koji poziva `window.print()`.
 - Forma „Označi kao plaćeno“ (POST, samo dok je neplaćeno): `UPDATE obracuni SET status = 'placeno', placeno = NOW() WHERE id = ? AND status = 'neplaceno'`, zatim preusmjerenje na isti obračun.
-- `css/admin.css`: `@media print` sakriva zaglavlje, podnožje, dugmad i forme; crni tekst na bijelom; tabela preko cijele širine.
+- Zaglavlje: `$dodatniCss = 'admin.css'`. U `css/admin.css`: `@media print` sakriva zaglavlje, podnožje, dugmad i forme; crni tekst na bijelom; tabela preko cijele širine.
 
-### 11.3 Monika
+### 11.3 Jovan
+
+**J1 – prijava i odjava admina (`admin/prijava.php`, `admin/odjava.php`)**
+- Isti tok kao `biznis/prijava.php`: `session_start()` prije ispisa; ako `$_SESSION['admin_id']` postoji → `panel.php`; POST `email` i `lozinka`; `SELECT id, lozinka_hash FROM admini WHERE email = ?`; `password_verify`; `session_regenerate_id(true)`; ista poruka za pogrešan email i pogrešnu lozinku.
+- Odjava briše samo `$_SESSION['admin_id']` (`unset`), ne cijelu sesiju, da se ne odjavi i biznis prijavljen u istom pregledaču. Zatim `Location: prijava.php`.
+- Na vrhu svake druge admin stranice: `session_start()`, `db.php`, provjera `admin_id` → inače `prijava.php` + `exit`; zatim provjera da admin još postoji u bazi (kao u `biznis/panel.php`) → inače `odjava.php`.
+- Link ka adminu se **ne** stavlja u javno zaglavlje; admin otvara `/admin/prijava.php` direktno.
+- Zaglavlje: `$putanjaDoKorijena = '../'`, `$dodatniCss = 'biznis.css'` (forma, greške i poruke već postoje tamo; Jovan ne pravi novi CSS).
+- Poruke poslije preusmjerenja: `$_SESSION['porukaAdmin']` (ne `poruka`, jer nju koristi biznis panel).
+- Dok A2 nije spojen, uspješna prijava vodi na `panel.php` koji još ne postoji (404). To je očekivano; prijava se provjerava i time što ponovno otvaranje `prijava.php` odmah preusmjerava dalje.
+- Test: pogrešna lozinka; tačna lozinka; odjava admina ne odjavljuje lokal u istom pregledaču.
+
+**J2 – otvaranje naloga lokalu (`admin/novi-biznis.php`, `js/admin.js`)**
+- Zaglavlje: `$putanjaDoKorijena = '../'`, `$dodatniCss = 'biznis.css'`.
+- Polja: naziv (1–100 znakova), tip (`select`: pekara, restoran, kafić), adresa (1–150), grad (1–50), email (`filter_var(..., FILTER_VALIDATE_EMAIL)`, do 100), početna lozinka (najmanje 8 znakova), procenat (podrazumijevano 15, 0–100).
+- PHP provjera redom, prva greška prekida (kao `biznis/nova-kesa.php`). Ista provjera u `js/admin.js` (Jovanov fajl): polje po polje, `alert` + `return`.
+- Prije upisa `SELECT id FROM biznisi WHERE email = ?` → „Lokal sa tim emailom već postoji.“
+- `INSERT` prepared, `lozinka_hash = password_hash($lozinka, PASSWORD_DEFAULT)`.
+- Poslije: poruka „Nalog otvoren: {naziv}. Pošalji lokalu email i početnu lozinku.“ i `Location: panel.php`. Lozinka se nigdje ne ispisuje.
+- Test: novi lokal se prijavi na `biznis/prijava.php` i objavi kesu.
+
+### 11.4 Monika
 
 **M1 – ograničenje rezervacija (`rezervisi.php`)**
 - Konstanta `const MAKS_AKTIVNIH_REZERVACIJA = 2;`
@@ -508,7 +523,7 @@ Sve iz sekcija 3 i 4 i dalje važi bez izuzetka. Pravila iz sekcije 5 („Mjesec
 - `href` = `'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(kesa.adresa + ', ' + kesa.grad + ', Crna Gora')`; `target = '_blank'`, `rel = 'noopener'`.
 - `encodeURIComponent` je potreban zbog razmaka i slova č, ć, š, ž, đ u adresi; objasniti ga pri odbrani.
 
-### 11.4 Kad je zadatak gotov
+### 11.5 Kad je zadatak gotov
 
 - Radi na `http://localhost/SkoroDzabe/...`, konzola (F12) bez grešaka, provjeren prikaz na telefonu (do 600 px).
 - Svaki ispis kroz `e()`, svaki upit sa spoljnim podatkom kao prepared statement, svaka izmjena podataka preko POST-a i preusmjerenja.
