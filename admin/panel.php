@@ -85,6 +85,39 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     . number_format($procenat, 2, ',', '') . ' %.';
             }
         }
+    } elseif ($akcija === 'obracuni') {
+        $mjesecObracuna = trim($_POST['mjesec'] ?? '');
+
+        // Mjeseci su tekst GGGG-MM, pa poređenje teksta daje isti redosljed kao kalendar.
+        // Obračun se pravi tek za završen mjesec, jer bi inače ostao nepotpun, a drugi se ne može napraviti.
+        if (!jeIspravanMjesec($mjesecObracuna, $mjeseci)) {
+            $_SESSION['greskaAdmin'] = 'Nepoznat mjesec.';
+        } elseif ($mjesecObracuna >= $tekuciMjesec) {
+            $_SESSION['greskaAdmin'] = 'Obračun se pravi tek kad mjesec završi.';
+        } else {
+            // Jedan obračun po lokalu koji je tog mjeseca imao bar jednu preuzetu kesu.
+            // UNIQUE (biznis_id, mjesec) + INSERT IGNORE: postojeći obračun se preskače, pa ponovni klik ne pravi duplikat.
+            $stmt = $conn->prepare(
+                "INSERT IGNORE INTO obracuni (biznis_id, mjesec, broj_kesa, promet, procenat, iznos)
+                 SELECT b.id, ?, COUNT(*), SUM(k.cijena_popust), b.provizija_procenat,
+                        ROUND(SUM(k.cijena_popust) * b.provizija_procenat / 100, 2)
+                 FROM rezervacije r
+                 JOIN kese k ON k.id = r.kesa_id
+                 JOIN biznisi b ON b.id = k.biznis_id
+                 WHERE r.status = 'preuzeto' AND DATE_FORMAT(k.preuzimanje_do, '%Y-%m') = ?
+                 GROUP BY b.id, b.provizija_procenat"
+            );
+            $stmt->bind_param('ss', $mjesecObracuna, $mjesecObracuna);
+            $stmt->execute();
+
+            // Preskočeni duplikati se ne broje, pa je ovo broj novih obračuna.
+            $novih = $stmt->affected_rows;
+            $tekstPoruke = 'Napravljeno obračuna: ' . $novih . ' (' . nazivMjeseca($mjesecObracuna) . ').';
+            if ($novih === 0) {
+                $tekstPoruke .= ' Obračuni već postoje ili nema preuzetih kesa.';
+            }
+            $_SESSION['porukaAdmin'] = $tekstPoruke;
+        }
     }
 
     // Preusmjerenje i poslije greške, da osvježavanje stranice ne pošalje formu ponovo.
@@ -261,5 +294,14 @@ require __DIR__ . '/../includes/header.php';
             </tfoot>
         </table>
     </div>
+
+    <?php if ($mjesec < $tekuciMjesec): ?>
+        <form class="formaObracuni" method="post" action="panel.php">
+            <input type="hidden" name="akcija" value="obracuni">
+            <input type="hidden" name="mjesec" value="<?= e($mjesec) ?>">
+            <button type="submit">Napravi obračune za <?= e(nazivMjeseca($mjesec)) ?></button>
+        </form>
+        <p class="sporedno">Obračun dobija samo lokal sa bar jednom preuzetom kesom. Postojeći obračuni se ne mijenjaju.</p>
+    <?php endif; ?>
 </main>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

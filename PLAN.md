@@ -363,7 +363,7 @@ Redosljed spajanja u Fazi 2: (1) Almedin A1 (baza), sam u Pull Request-u, i posl
 
 ### Faza 2 – Almedin (specifikacija u 11.2)
 - [ ] A1 `baza.sql`: `provizija_procenat`, tabele `admini` i `obracuni`, probni podaci za prošla dva mjeseca, README
-- [ ] A2 `admin/panel.php` + `css/admin.css`: lokali po mjesecu, izmjena procenta, pravljenje obračuna
+- [x] A2 `admin/panel.php` + `css/admin.css`: lokali po mjesecu, izmjena procenta, pravljenje obračuna
 - [ ] A3 `admin/obracun.php` + `js/obracun.js`: obračun za štampu, „Označi kao plaćeno“
 
 ### Faza 2 – Jovan (specifikacija u 11.3)
