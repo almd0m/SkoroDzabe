@@ -38,6 +38,58 @@
     margin-top: 2rem;
 }
 
+/* Na uskom ekranu tabela se pomjera vodoravno unutar omotača, a stranica ostaje iste širine. */
+.omotacTabele {
+    overflow-x: auto;
+    border: 1px solid var(--boja-ivice);
+    border-radius: var(--zaobljenje);
+    background-color: var(--boja-povrsine);
+}
+
+.tabelaLokala {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabelaLokala th,
+.tabelaLokala td {
+    padding: var(--razmak-mali) var(--razmak-srednji);
+    border-bottom: 1px solid var(--boja-razdjelnika);
+    text-align: left;
+    vertical-align: top;
+}
+
+/* Naziv lokala se ne lomi u tri reda na telefonu; ostatak tabele se pomjera vodoravno. */
+.tabelaLokala td:first-child {
+    min-width: 10rem;
+}
+
+.tabelaLokala thead th {
+    background-color: var(--boja-zuta-svijetla);
+    white-space: nowrap;
+}
+
+.tabelaLokala tfoot td {
+    border-bottom: none;
+    font-weight: 600;
+}
+
+/* Brojevi poravnati desno, da se cifre lako porede odozgo nadolje. */
+.tabelaLokala .broj {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.sporedno {
+    font-size: 0.85rem;
+    opacity: 0.75;
+}
+
+.obracunneplaceno {
+    color: var(--boja-crvena);
+    font-weight: 600;
+}
+
 @media (max-width: 600px) {
     .adminStranica {
         padding-top: var(--razmak-srednji);

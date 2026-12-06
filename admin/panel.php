@@ -47,6 +47,76 @@ if (preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', $mjesec) !== 1 || !array_key_exists(
     $mjesec = $tekuciMjesec;
 }
 
+function formatirajIznos($iznos)
+{
+    return number_format((float) $iznos, 2, ',', '') . ' €';
+}
+
+$naziviTipova = ['pekara' => 'Pekara', 'restoran' => 'Restoran', 'kafic' => 'Kafić'];
+$naziviStatusa = ['neplaceno' => 'Neplaćeno', 'placeno' => 'Plaćeno'];
+
+// Upiti za jedan lokal pripremaju se jednom, a u petlji se mijenja samo id lokala.
+// Kesa pripada mjesecu svog preuzimanje_do (PLAN.md, "Mjesec prodaje"), isto kao u obračunu.
+$stmtKese = $conn->prepare(
+    "SELECT COUNT(*) AS broj FROM kese
+     WHERE biznis_id = ? AND DATE_FORMAT(preuzimanje_do, '%Y-%m') = ?"
+);
+$stmtPreuzeto = $conn->prepare(
+    "SELECT COUNT(*) AS preuzeto, COALESCE(SUM(k.cijena_popust), 0) AS promet
+     FROM rezervacije r
+     JOIN kese k ON k.id = r.kesa_id
+     WHERE k.biznis_id = ? AND r.status = 'preuzeto' AND DATE_FORMAT(k.preuzimanje_do, '%Y-%m') = ?"
+);
+$stmtObracun = $conn->prepare('SELECT id, iznos, status FROM obracuni WHERE biznis_id = ? AND mjesec = ?');
+
+$redovi = [];
+$ukupnoPromet = 0;
+$ukupnoProvizija = 0;
+
+// Prikazuju se svi lokali, i oni koji tog mjeseca nijesu ništa prodali.
+$rezultat = $conn->query('SELECT id, naziv, tip, grad, provizija_procenat FROM biznisi ORDER BY naziv');
+while ($lokal = $rezultat->fetch_assoc()) {
+    $biznisId = (int) $lokal['id'];
+
+    $stmtKese->bind_param('is', $biznisId, $mjesec);
+    $stmtKese->execute();
+    $objavljeno = (int) $stmtKese->get_result()->fetch_assoc()['broj'];
+
+    $stmtPreuzeto->bind_param('is', $biznisId, $mjesec);
+    $stmtPreuzeto->execute();
+    $prodaja = $stmtPreuzeto->get_result()->fetch_assoc();
+    $preuzeto = (int) $prodaja['preuzeto'];
+    $promet = (float) $prodaja['promet'];
+
+    $stmtObracun->bind_param('is', $biznisId, $mjesec);
+    $stmtObracun->execute();
+    $obracun = $stmtObracun->get_result()->fetch_assoc();
+
+    // Kad obračun postoji, važi iznos iz njega, jer je izdat i ne računa se ponovo
+    // (procenat lokala se u međuvremenu mogao promijeniti). Inače je provizija samo procjena.
+    if ($obracun !== null) {
+        $provizija = (float) $obracun['iznos'];
+        $procjena = false;
+    } else {
+        $provizija = round($promet * (float) $lokal['provizija_procenat'] / 100, 2);
+        // Lokal bez preuzetih kesa nikad ne dobija obračun, pa njegova nula nije procjena.
+        $procjena = $preuzeto > 0;
+    }
+
+    $redovi[] = [
+        'lokal' => $lokal,
+        'objavljeno' => $objavljeno,
+        'preuzeto' => $preuzeto,
+        'promet' => $promet,
+        'provizija' => $provizija,
+        'procjena' => $procjena,
+        'obracun' => $obracun,
+    ];
+
+    $ukupnoPromet += $promet;
+    $ukupnoProvizija += $provizija;
+}
+
 $naslovStranice = 'Admin panel – SkoroDzabe';
 $putanjaDoKorijena = '../';
 $dodatniCss = 'admin.css';
@@ -79,5 +149,57 @@ require __DIR__ . '/../includes/header.php';
     </form>
 
     <h2>Prodaja za <?= e(nazivMjeseca($mjesec)) ?></h2>
+
+    <div class="omotacTabele">
+        <table class="tabelaLokala">
+            <thead>
+                <tr>
+                    <th>Lokal</th>
+                    <th class="broj">Procenat</th>
+                    <th class="broj">Objava</th>
+                    <th class="broj">Preuzeto</th>
+                    <th class="broj">Promet</th>
+                    <th class="broj">Provizija</th>
+                    <th>Obračun</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($redovi as $red): ?>
+                    <tr>
+                        <td>
+                            <strong><?= e($red['lokal']['naziv']) ?></strong><br>
+                            <span class="sporedno"><?= e($red['lokal']['grad']) ?> · <?= e($naziviTipova[$red['lokal']['tip']]) ?></span>
+                        </td>
+                        <td class="broj"><?= e(number_format((float) $red['lokal']['provizija_procenat'], 2, ',', '')) ?> %</td>
+                        <td class="broj"><?= e($red['objavljeno']) ?></td>
+                        <td class="broj"><?= e($red['preuzeto']) ?></td>
+                        <td class="broj"><?= e(formatirajIznos($red['promet'])) ?></td>
+                        <td class="broj">
+                            <?= e(formatirajIznos($red['provizija'])) ?>
+                            <?php if ($red['procjena']): ?>
+                                <br><span class="sporedno">procjena</span>
+                            <?php endif; ?>
+                        </td>
+                        <td>
+                            <?php if ($red['obracun'] !== null): ?>
+                                <a href="obracun.php?id=<?= e($red['obracun']['id']) ?>">Otvori</a><br>
+                                <span class="obracun<?= e($red['obracun']['status']) ?>"><?= e($naziviStatusa[$red['obracun']['status']]) ?></span>
+                            <?php else: ?>
+                                —
+                            <?php endif; ?>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="4">Ukupno</td>
+                    <td class="broj"><?= e(formatirajIznos($ukupnoPromet)) ?></td>
+                    <td class="broj"><?= e(formatirajIznos($ukupnoProvizija)) ?></td>
+                    <td></td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
 </main>
 <?php require __DIR__ . '/../includes/footer.php'; ?>
