@@ -1,0 +1,33 @@
+/* Stil admin panela i obračuna. Koristi samo promjenljive iz style.css. */
+
+.adminStranica {
+    padding: var(--razmak-veliki) 0 3rem;
+}
+
+.adminStranica h1 {
+    margin-bottom: var(--razmak-srednji);
+    color: var(--boja-crvena-tamna);
+}
+
+/* Poruke poslije preusmjerenja, isto kao u biznis.css (taj fajl se ovdje ne učitava). */
+.poruka,
+.greska {
+    max-width: 32rem;
+    padding: var(--razmak-srednji);
+    border-radius: var(--zaobljenje);
+}
+
+.poruka {
+    background: var(--boja-zuta-svijetla);
+}
+
+.greska {
+    background: var(--boja-crvena);
+    color: var(--boja-povrsine);
+}
+
+@media (max-width: 600px) {
+    .adminStranica {
+        padding-top: var(--razmak-srednji);
+    }
+}
