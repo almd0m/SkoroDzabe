@@ -428,7 +428,7 @@ Fazu 2 rade Almedin, Jovan i Monika. Almedin: baza, admin panel i obračun (A1�
 - Poslije zaštite: `require_once __DIR__ . '/../includes/nedolasci.php';`, da istekle rezervacije budu „nije_preuzeto“ prije brojanja.
 - Izbor mjeseca: GET `mjesec` u formatu `GGGG-MM`, provjera `preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', $mjesec) === 1`, inače tekući mjesec. Padajući meni sa tekućim i 11 prethodnih mjeseci, napravljen u PHP-u petljom sa `DateTimeImmutable`.
 - Prvo `SELECT` svih lokala, pa za svaki lokal u `foreach` prepared upiti za izabrani mjesec. Kolone tabele:
-  - Lokal (naziv, grad, tip) · Procenat · Objavljeno kesa (redovi u `kese`) · Preuzeto · Promet · Provizija · Obračun.
+  - Lokal (naziv, grad, tip) · Procenat · Objava (redovi u `kese`) · Preuzeto · Promet · Provizija · Obračun.
   - Provizija: ako obračun za taj mjesec postoji → `iznos` iz `obracuni`; inače izračun po sekciji 5 uz oznaku „procjena“.
   - Obračun: ako postoji → link `obracun.php?id=…` i status „Plaćeno“/„Neplaćeno“; inače „—“.
   - Prikazuju se svi lokali, i oni sa 0.

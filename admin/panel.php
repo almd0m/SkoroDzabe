@@ -23,12 +23,6 @@ if ($stmt->get_result()->fetch_assoc() === null) {
 require_once __DIR__ . '/../includes/nedolasci.php';
 require_once __DIR__ . '/../includes/mjeseci.php';
 
-// Poruka i greška poslije preusmjerenja prikažu se samo jednom, pa se odmah brišu iz sesije.
-$poruka = $_SESSION['porukaAdmin'] ?? '';
-unset($_SESSION['porukaAdmin']);
-$greska = $_SESSION['greskaAdmin'] ?? '';
-unset($_SESSION['greskaAdmin']);
-
 $sada = new DateTimeImmutable('now', new DateTimeZone('Europe/Podgorica'));
 $tekuciMjesec = $sada->format('Y-m');
 
@@ -41,15 +35,72 @@ for ($i = 0; $i < 12; $i++) {
     $mjeseci[$vrijednost] = nazivMjeseca($vrijednost);
 }
 
-// Prihvata se samo mjesec u formatu GGGG-MM koji postoji u meniju, inače tekući.
-$mjesec = trim($_GET['mjesec'] ?? '');
-if (preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', $mjesec) !== 1 || !array_key_exists($mjesec, $mjeseci)) {
-    $mjesec = $tekuciMjesec;
+// Prihvata se samo mjesec u formatu GGGG-MM koji postoji u meniju.
+function jeIspravanMjesec($mjesec, $mjeseci)
+{
+    return preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', $mjesec) === 1 && array_key_exists($mjesec, $mjeseci);
 }
 
 function formatirajIznos($iznos)
 {
     return number_format((float) $iznos, 2, ',', '') . ' €';
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $akcija = $_POST['akcija'] ?? '';
+
+    // Poslije obrade admin se vraća na mjesec koji je gledao.
+    $mjesecPovratak = trim($_POST['mjesec'] ?? '');
+    if (!jeIspravanMjesec($mjesecPovratak, $mjeseci)) {
+        $mjesecPovratak = $tekuciMjesec;
+    }
+
+    if ($akcija === 'procenat') {
+        $biznisId = filter_var($_POST['biznisId'] ?? '', FILTER_VALIDATE_INT);
+        $procenatTekst = trim($_POST['procenat'] ?? '');
+
+        // Prva greška prekida provjeru.
+        if ($biznisId === false) {
+            $_SESSION['greskaAdmin'] = 'Nepoznat lokal.';
+        } elseif (!is_numeric($procenatTekst) || (float) $procenatTekst < 0 || (float) $procenatTekst > 100) {
+            $_SESSION['greskaAdmin'] = 'Procenat mora biti broj od 0 do 100.';
+        } else {
+            $stmt = $conn->prepare('SELECT naziv FROM biznisi WHERE id = ?');
+            $stmt->bind_param('i', $biznisId);
+            $stmt->execute();
+            $lokal = $stmt->get_result()->fetch_assoc();
+
+            if ($lokal === null) {
+                $_SESSION['greskaAdmin'] = 'Lokal ne postoji.';
+            } else {
+                // Kolona čuva 2 decimale. Zaokružujemo ovdje, da baza i poruka pokažu isti broj.
+                $procenat = round((float) $procenatTekst, 2);
+
+                // Stari obračuni se ne mijenjaju, jer čuvaju svoj procenat. Novi važi za obračune koji se tek prave.
+                $stmt = $conn->prepare('UPDATE biznisi SET provizija_procenat = ? WHERE id = ?');
+                $stmt->bind_param('di', $procenat, $biznisId);
+                $stmt->execute();
+
+                $_SESSION['porukaAdmin'] = 'Procenat za ' . $lokal['naziv'] . ' je sada '
+                    . number_format($procenat, 2, ',', '') . ' %.';
+            }
+        }
+    }
+
+    // Preusmjerenje i poslije greške, da osvježavanje stranice ne pošalje formu ponovo.
+    header('Location: panel.php?mjesec=' . $mjesecPovratak);
+    exit;
+}
+
+// Poruka i greška poslije preusmjerenja prikažu se samo jednom, pa se odmah brišu iz sesije.
+$poruka = $_SESSION['porukaAdmin'] ?? '';
+unset($_SESSION['porukaAdmin']);
+$greska = $_SESSION['greskaAdmin'] ?? '';
+unset($_SESSION['greskaAdmin']);
+
+$mjesec = trim($_GET['mjesec'] ?? '');
+if (!jeIspravanMjesec($mjesec, $mjeseci)) {
+    $mjesec = $tekuciMjesec;
 }
 
 $naziviTipova = ['pekara' => 'Pekara', 'restoran' => 'Restoran', 'kafic' => 'Kafić'];
@@ -149,13 +200,14 @@ require __DIR__ . '/../includes/header.php';
     </form>
 
     <h2>Prodaja za <?= e(nazivMjeseca($mjesec)) ?></h2>
+    <p class="sporedno">Novi procenat važi za obračune koji se tek prave.</p>
 
     <div class="omotacTabele">
         <table class="tabelaLokala">
             <thead>
                 <tr>
                     <th>Lokal</th>
-                    <th class="broj">Procenat</th>
+                    <th>Procenat</th>
                     <th class="broj">Objava</th>
                     <th class="broj">Preuzeto</th>
                     <th class="broj">Promet</th>
@@ -170,7 +222,15 @@ require __DIR__ . '/../includes/header.php';
                             <strong><?= e($red['lokal']['naziv']) ?></strong><br>
                             <span class="sporedno"><?= e($red['lokal']['grad']) ?> · <?= e($naziviTipova[$red['lokal']['tip']]) ?></span>
                         </td>
-                        <td class="broj"><?= e(number_format((float) $red['lokal']['provizija_procenat'], 2, ',', '')) ?> %</td>
+                        <td>
+                            <form class="formaProcenat" method="post" action="panel.php">
+                                <input type="hidden" name="akcija" value="procenat">
+                                <input type="hidden" name="biznisId" value="<?= e($red['lokal']['id']) ?>">
+                                <input type="hidden" name="mjesec" value="<?= e($mjesec) ?>">
+                                <input type="number" name="procenat" value="<?= e($red['lokal']['provizija_procenat']) ?>" step="0.01" min="0" max="100" aria-label="Procenat za <?= e($red['lokal']['naziv']) ?>">
+                                <button type="submit">Sačuvaj</button>
+                            </form>
+                        </td>
                         <td class="broj"><?= e($red['objavljeno']) ?></td>
                         <td class="broj"><?= e($red['preuzeto']) ?></td>
                         <td class="broj"><?= e(formatirajIznos($red['promet'])) ?></td>

@@ -80,6 +80,24 @@
     white-space: nowrap;
 }
 
+/* Polje za procenat i dugme u jednom redu, u ćeliji tabele. */
+.formaProcenat {
+    display: flex;
+    gap: var(--razmak-mali);
+}
+
+.formaProcenat input {
+    width: 6rem;
+    min-height: 44px;
+    padding: var(--razmak-mali);
+    border: 1px solid var(--boja-ivice);
+    border-radius: var(--zaobljenje);
+    background-color: var(--boja-povrsine);
+    color: var(--boja-teksta);
+    font: inherit;
+    text-align: right;
+}
+
 .sporedno {
     font-size: 0.85rem;
     opacity: 0.75;
