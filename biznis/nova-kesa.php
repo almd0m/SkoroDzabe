@@ -21,6 +21,48 @@ $cijenaPopustTekst = '';
 $kolicinaTekst = '';
 $odTekst = '';
 $doTekst = '';
+$kopirano = false;
+
+// "Objavi ponovo": forma se popuni podacima ranije kese, a lokal samo provjeri i pošalje.
+// Uslov biznis_id = ? sprečava da se kopira tuđa kesa; tada forma ostaje prazna.
+$kopijaId = filter_var(trim($_GET['kopija'] ?? ''), FILTER_VALIDATE_INT);
+if ($_SERVER['REQUEST_METHOD'] === 'GET' && $kopijaId !== false) {
+    $stmt = $conn->prepare(
+        'SELECT opis, cijena_prava, cijena_popust, preuzimanje_od, preuzimanje_do
+         FROM kese WHERE id = ? AND biznis_id = ?'
+    );
+    $stmt->bind_param('ii', $kopijaId, $biznisId);
+    $stmt->execute();
+    $original = $stmt->get_result()->fetch_assoc();
+
+    if ($original !== null) {
+        $kopirano = true;
+        $opis = $original['opis'];
+        $cijenaPravaTekst = $original['cijena_prava'];
+        $cijenaPopustTekst = $original['cijena_popust'];
+        // Količina ostaje prazna, jer baza čuva samo preostale kese, a ne koliko ih je objavljeno.
+
+        // Preuzimanje u iste sate i minute kao original, danas. Trajanje se prepisuje,
+        // pa i preuzimanje preko ponoći (npr. 23:00 – 01:00) ostaje ispravno.
+        $zona = new DateTimeZone('Europe/Podgorica');
+        $sada = new DateTimeImmutable('now', $zona);
+        $staroOd = new DateTimeImmutable($original['preuzimanje_od'], $zona);
+        $staroDo = new DateTimeImmutable($original['preuzimanje_do'], $zona);
+        $trajanje = $staroOd->diff($staroDo);
+
+        $novoOd = $sada->setTime((int) $staroOd->format('H'), (int) $staroOd->format('i'));
+        $novoDo = $novoOd->add($trajanje);
+
+        // Ako je današnji kraj već prošao, ponuda se pravi za sutra.
+        if ($novoDo <= $sada) {
+            $novoOd = $novoOd->modify('+1 day');
+            $novoDo = $novoDo->modify('+1 day');
+        }
+
+        $odTekst = $novoOd->format(FORMAT_POLJA);
+        $doTekst = $novoDo->format(FORMAT_POLJA);
+    }
+}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $opis = trim($_POST['opis'] ?? '');
@@ -88,6 +130,9 @@ require __DIR__ . '/../includes/header.php';
     <p><a href="panel.php">&larr; Nazad na panel</a></p>
     <h1>Objavi novu kesu</h1>
     <p>Upiši tačno šta je u kesi, da kupac zna šta dobija.</p>
+    <?php if ($kopirano): ?>
+        <p class="poruka" role="status">Podaci su prepisani iz ranije kese. Upiši broj kesa i provjeri vrijeme preuzimanja.</p>
+    <?php endif; ?>
 
     <?php if ($greska !== ''): ?>
         <p class="greska" role="alert"><?= e($greska) ?></p>
