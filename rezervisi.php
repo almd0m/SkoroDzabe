@@ -5,6 +5,7 @@ require __DIR__ . '/includes/nedolasci.php';
 // Prvih 15 minuta od objave kesu mogu rezervisati samo vjerni kupci.
 const MINUTA_RANE_PONUDE = 15;
 const PREUZIMANJA_ZA_VJERNOG_KUPCA = 6;
+const MAKS_AKTIVNIH_REZERVACIJA = 2;
 
 // Kupac se prepoznaje po telefonu, pa "067 111-222" i "+38267111222" moraju biti isti broj.
 // Ostavljamo samo cifre i vodeći +, a lokalni broj (06...) prevodimo u +382 6...
@@ -68,6 +69,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $kesa !== null) {
         if ($kupac !== null && (int) $kupac['blokiran'] === 1) {
             $blokiranDo = new DateTimeImmutable($kupac['blokiran_do'], new DateTimeZone('Europe/Podgorica'));
             $greska = 'Ovaj broj je blokiran zbog nedolazaka do ' . $blokiranDo->format('d.m.Y. H:i') . '.';
+        }
+    }
+
+    // Ograničenje: jedan broj ne smije pokupiti cijelu ponudu.
+    // Najviše 1 aktivna rezervacija za istu kesu i najviše 2 aktivne ukupno.
+    // Aktivna je samo "rezervisano"; otkazane i istekle (nedolasci.php) se ne broje.
+    if ($greska === '') {
+        $stmt = $conn->prepare("SELECT COUNT(*) AS broj FROM rezervacije WHERE telefon = ? AND kesa_id = ? AND status = 'rezervisano'");
+        $stmt->bind_param('si', $telefon, $kesaId);
+        $stmt->execute();
+        $naOvojKesi = (int) $stmt->get_result()->fetch_assoc()['broj'];
+
+        if ($naOvojKesi > 0) {
+            $greska = 'Već imaš aktivnu rezervaciju za ovu kesu. Kod možeš vidjeti na stranici Moja rezervacija.';
+        }
+    }
+
+    if ($greska === '') {
+        $stmt = $conn->prepare("SELECT COUNT(*) AS broj FROM rezervacije WHERE telefon = ? AND status = 'rezervisano'");
+        $stmt->bind_param('s', $telefon);
+        $stmt->execute();
+        $aktivnih = (int) $stmt->get_result()->fetch_assoc()['broj'];
+
+        if ($aktivnih >= MAKS_AKTIVNIH_REZERVACIJA) {
+            $greska = 'Već imaš ' . MAKS_AKTIVNIH_REZERVACIJA . ' aktivne rezervacije. Preuzmi ili otkaži jednu prije nove.';
         }
     }
 
