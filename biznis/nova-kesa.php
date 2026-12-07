@@ -10,6 +10,15 @@ if (!isset($_SESSION['biznis_id'])) {
 
 $biznisId = (int) $_SESSION['biznis_id'];
 
+// Sesija postoji, a lokal ne (npr. baza je ponovo uvezena): odjavi ga, inače bi upis kese pao.
+$stmt = $conn->prepare('SELECT id FROM biznisi WHERE id = ?');
+$stmt->bind_param('i', $biznisId);
+$stmt->execute();
+if ($stmt->get_result()->fetch_assoc() === null) {
+    header('Location: odjava.php');
+    exit;
+}
+
 const MAX_KESA = 20;
 // Format koji šalje <input type="datetime-local">.
 const FORMAT_POLJA = 'Y-m-d\TH:i';

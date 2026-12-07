@@ -162,11 +162,11 @@ require __DIR__ . '/includes/header.php';
             <p><?= e($kesa['adresa']) ?>, <?= e($kesa['grad']) ?></p>
             <p><strong>Sadržaj:</strong> <?= e($kesa['opis']) ?></p>
             <p class="cijena">
-                <del><?= number_format((float) $kesa['cijena_prava'], 2, ',', '') ?> €</del>
-                <strong><?= number_format((float) $kesa['cijena_popust'], 2, ',', '') ?> €</strong>
+                <del><?= e(number_format((float) $kesa['cijena_prava'], 2, ',', '')) ?> €</del>
+                <strong><?= e(number_format((float) $kesa['cijena_popust'], 2, ',', '')) ?> €</strong>
             </p>
-            <p><strong>Preuzimanje:</strong> <?= $preuzimanjeOd->format('d.m.Y. H:i') ?> – <?= $preuzimanjeDo->format('H:i') ?></p>
-            <p><strong>Slobodnih kesa:</strong> <?= (int) $kesa['kolicina'] ?></p>
+            <p><strong>Preuzimanje:</strong> <?= e($preuzimanjeOd->format('d.m.Y. H:i')) ?> – <?= e($preuzimanjeDo->format('H:i')) ?></p>
+            <p><strong>Slobodnih kesa:</strong> <?= e((int) $kesa['kolicina']) ?></p>
             <?php if ((int) $kesa['rana_ponuda'] === 1): ?>
                 <p><strong>Rana ponuda:</strong> prvih <?= MINUTA_RANE_PONUDE ?> minuta od objave kesu mogu rezervisati samo vjerni kupci (<?= PREUZIMANJA_ZA_VJERNOG_KUPCA ?> preuzimanja zaredom).</p>
             <?php endif; ?>

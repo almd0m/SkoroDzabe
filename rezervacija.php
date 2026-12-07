@@ -112,10 +112,10 @@ require __DIR__ . '/includes/header.php';
             <p><strong>Lokal:</strong> <?= e($rezervacija['naziv']) ?>, <?= e($rezervacija['adresa']) ?>, <?= e($rezervacija['grad']) ?></p>
             <p><strong>Sadržaj:</strong> <?= e($rezervacija['opis']) ?></p>
             <p class="cijena">
-                <del><?= number_format((float) $rezervacija['cijena_prava'], 2, ',', '') ?> €</del>
-                <strong><?= number_format((float) $rezervacija['cijena_popust'], 2, ',', '') ?> €</strong>
+                <del><?= e(number_format((float) $rezervacija['cijena_prava'], 2, ',', '')) ?> €</del>
+                <strong><?= e(number_format((float) $rezervacija['cijena_popust'], 2, ',', '')) ?> €</strong>
             </p>
-            <p><strong>Preuzimanje:</strong> <?= $preuzimanjeOd->format('d.m.Y. H:i') ?> – <?= $preuzimanjeDo->format('H:i') ?></p>
+            <p><strong>Preuzimanje:</strong> <?= e($preuzimanjeOd->format('d.m.Y. H:i')) ?> – <?= e($preuzimanjeDo->format('H:i')) ?></p>
             <p>Plaćanje je na licu mjesta.</p>
 
             <?php if ($rezervacija['status'] === 'rezervisano' && (int) $rezervacija['moze_otkazati'] === 1): ?>

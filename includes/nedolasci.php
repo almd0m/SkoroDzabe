@@ -1,7 +1,8 @@
 <?php
 // Provjera nedolazaka i blokada kupaca.
-// Uključuje se POSLIJE includes/db.php (treba nam $conn), na vrhu ponude.php,
-// rezervisi.php i biznis/panel.php, pa se pokreće na svaki prikaz tih stranica.
+// Uključuje se POSLIJE includes/db.php (treba nam $conn), na vrhu ponude.php, rezervisi.php,
+// rezervacija.php, biznis/panel.php, biznis/statistika.php i admin/panel.php,
+// pa se pokreće na svaki prikaz tih stranica.
 // Uključuje se samo jednom po stranici (const ne smije dvaput).
 
 const BROJ_NEDOLAZAKA_ZA_BLOKADU = 3;
