@@ -224,6 +224,7 @@ require __DIR__ . '/../includes/header.php';
                         <strong><?= number_format($kesa['cijena_popust'], 2, ',', '') . ' €' ?></strong>
                     </p>
                     <p>Preuzimanje: <?= e(formatirajVrijeme($kesa['preuzimanje_od'])) ?> – <?= e(formatirajVrijeme($kesa['preuzimanje_do'])) ?></p>
+                    <p><a href="nova-kesa.php?kopija=<?= (int) $kesa['id'] ?>">Objavi ponovo</a></p>
                 </article>
             <?php endforeach; ?>
         </div>
