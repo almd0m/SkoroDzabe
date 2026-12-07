@@ -362,19 +362,19 @@ Redosljed spajanja u Fazi 2: (1) Almedin A1 (baza), sam u Pull Request-u, i posl
 - [x] `includes/nedolasci.php`
 
 ### Faza 2 – Almedin (specifikacija u 11.2)
-- [ ] A1 `baza.sql`: `provizija_procenat`, tabele `admini` i `obracuni`, probni podaci za prošla dva mjeseca, README
+- [x] A1 `baza.sql`: `provizija_procenat`, tabele `admini` i `obracuni`, probni podaci za prošla dva mjeseca, README
 - [x] A2 `admin/panel.php` + `css/admin.css`: lokali po mjesecu, izmjena procenta, pravljenje obračuna
-- [ ] A3 `admin/obracun.php` + `js/obracun.js`: obračun za štampu, „Označi kao plaćeno“
+- [x] A3 `admin/obracun.php` + `js/obracun.js`: obračun za štampu, „Označi kao plaćeno“
 
 ### Faza 2 – Jovan (specifikacija u 11.3)
-- [ ] J1 `admin/prijava.php`, `admin/odjava.php`: prijava i odjava admina
-- [ ] J2 `admin/novi-biznis.php` + `js/admin.js`: otvaranje naloga lokalu
+- [x] J1 `admin/prijava.php`, `admin/odjava.php`: prijava i odjava admina
+- [x] J2 `admin/novi-biznis.php` + `js/admin.js`: otvaranje naloga lokalu
 
 ### Faza 2 – Monika (specifikacija u 11.4)
-- [ ] M1 `rezervisi.php`: najviše 2 aktivne rezervacije po broju, najviše 1 po kesi
-- [ ] M2 `biznis/statistika.php` + `css/statistika-biznis.css` + link u `biznis/panel.php`
-- [ ] M3 „Objavi ponovo“: `biznis/panel.php` + `biznis/nova-kesa.php`
-- [ ] M4 „Otvori u mapama“: `js/ponude.js`
+- [x] M1 `rezervisi.php`: najviše 2 aktivne rezervacije po broju, najviše 1 po kesi
+- [x] M2 `biznis/statistika.php` + `css/statistika-biznis.css` + link u `biznis/panel.php`
+- [x] M3 „Objavi ponovo“: `biznis/panel.php` + `biznis/nova-kesa.php`
+- [x] M4 „Otvori u mapama“: `js/ponude.js`
 
 ---
 
