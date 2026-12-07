@@ -220,8 +220,8 @@ require __DIR__ . '/../includes/header.php';
                     <p class="status"><?= e($stanje) ?></p>
                     <h3><?= e($kesa['opis']) ?></h3>
                     <p>
-                        <s><?= number_format($kesa['cijena_prava'], 2, ',', '') . ' €' ?></s>
-                        <strong><?= number_format($kesa['cijena_popust'], 2, ',', '') . ' €' ?></strong>
+                        <s><?= e(number_format((float) $kesa['cijena_prava'], 2, ',', '') . ' €') ?></s>
+                        <strong><?= e(number_format((float) $kesa['cijena_popust'], 2, ',', '') . ' €') ?></strong>
                     </p>
                     <p>Preuzimanje: <?= e(formatirajVrijeme($kesa['preuzimanje_od'])) ?> – <?= e(formatirajVrijeme($kesa['preuzimanje_do'])) ?></p>
                     <p><a href="nova-kesa.php?kopija=<?= (int) $kesa['id'] ?>">Objavi ponovo</a></p>

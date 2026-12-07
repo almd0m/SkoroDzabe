@@ -49,3 +49,5 @@ Probni nalog za admina: `admin@skorodzabe.me` / `admin1234`, prijava na `http://
      ```
    - u phpMyAdmin-u hostinga, tabela `admini` → red `admin@skorodzabe.me` → **Edit** → u `lozinka_hash` zalijepi novi hash → **Go**;
    - novu lozinku ne upisuj nigdje u repo.
+7. **Na dan prezentacije** uradi Import `baza.sql` 30–60 minuta prije demo-a, da probne kese budu aktivne, a zatim ponovo promijeni lozinku admina (korak 6), jer Import vraća `admin1234`.
+8. Niko ne klikće „Napravi obračune“ prije demo-a: obračun za prošli mjesec pravi se uživo, a drugi put se ne može napraviti (dugme bi dalo „Napravljeno obračuna: 0“).
