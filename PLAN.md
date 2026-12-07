@@ -61,7 +61,7 @@ Nadogradnju rade **Almedin, Jovan i Monika**. Pravilo vlasništva iz Faze 1 za n
 
 | Član | Dio | Fajlovi koje mijenja |
 | --- | --- | --- |
-| Almedin Mekić | Baza za Fazu 2, admin panel, obračun provizije | `baza.sql`, `README.md`, `admin/panel.php`, `admin/obracun.php`, `css/admin.css`, `js/obracun.js` |
+| Almedin Mekić | Baza za Fazu 2, admin panel, obračun provizije | `baza.sql`, `README.md`, `admin/panel.php`, `admin/obracun.php`, `css/admin.css`, `js/obracun.js`, `includes/mjeseci.php` |
 | Jovan Vojinović | Prijava admina, otvaranje naloga lokalu | `admin/prijava.php`, `admin/odjava.php`, `admin/novi-biznis.php`, `js/admin.js` |
 | Monika Velimirović | Ograničenje rezervacija, statistika za biznis, „Objavi ponovo“, „Otvori u mapama“ | `rezervisi.php`, `biznis/statistika.php`, `css/statistika-biznis.css`, `biznis/panel.php`, `biznis/nova-kesa.php`, `js/ponude.js` |
 
@@ -278,6 +278,7 @@ SkoroDzabe/
 ├── includes/
 │   ├── db.php           konekcija + funkcija e() (Almedin)
 │   ├── nedolasci.php    nedolasci i blokade (Lazar)
+│   ├── mjeseci.php      nazivi mjeseci (Faza 2: Almedin)
 │   ├── header.php       zaglavlje (Jovana)
 │   └── footer.php       podnožje (Jovana)
 ├── css/
@@ -362,7 +363,7 @@ Redosljed spajanja u Fazi 2: (1) Almedin A1 (baza), sam u Pull Request-u, i posl
 
 ### Faza 2 – Almedin (specifikacija u 11.2)
 - [ ] A1 `baza.sql`: `provizija_procenat`, tabele `admini` i `obracuni`, probni podaci za prošla dva mjeseca, README
-- [ ] A2 `admin/panel.php` + `css/admin.css`: lokali po mjesecu, izmjena procenta, pravljenje obračuna
+- [x] A2 `admin/panel.php` + `css/admin.css`: lokali po mjesecu, izmjena procenta, pravljenje obračuna
 - [ ] A3 `admin/obracun.php` + `js/obracun.js`: obračun za štampu, „Označi kao plaćeno“
 
 ### Faza 2 – Jovan (specifikacija u 11.3)
@@ -427,7 +428,7 @@ Fazu 2 rade Almedin, Jovan i Monika. Almedin: baza, admin panel i obračun (A1�
 - Poslije zaštite: `require_once __DIR__ . '/../includes/nedolasci.php';`, da istekle rezervacije budu „nije_preuzeto“ prije brojanja.
 - Izbor mjeseca: GET `mjesec` u formatu `GGGG-MM`, provjera `preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', $mjesec) === 1`, inače tekući mjesec. Padajući meni sa tekućim i 11 prethodnih mjeseci, napravljen u PHP-u petljom sa `DateTimeImmutable`.
 - Prvo `SELECT` svih lokala, pa za svaki lokal u `foreach` prepared upiti za izabrani mjesec. Kolone tabele:
-  - Lokal (naziv, grad, tip) · Procenat · Objavljeno kesa (redovi u `kese`) · Preuzeto · Promet · Provizija · Obračun.
+  - Lokal (naziv, grad, tip) · Procenat · Objava (redovi u `kese`) · Preuzeto · Promet · Provizija · Obračun.
   - Provizija: ako obračun za taj mjesec postoji → `iznos` iz `obracuni`; inače izračun po sekciji 5 uz oznaku „procjena“.
   - Obračun: ako postoji → link `obracun.php?id=…` i status „Plaćeno“/„Neplaćeno“; inače „—“.
   - Prikazuju se svi lokali, i oni sa 0.

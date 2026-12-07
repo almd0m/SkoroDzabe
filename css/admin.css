@@ -1,0 +1,124 @@
+/* Stil admin panela i obračuna. Koristi samo promjenljive iz style.css. */
+
+.adminStranica {
+    padding: var(--razmak-veliki) 0 3rem;
+}
+
+.adminStranica h1 {
+    margin-bottom: var(--razmak-srednji);
+    color: var(--boja-crvena-tamna);
+}
+
+/* Poruke poslije preusmjerenja, isto kao u biznis.css (taj fajl se ovdje ne učitava). */
+.poruka,
+.greska {
+    max-width: 32rem;
+    padding: var(--razmak-srednji);
+    border-radius: var(--zaobljenje);
+}
+
+.poruka {
+    background: var(--boja-zuta-svijetla);
+}
+
+.greska {
+    background: var(--boja-crvena);
+    color: var(--boja-povrsine);
+}
+
+/* Polje i dugme u jednom redu, dugme poravnato sa donjom ivicom polja. */
+.izborMjeseca {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--razmak-srednji);
+    margin-top: var(--razmak-veliki);
+}
+
+.adminStranica h2 {
+    margin-top: 2rem;
+}
+
+/* Na uskom ekranu tabela se pomjera vodoravno unutar omotača, a stranica ostaje iste širine. */
+.omotacTabele {
+    overflow-x: auto;
+    border: 1px solid var(--boja-ivice);
+    border-radius: var(--zaobljenje);
+    background-color: var(--boja-povrsine);
+}
+
+.tabelaLokala {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabelaLokala th,
+.tabelaLokala td {
+    padding: var(--razmak-mali) var(--razmak-srednji);
+    border-bottom: 1px solid var(--boja-razdjelnika);
+    text-align: left;
+    vertical-align: top;
+}
+
+/* Naziv lokala se ne lomi u tri reda na telefonu; ostatak tabele se pomjera vodoravno. */
+.tabelaLokala td:first-child {
+    min-width: 10rem;
+}
+
+.tabelaLokala thead th {
+    background-color: var(--boja-zuta-svijetla);
+    white-space: nowrap;
+}
+
+.tabelaLokala tfoot td {
+    border-bottom: none;
+    font-weight: 600;
+}
+
+/* Brojevi poravnati desno, da se cifre lako porede odozgo nadolje. */
+.tabelaLokala .broj {
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* Polje za procenat i dugme u jednom redu, u ćeliji tabele. */
+.formaProcenat {
+    display: flex;
+    gap: var(--razmak-mali);
+}
+
+.formaProcenat input {
+    width: 6rem;
+    min-height: 44px;
+    padding: var(--razmak-mali);
+    border: 1px solid var(--boja-ivice);
+    border-radius: var(--zaobljenje);
+    background-color: var(--boja-povrsine);
+    color: var(--boja-teksta);
+    font: inherit;
+    text-align: right;
+}
+
+.formaObracuni {
+    margin-top: var(--razmak-veliki);
+}
+
+.sporedno {
+    font-size: 0.85rem;
+    opacity: 0.75;
+}
+
+.obracunneplaceno {
+    color: var(--boja-crvena);
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    .adminStranica {
+        padding-top: var(--razmak-srednji);
+    }
+
+    .izborMjeseca {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
