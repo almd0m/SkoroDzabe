@@ -1,0 +1,104 @@
+/* Stil statistike za biznis (Monika). Kartice kao u statistika.css, samo sa promjenljivim iz style.css. */
+
+.statistikaBiznisa {
+    padding: var(--razmak-veliki) 0 3rem;
+}
+
+.statistikaBiznisa h1 {
+    margin-bottom: var(--razmak-srednji);
+    color: var(--boja-crvena-tamna);
+}
+
+.statistikaBiznisa h2 {
+    margin-top: 2rem;
+}
+
+/* Tri dugmeta za period u jednom redu; izabrani period je puno dugme, ostali samo okvir. */
+.izborPerioda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--razmak-mali);
+}
+
+.dugmeSporedno {
+    background-color: var(--boja-povrsine);
+    color: var(--boja-crvena);
+}
+
+.statistikaBiznisa .kartica {
+    border: none;
+    border-top: 8px solid var(--boja-crvena);
+    box-shadow: 6px 7px 0 var(--boja-sjenke);
+    text-align: center;
+}
+
+.statistikaBiznisa .brojka {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--boja-crvena-tamna);
+    white-space: nowrap;
+}
+
+.statistikaBiznisa .opisBrojke {
+    margin: var(--razmak-mali) 0 0;
+    font-weight: 600;
+}
+
+.statistikaBiznisa .napomena {
+    margin: var(--razmak-mali) 0 0;
+    font-size: 0.85rem;
+}
+
+/* Na uskom ekranu tabela se pomjera vodoravno unutar omotača, a stranica ostaje iste širine. */
+.omotacTabele {
+    overflow-x: auto;
+    border: 1px solid var(--boja-ivice);
+    border-radius: var(--zaobljenje);
+    background-color: var(--boja-povrsine);
+}
+
+.tabelaObracuna {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabelaObracuna th,
+.tabelaObracuna td {
+    padding: var(--razmak-mali) var(--razmak-srednji);
+    border-bottom: 1px solid var(--boja-razdjelnika);
+    text-align: left;
+    white-space: nowrap;
+}
+
+.tabelaObracuna thead th {
+    background-color: var(--boja-zuta-svijetla);
+}
+
+/* Brojevi poravnati desno, da se cifre lako porede odozgo nadolje. */
+.tabelaObracuna .broj {
+    text-align: right;
+}
+
+.obracunneplaceno {
+    color: var(--boja-crvena);
+    font-weight: 600;
+}
+
+/* Iznos u eurima ne smije da se prelomi, pa na užim ekranima idu dvije kolone. */
+@media (max-width: 800px) {
+    .statistikaBiznisa .kartice {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .statistikaBiznisa {
+        padding-top: var(--razmak-srednji);
+    }
+
+    .statistikaBiznisa .kartice {
+        grid-template-columns: 1fr;
+    }
+}

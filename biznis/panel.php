@@ -149,6 +149,7 @@ require __DIR__ . '/../includes/header.php';
     <p><?= e($biznis['grad']) ?></p>
     <p>
         <a class="dugme" href="nova-kesa.php">Objavi novu kesu</a>
+        <a href="statistika.php">Statistika</a>
         <a href="odjava.php">Odjava</a>
     </p>
 
