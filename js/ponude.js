@@ -81,6 +81,19 @@ function napraviKarticu(kesa) {
     mjesto.className = 'kesaPodaci';
     mjesto.textContent = kesa.grad + ', ' + kesa.adresa;
 
+    // Običan link ka Google mapama, bez biblioteke za mape. encodeURIComponent pretvara
+    // razmake, zareze i slova č, ć, š, ž, đ u oblik koji smije stajati u adresi stranice.
+    const mapa = document.createElement('a');
+    mapa.href = 'https://www.google.com/maps/search/?api=1&query=' +
+        encodeURIComponent(kesa.adresa + ', ' + kesa.grad + ', Crna Gora');
+    mapa.target = '_blank';
+    mapa.rel = 'noopener';
+    mapa.textContent = 'Otvori u mapama';
+
+    const redMapa = document.createElement('p');
+    redMapa.className = 'kesaPodaci';
+    redMapa.append(mapa);
+
     const opis = document.createElement('p');
     opis.textContent = kesa.opis;
 
@@ -107,7 +120,7 @@ function napraviKarticu(kesa) {
     dugme.href = 'rezervisi.php?kesa=' + kesa.id;
     dugme.textContent = 'Rezerviši';
 
-    kartica.append(naziv, tip, mjesto, opis, cijena, preuzimanje, tekstOdbrojavanja, kolicina, dugme);
+    kartica.append(naziv, tip, mjesto, redMapa, opis, cijena, preuzimanje, tekstOdbrojavanja, kolicina, dugme);
 
     const krajRanePonude = new Date(new Date(kesa.kreirano).getTime() + MINUTA_RANE_PONUDE * 60 * 1000);
 
