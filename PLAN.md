@@ -47,11 +47,11 @@ Van projekta (namjerno): online plaćanje, nalozi za kupce, mobilna aplikacija, 
 
 | Član | Dio | Fajlovi |
 | --- | --- | --- |
-| Almedin Mekić | Baza, struktura, statistika, spajanje | `baza.sql`, `includes/db.php`, `statistika.php`, `README.md`, `PLAN.md` |
+| Almedin Mekić | Baza, struktura, statistika, spajanje | `baza.sql`, `includes/db.php`, `statistika.php`, `css/statistika.css`, `README.md`, `PLAN.md` |
 | Jovana Ljepavić | Dizajn, početna, zaglavlje/podnožje | `css/style.css`, `includes/header.php`, `includes/footer.php`, `index.php` |
 | Jovan Vojinović | Lista ponuda | `ponude.php`, `js/ponude.js`, `css/ponude.css` |
 | Monika Velimirović | Rezervacija i otkazivanje | `rezervisi.php`, `rezervacija.php`, `js/rezervacija.js` |
-| Lazar Bulatović | Biznis panel, nedolasci | `biznis/prijava.php`, `biznis/odjava.php`, `biznis/panel.php`, `biznis/nova-kesa.php`, `includes/nedolasci.php`, `js/biznis.js` |
+| Lazar Bulatović | Biznis panel, nedolasci | `biznis/prijava.php`, `biznis/odjava.php`, `biznis/panel.php`, `biznis/nova-kesa.php`, `includes/nedolasci.php`, `js/biznis.js`, `css/biznis.css` |
 
 **Pravilo vlasništva (Faza 1):** svako mijenja samo svoje fajlove. Ako zadatak traži izmjenu tuđeg fajla (npr. novu klasu u `style.css` ili kolonu u `baza.sql`), ne mijenjaj ga sam, nego napiši vlasniku tačno šta treba promijeniti.
 
@@ -236,7 +236,7 @@ Prije toga se provjeri: broj nije blokiran (`blokiran_do IS NULL OR blokiran_do 
 
 **Potvrda koda (Lazar, `biznis/panel.php`):** kod se traži samo među rezervacijama kesa **tog** biznisa (`kese.biznis_id = $_SESSION['biznis_id']`) sa statusom „rezervisano“. Status → „preuzeto“, `kupci.preuzeto_zaredom + 1`.
 
-**Nedolasci (Lazar, `includes/nedolasci.php`):** uključuje se na vrhu `ponude.php`, `rezervisi.php` i `biznis/panel.php`. Radi redom:
+**Nedolasci (Lazar, `includes/nedolasci.php`):** uključuje se na vrhu `ponude.php`, `rezervisi.php`, `rezervacija.php`, `biznis/panel.php`, `biznis/statistika.php` i `admin/panel.php`. Radi redom:
 1. Rezervacije „rezervisano“ čije je `kese.preuzimanje_do < NOW()` → `nije_preuzeto`.
 2. Tim kupcima `preuzeto_zaredom = 0`.
 3. Kupcima sa 3+ rezervacije `nije_preuzeto` u posljednjih 30 dana → `blokiran_do = NOW() + INTERVAL 7 DAY` (ako već nisu blokirani).
@@ -284,6 +284,8 @@ SkoroDzabe/
 ├── css/
 │   ├── style.css        zajednički dizajn (Jovana)
 │   ├── ponude.css       (Jovan)
+│   ├── biznis.css       biznis stranice, prijava admina, novi lokal (Lazar)
+│   ├── statistika.css   javna statistika (Almedin)
 │   ├── admin.css        (Faza 2: Almedin)
 │   └── statistika-biznis.css (Faza 2: Monika)
 ├── js/
@@ -380,8 +382,8 @@ Redosljed spajanja u Fazi 2: (1) Almedin A1 (baza), sam u Pull Request-u, i posl
 
 ## 10. Demo na prezentaciji
 
-1. Lazar se prijavi kao „Pekara Centar“ i objavi kesu (može preko „Objavi ponovo“).
-2. QR kod na platnu → neko iz publike rezerviše i dobije kod.
+1. Lazar se prijavi kao „Pekara Centar“ i uživo objavi kesu (može preko „Objavi ponovo“). Na listi ponuda pokaže oznaku rane ponude: prvih 15 minuta tu kesu mogu rezervisati samo vjerni kupci.
+2. QR kod na platnu → neko iz publike rezerviše jednu od kesa koje su već aktivne poslije Import-a i dobije kod.
 3. Jovan pokaže listu: broj slobodnih kesa se smanjio.
 4. Monika pokaže „moja rezervacija“.
 5. Lazar unese kod → „preuzeto“.
@@ -407,7 +409,7 @@ Fazu 2 rade Almedin, Jovan i Monika. Almedin: baza, admin panel i obračun (A1�
 3. **J1** (Jovan, grana `jovan-admin-prijava`) odmah poslije A1. Mali je, a A2, A3 i J2 zavise od prijave admina, pa treba da bude spojen što prije.
 4. Poslije J1, paralelno: Almedin `almedin-admin-panel` (A2) i `almedin-obracun` (A3); Jovan `jovan-novi-lokal` (J2); Monika `monika-statistika` (M2), `monika-objavi-ponovo` (M3), `monika-mape` (M4).
 
-**Zaštita admin stranica (isto u svim fajlovima u `admin/` osim `prijava.php`):** `session_start()`; `require __DIR__ . '/../includes/db.php';`; ako nema `$_SESSION['admin_id']` → `Location: prijava.php` + `exit`; zatim `SELECT id FROM admini WHERE id = ?` i, ako admin više ne postoji (npr. poslije Import-a), `Location: odjava.php` + `exit`. Poruke poslije preusmjerenja idu u `$_SESSION['porukaAdmin']`.
+**Zaštita admin stranica (isto u svim fajlovima u `admin/` osim `prijava.php`):** `session_start()`; `require __DIR__ . '/../includes/db.php';`; ako nema `$_SESSION['admin_id']` → `Location: prijava.php` + `exit`; zatim `SELECT id FROM admini WHERE id = ?` i, ako admin više ne postoji (npr. red je obrisan iz tabele `admini`; Import ga vraća sa istim id-em), `Location: odjava.php` + `exit`. Poruke poslije preusmjerenja idu u `$_SESSION['porukaAdmin']`, a greške u `$_SESSION['greskaAdmin']` (prikaz crveno, klasa `.greska`); obje se prikažu jednom i odmah brišu sa `unset`.
 
 ### 11.2 Almedin
 
@@ -426,7 +428,7 @@ Fazu 2 rade Almedin, Jovan i Monika. Almedin: baza, admin panel i obračun (A1�
 
 **A2 – pregled lokala i pravljenje obračuna (`admin/panel.php`, `css/admin.css`)**
 - Poslije zaštite: `require_once __DIR__ . '/../includes/nedolasci.php';`, da istekle rezervacije budu „nije_preuzeto“ prije brojanja.
-- Izbor mjeseca: GET `mjesec` u formatu `GGGG-MM`, provjera `preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', $mjesec) === 1`, inače tekući mjesec. Padajući meni sa tekućim i 11 prethodnih mjeseci, napravljen u PHP-u petljom sa `DateTimeImmutable`.
+- Izbor mjeseca: GET `mjesec` u formatu `GGGG-MM`, provjera `preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', $mjesec) === 1` i da je mjesec u padajućem meniju (`array_key_exists`), inače tekući mjesec. Padajući meni sa tekućim i 11 prethodnih mjeseci, napravljen u PHP-u petljom sa `DateTimeImmutable`.
 - Prvo `SELECT` svih lokala, pa za svaki lokal u `foreach` prepared upiti za izabrani mjesec. Kolone tabele:
   - Lokal (naziv, grad, tip) · Procenat · Objava (redovi u `kese`) · Preuzeto · Promet · Provizija · Obračun.
   - Provizija: ako obračun za taj mjesec postoji → `iznos` iz `obracuni`; inače izračun po sekciji 5 uz oznaku „procjena“.
@@ -472,7 +474,7 @@ Fazu 2 rade Almedin, Jovan i Monika. Almedin: baza, admin panel i obračun (A1�
 - Na vrhu svake druge admin stranice: `session_start()`, `db.php`, provjera `admin_id` → inače `prijava.php` + `exit`; zatim provjera da admin još postoji u bazi (kao u `biznis/panel.php`) → inače `odjava.php`.
 - Link ka adminu se **ne** stavlja u javno zaglavlje; admin otvara `/admin/prijava.php` direktno.
 - Zaglavlje: `$putanjaDoKorijena = '../'`, `$dodatniCss = 'biznis.css'` (forma, greške i poruke već postoje tamo; Jovan ne pravi novi CSS).
-- Poruke poslije preusmjerenja: `$_SESSION['porukaAdmin']` (ne `poruka`, jer nju koristi biznis panel).
+- Poruke poslije preusmjerenja: `$_SESSION['porukaAdmin']` (ne `poruka`, jer nju koristi biznis panel), a greške `$_SESSION['greskaAdmin']`.
 - Dok A2 nije spojen, uspješna prijava vodi na `panel.php` koji još ne postoji (404). To je očekivano; prijava se provjerava i time što ponovno otvaranje `prijava.php` odmah preusmjerava dalje.
 - Test: pogrešna lozinka; tačna lozinka; odjava admina ne odjavljuje lokal u istom pregledaču.
 
