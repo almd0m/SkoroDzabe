@@ -72,14 +72,14 @@
     gap: 14px;
 }
 
-/* Kartica je mreža sa tri kolone: oznaka tipa i dugme za mapu zauzimaju koliko im treba,
-   a srednja kolona ostatak. Svaki dio kartice ima svoj red, pa redosljed ne zavisi od
+/* Kartica je mreža sa tri kolone: oznaka tipa i oznaka rane ponude zauzimaju koliko im
+   treba, a ostali dijelovi idu preko cijele širine. Svaki dio kartice ima svoj red, pa redosljed ne zavisi od
    toga da li kartica ima oznaku rane ponude. Zadnji red (dugme) se širi, da dugmad
    u istom redu kartica budu poravnata. */
 .ponudeStranica .kartica {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-rows: repeat(9, auto) 1fr;
+    grid-template-rows: repeat(10, auto) 1fr;
     align-items: center;
     gap: 10px 8px;
     padding: 16px;
@@ -160,7 +160,6 @@
 .ponudeStranica .kesaMjesto {
     display: flex;
     grid-row: 3;
-    grid-column: 1 / 3;
     align-items: flex-start;
     gap: 6px;
     font-size: 0.875rem;
@@ -179,9 +178,11 @@
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
+/* Dugme za mape ima svoj red ispod adrese, pa duga adresa ne može ići ispod njega. */
 .ponudeStranica .kesaMapa {
-    grid-row: 3;
-    grid-column: 3 / 4;
+    grid-row: 4;
+    justify-self: start;
+    margin-top: -2px;
 }
 
 .ponudeStranica .kesaMapa .dugme::after {
@@ -189,21 +190,21 @@
 }
 
 .ponudeStranica .kesaOpis {
-    grid-row: 4;
+    grid-row: 5;
     line-height: 1.45;
 }
 
 /* Isprekidana linija iznad cijene. */
 .ponudeStranica .kartica::before {
     content: "";
-    grid-row: 5;
+    grid-row: 6;
     grid-column: 1 / -1;
     border-top: 1px dashed var(--boja-ivice);
 }
 
 .ponudeStranica .cijena {
     display: flex;
-    grid-row: 6;
+    grid-row: 7;
     align-items: baseline;
     justify-self: start;
     gap: 8px;
@@ -221,7 +222,7 @@
 
 /* Tekst odbrojavanja je duži od mjesta pored cijene, pa oznaka stoji u svom redu ispod nje. */
 .ponudeStranica .odbrojavanje {
-    grid-row: 7;
+    grid-row: 8;
     justify-self: start;
     padding: 6px 10px;
     border-radius: 999px;
@@ -258,17 +259,17 @@
 }
 
 .ponudeStranica .kesaPreuzimanje {
-    grid-row: 8;
+    grid-row: 9;
 }
 
 .ponudeStranica .kesaKolicina {
-    grid-row: 9;
+    grid-row: 10;
     margin-top: -6px;
 }
 
 /* Dugme „Rezerviši“ ide na dno kartice, pa su dugmad u istom redu bez obzira na dužinu opisa. */
 .ponudeStranica .kartica > .dugme {
-    grid-row: 10;
+    grid-row: 11;
     align-self: end;
     width: 100%;
     min-height: 50px;
