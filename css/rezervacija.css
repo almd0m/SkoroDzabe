@@ -1,0 +1,461 @@
+/* Stil rezervacije kese i stranice Moja rezervacija. Koristi samo promjenljive iz style.css. */
+
+.rezervacijaStranica {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 18px 0 2rem;
+}
+
+.rezervacijaStranica h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+.rezervacijaStranica .poruka,
+.rezervacijaStranica .greska {
+    margin: 0;
+}
+
+.obavjestenje {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.obavjestenje p {
+    margin: 0;
+}
+
+/* Kartica kese: naziv i adresa lijevo, cijena desno. */
+.kesaRezervacije,
+.detaljiRezervacije {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 22px;
+}
+
+.kesaZaglavlje {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.kesaZaglavlje h2 {
+    margin: 0;
+    font-size: 1.375rem;
+}
+
+.kesaZaglavlje .sporedno {
+    margin: 4px 0 0;
+    font-size: 0.875rem;
+}
+
+.kesaZaglavlje .cijena {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: flex-end;
+    margin: 0;
+    line-height: 1;
+}
+
+.kesaZaglavlje .cijena del {
+    font-size: 0.8125rem;
+}
+
+.kesaZaglavlje .cijena strong {
+    font-size: 1.875rem;
+}
+
+.sadrzajKese {
+    margin: 0;
+    line-height: 1.45;
+}
+
+/* Dva mala polja: vrijeme preuzimanja i broj slobodnih kesa. */
+/* Kućica sa brojem kesa uzima koliko joj treba, a vrijeme preuzimanja ostatak, da stane u jedan red. */
+.kesaCinjenice {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+}
+
+.kesaCinjenice div {
+    padding: 10px 12px;
+    border-radius: 14px;
+    background-color: var(--boja-pozadine);
+}
+
+.kesaCinjenice p {
+    margin: 0;
+}
+
+.kesaCinjenice p:first-child {
+    font-size: 0.75rem;
+    color: var(--boja-teksta-sporedna);
+}
+
+.kesaCinjenice p:last-child {
+    margin-top: 2px;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.napomenaRane {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background-color: var(--boja-zuta-50);
+    font-size: 0.875rem;
+    line-height: 1.45;
+}
+
+.stubacForme {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.poljaKupca {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.pomocniTekst {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--boja-teksta-sporedna);
+}
+
+.pravilaRezervacije {
+    margin: 0;
+    padding: 12px 14px 12px 32px;
+    border: 1px solid var(--boja-ivice);
+    border-radius: 14px;
+    background-color: var(--boja-povrsine);
+    font-size: 0.875rem;
+    line-height: 1.55;
+}
+
+.dugmeSaCijenom {
+    justify-content: space-between;
+    width: 100%;
+    min-height: 56px;
+    padding: 0 22px;
+    font-weight: 700;
+}
+
+.cijenaDugmeta {
+    font-family: var(--font-naslova);
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+/* Moja rezervacija: žuti listić sa kodom. */
+.prikazRezervacije,
+.stubacRezervacije {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.listic {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 18px 22px;
+    border-radius: 26px;
+    background-color: var(--boja-zuta);
+    text-align: center;
+    animation: ulazListica 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Preuzeta, otkazana i neiskorišćena rezervacija nemaju žuti listić. */
+.listic:not(.statusrezervisano) {
+    background-color: var(--boja-neutralna);
+}
+
+.listic h2 {
+    margin: 0;
+    font-size: 1.75rem;
+    line-height: 1.05;
+    color: var(--boja-crvena-tamna);
+}
+
+.listic p {
+    margin: 0;
+}
+
+/* Kiflica namigne kad se pojave sve četiri cifre. */
+.kiflicaListica {
+    --kasnjenje-namiga: 0.8s;
+    position: relative;
+    width: 64px;
+    height: 64px;
+}
+
+.kiflicaListica .kiflica {
+    width: 100%;
+    height: 100%;
+}
+
+.kodPlocice {
+    display: flex;
+    gap: 10px;
+    margin: 6px 0 4px;
+}
+
+.kodPlocice span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 78px;
+    border: 2px solid var(--boja-teksta);
+    border-radius: 16px;
+    background-color: var(--boja-povrsine);
+    box-shadow: 0 5px 0 var(--boja-teksta);
+    color: var(--boja-crvena-tamna);
+    font-family: var(--font-naslova);
+    font-size: 3rem;
+    font-weight: 800;
+    animation: uskociCifru 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+
+/* Cifre uskaču jedna za drugom. */
+.kodPlocice span:nth-child(1) {
+    animation-delay: 0.15s;
+}
+
+.kodPlocice span:nth-child(2) {
+    animation-delay: 0.25s;
+}
+
+.kodPlocice span:nth-child(3) {
+    animation-delay: 0.35s;
+}
+
+.kodPlocice span:nth-child(4) {
+    animation-delay: 0.45s;
+}
+
+@keyframes ulazListica {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.97);
+    }
+}
+
+@keyframes uskociCifru {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.8);
+    }
+}
+
+/* Oznaka statusa: boja zavisi od statusa rezervacije. */
+.oznakaStatusa {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 700;
+}
+
+.oznakaStatusa::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+.oznakaStatusa.statusrezervisano {
+    background-color: var(--boja-crvena-50);
+    color: var(--boja-crvena-tamna);
+}
+
+.oznakaStatusa.statuspreuzeto {
+    background-color: var(--boja-zuta-50);
+    color: var(--boja-logo);
+}
+
+.oznakaStatusa.statusotkazano,
+.oznakaStatusa.statusnije_preuzeto {
+    background-color: var(--boja-povrsine);
+    color: var(--boja-teksta-sporedna);
+}
+
+.preuzimanjeRed {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 8px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background-color: var(--boja-pozadine);
+    font-size: 0.875rem;
+}
+
+.preuzimanjeRed strong {
+    font-variant-numeric: tabular-nums;
+}
+
+.preuzimanjeRed .sporedno {
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.detaljiRezervacije > .dugme {
+    min-height: 48px;
+}
+
+/* Otkazivanje je odvojeno isprekidanom linijom, da se ne klikne slučajno. */
+.formaOtkazivanja {
+    padding-top: 12px;
+    border-top: 1px dashed var(--boja-ivice);
+    text-align: center;
+}
+
+.formaOtkazivanja button {
+    width: 100%;
+    min-height: 48px;
+}
+
+.formaOtkazivanja .sporedno,
+.napomenaOtkazivanja {
+    margin: 6px 0 0;
+    font-size: 0.8125rem;
+}
+
+/* Pretraga rezervacije: u kartici, ili sklopljena ispod prikazane rezervacije. */
+.pretragaRezervacije h2 {
+    margin: 0 0 14px;
+}
+
+.drugaRezervacija {
+    padding: 4px 16px;
+}
+
+.drugaRezervacija summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Znak pokazuje da se dio otvara (+) i zatvara (−). */
+.drugaRezervacija summary::after {
+    content: "+";
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--boja-teksta-sporedna);
+}
+
+.drugaRezervacija[open] summary::after {
+    content: "−";
+}
+
+.drugaRezervacija form {
+    padding: 4px 0 16px;
+}
+
+/* Kod se upisuje krupno, cifre razmaknute kao na pločicama. */
+.rezervacijaStranica #kod {
+    min-height: 56px;
+    font-family: var(--font-naslova);
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: 0.3em;
+    text-align: center;
+}
+
+@media (min-width: 768px) {
+    .rezervacijaStranica {
+        gap: 20px;
+        padding-top: 32px;
+    }
+
+    .rezervacijaStranica h1 {
+        font-size: 2.5rem;
+    }
+
+    .rezervacijaStranica > .dugmeNazad {
+        align-self: flex-start;
+        margin-bottom: -8px;
+    }
+
+    /* Desktop: kartica kese lijevo, forma desno. */
+    .rezervacijaRaspored,
+    .prikazRezervacije {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        gap: 32px;
+    }
+
+    .kesaRezervacije,
+    .detaljiRezervacije {
+        padding: 20px;
+        border-radius: 24px;
+    }
+
+    .kesaZaglavlje h2 {
+        font-size: 1.5rem;
+    }
+
+    .kesaZaglavlje .cijena strong {
+        font-size: 2.125rem;
+    }
+
+    .poljaKupca {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+    }
+
+    .listic {
+        padding: 30px;
+        border-radius: 28px;
+    }
+
+    .listic h2 {
+        font-size: 2.25rem;
+    }
+
+    .kiflicaListica {
+        width: 84px;
+        height: 84px;
+    }
+
+    .kodPlocice {
+        gap: 12px;
+    }
+
+    .kodPlocice span {
+        width: 76px;
+        height: 92px;
+        border-radius: 18px;
+        box-shadow: 0 6px 0 var(--boja-teksta);
+        font-size: 3.625rem;
+    }
+
+    .pretragaRezervacije,
+    .rezervacijaStranica > .poruka,
+    .rezervacijaStranica > .greska {
+        max-width: 32rem;
+    }
+}

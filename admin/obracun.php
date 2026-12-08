@@ -108,24 +108,26 @@ if ($obracun === null) {
 
 $putanjaDoKorijena = '../';
 $dodatniCss = 'admin.css';
+$uloga = 'admin';
+$aktivnaStranica = 'obracun';
 require __DIR__ . '/../includes/header.php';
 ?>
-<main class="sadrzaj adminStranica">
+<main class="sadrzaj adminStranica stranicaObracuna">
     <?php if ($obracun === null): ?>
-        <p><a href="panel.php">&larr; Nazad na panel</a></p>
+        <a class="dugmeNazad" href="panel.php"><?= $ikonice['nazad'] ?>Nazad na panel</a>
         <h1>Obračun nije pronađen</h1>
-        <p class="greska" role="alert">Obračun ne postoji.</p>
+        <p class="greska" role="alert"><?= $ikonice['uzvicnik'] ?><span>Obračun ne postoji.</span></p>
     <?php else: ?>
-        <p class="samoEkran akcijeObracuna">
-            <a href="panel.php?mjesec=<?= e($obracun['mjesec']) ?>">&larr; Nazad na panel</a>
+        <div class="samoEkran akcijeObracuna">
+            <a class="dugme dugmeSporedno" href="panel.php?mjesec=<?= e($obracun['mjesec']) ?>"><?= $ikonice['nazad'] ?>Nazad na panel</a>
             <button type="button" id="dugmeStampa">Štampaj / sačuvaj kao PDF</button>
-        </p>
+        </div>
 
         <?php if ($poruka !== ''): ?>
             <p class="poruka" role="status"><?= e($poruka) ?></p>
         <?php endif; ?>
         <?php if ($greska !== ''): ?>
-            <p class="greska" role="alert"><?= e($greska) ?></p>
+            <p class="greska" role="alert"><?= $ikonice['uzvicnik'] ?><span><?= e($greska) ?></span></p>
         <?php endif; ?>
 
         <article class="obracun">
@@ -204,7 +206,7 @@ require __DIR__ . '/../includes/header.php';
             <?php if ($obracun['status'] === 'neplaceno'): ?>
                 <form class="formaPlaceno" method="post" action="obracun.php">
                     <input type="hidden" name="id" value="<?= e($obracun['id']) ?>">
-                    <button type="submit">Označi kao plaćeno</button>
+                    <button type="submit" class="dugmeSporedno">Označi kao plaćeno</button>
                 </form>
             <?php endif; ?>
 

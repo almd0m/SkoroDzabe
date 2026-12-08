@@ -38,33 +38,45 @@ foreach ($rezultat as $red) {
     ];
 }
 
+// Broj kesa uz naslov, sa pravim oblikom riječi: 1 kesa, 2–4 kese, 5 kesa, 22 kese.
+$brojKesa = count($kese);
+$posljednjaCifra = $brojKesa % 10;
+$posljednjeDvijeCifre = $brojKesa % 100;
+$rijecKesa = 'kesa';
+if ($posljednjaCifra >= 2 && $posljednjaCifra <= 4 && ($posljednjeDvijeCifre < 12 || $posljednjeDvijeCifre > 14)) {
+    $rijecKesa = 'kese';
+}
+
 $naslovStranice = 'Ponude | SkoroDzabe';
 $dodatniCss = 'ponude.css';
+$aktivnaStranica = 'ponude';
 require __DIR__ . '/includes/header.php';
 ?>
 <main class="sadrzaj ponudeStranica">
-    <h1>Ponude</h1>
-    <p>Kese koje lokali danas nude po sniženoj cijeni. Rezerviši i pokupi u navedeno vrijeme.</p>
+    <div class="naslovPonuda">
+        <div>
+            <h1>Ponude danas</h1>
+            <p>Kese koje lokali danas nude po sniženoj cijeni. Rezerviši i pokupi u navedeno vrijeme.</p>
+        </div>
+        <p class="brojKesa"><?= e($brojKesa) ?> <?= e($rijecKesa) ?></p>
+    </div>
 
     <div class="alatiPonuda">
-        <div class="polje">
-            <label for="pretraga">Pretraga</label>
-            <input type="text" id="pretraga" placeholder="Lokal ili sadržaj kese">
+        <div class="poljePretrage">
+            <label class="samoCitac" for="pretraga">Pretraga</label>
+            <?= $ikonice['pretraga'] ?>
+            <input type="search" id="pretraga" placeholder="Lokal ili sadržaj kese, npr. burek">
         </div>
-        <div class="polje">
-            <label for="filterGrad">Grad</label>
-            <select id="filterGrad">
-                <option value="">Svi gradovi</option>
-            </select>
-        </div>
-        <div class="polje">
-            <label for="sortiranje">Sortiranje</label>
-            <select id="sortiranje">
-                <option value="vrijeme">Najskorije preuzimanje</option>
-                <option value="cijenaRastuce">Cijena: od najniže</option>
-                <option value="cijenaOpadajuce">Cijena: od najviše</option>
-            </select>
-        </div>
+        <label class="samoCitac" for="filterGrad">Grad</label>
+        <select id="filterGrad">
+            <option value="">Svi gradovi</option>
+        </select>
+        <label class="samoCitac" for="sortiranje">Sortiranje</label>
+        <select id="sortiranje">
+            <option value="vrijeme">Najskorije preuzimanje</option>
+            <option value="cijenaRastuce">Cijena: od najniže</option>
+            <option value="cijenaOpadajuce">Cijena: od najviše</option>
+        </select>
     </div>
 
     <div id="listaKesa" class="kartice"></div>

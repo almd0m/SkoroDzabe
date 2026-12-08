@@ -76,7 +76,7 @@ Ako nekom zatreba izmjena fajla sa tuđeg spiska (npr. nova klasa u `css/style.c
 - Baza se zove `skorodzabe`, upravlja se preko phpMyAdmin-a. Konekcija: `localhost`, korisnik `root`, bez lozinke (samo lokalno).
 - Za prezentaciju: besplatni hosting sa PHP + MySQL (npr. InfinityFree). Linux server razlikuje velika i mala slova u putanjama, zato putanje pišemo tačno kako se fajl zove.
 
-**Zabranjeno:** frameworci i biblioteke (Bootstrap, jQuery, Laravel, React...), Composer/npm paketi, `fetch`/AJAX, PDO, ORM, TypeScript, CSS preprocesori.
+**Zabranjeno:** frameworci i biblioteke (Bootstrap, jQuery, Laravel, React...), Composer/npm paketi, `fetch`/AJAX, PDO, ORM, TypeScript, CSS preprocesori. Jedini spoljni resurs su Google Fonts (Fraunces i Inter), uvedeni u redizajnu (sekcija 4, CSS).
 
 **Ovo važi i za Fazu 2.** Admin panel, obračun i statistika prave se istim tehnologijama i istim stilom kao ostatak projekta: obični PHP + `mysqli` sa prepared statements, forme sa POST-om, JS samo u pregledaču, bez biblioteka za PDF, grafikone, mape ili QR kodove. Obračun se „pretvara u PDF“ štampom iz pregledača (`window.print()` → Sačuvaj kao PDF).
 
@@ -129,9 +129,18 @@ Po uzoru na vježbe (Teretana, Kontrola letova) i slajdove „Nizovi, dio 2“:
 
 ### CSS
 
-- Jedan zajednički `css/style.css` sa CSS promjenljivim u `:root` (boje, razmaci, fontovi). Ostali CSS fajlovi koriste te promjenljive, ne izmišljaju nove boje.
-- Flexbox i Grid. Mobilni prikaz je obavezan (publika otvara sajt telefonom preko QR koda): `@media (max-width: 600px)`.
-- Bez emoji ikonica i generičkih gradijenata. Prave fotografije hrane u `slike/`.
+- Jedan zajednički `css/style.css` sa CSS promjenljivim u `:root` (boje, razmaci, fontovi, sjenke, zaobljenja). Ostali CSS fajlovi koriste te promjenljive, ne izmišljaju nove boje. Nova boja se dodaje samo kao nova promjenljiva u `:root`; postojeća imena se ne mijenjaju.
+- Flexbox i Grid. Mobilni prikaz je obavezan (publika otvara sajt telefonom preko QR koda): telefon je do 767 px (`@media (max-width: 767px)`), desktop od 768 px (`@media (min-width: 768px)`).
+- Bez emoji ikonica i bez gradijenata. Ikonice su inline SVG iz niza `$ikonice` u `includes/header.php` (`stroke="currentColor"`, `aria-hidden="true"`).
+- Animacije samo čistim CSS-om (`transform` i `opacity`), bez JS biblioteka. Na kraju `style.css` je pravilo za `prefers-reduced-motion`, a krajnje stanje animacije je uvijek vidljivo.
+- Svaka stranica prije `header.php` postavlja `$uloga` (`'kupac'`, `'biznis'` ili `'admin'`) i `$aktivnaStranica`. Od njih zavise zaglavlje, donja traka na telefonu i označen link.
+
+**Redizajn (decembar 2026.):** profesorka je dozvolila da se izgled aplikacije redizajnira uz pomoć AI alata. Redizajn je radio Almedin na grani `almedin-redizajn`. Promijenjen je samo izgled: PHP logika, SQL upiti, `name` atributi, id-jevi koje koristi JS i JS logika ostali su isti (u `js/ponude.js` dodate su samo klase i oznaka `hitno` za odbrojavanje). U odnosu na ranija pravila dodato je:
+- neutralne nijanse i nove promjenljive u `:root` (npr. `--boja-neutralna`, `--boja-teksta-sporedna`, `--boja-zuta-50`, `--boja-crvena-50`, `--boja-reda`, sjenke i zaobljenja);
+- Google Fonts: Fraunces za naslove i Inter za tekst;
+- logo i kiflica koja namiguje (`slike/logo.png`, slojevi u `slike/kiflica/`).
+
+I dalje nema gradijenata, JS biblioteka ni npm paketa.
 
 ### Imenovanje
 
@@ -284,6 +293,7 @@ SkoroDzabe/
 ├── css/
 │   ├── style.css        zajednički dizajn (Jovana)
 │   ├── ponude.css       (Jovan)
+│   ├── rezervacija.css  rezervacija kese i Moja rezervacija (redizajn: Almedin)
 │   ├── biznis.css       biznis stranice, prijava admina, novi lokal (Lazar)
 │   ├── statistika.css   javna statistika (Almedin)
 │   ├── admin.css        (Faza 2: Almedin)
@@ -294,7 +304,7 @@ SkoroDzabe/
 │   ├── biznis.js        (Lazar)
 │   ├── admin.js         (Faza 2: Jovan)
 │   └── obracun.js       (Faza 2: Almedin)
-└── slike/               fotografije i logo
+└── slike/               logo, kiflica i njeni slojevi za namig (slike/kiflica/)
 ```
 
 Stranice u korijenu: `require __DIR__ . '/includes/db.php';`. Stranice u `biznis/` i `admin/`: `require __DIR__ . '/../includes/db.php';`. Uvijek `__DIR__`, da putanje rade i na hostingu.
@@ -339,6 +349,7 @@ Redosljed spajanja u Fazi 2: (1) Almedin A1 (baza), sam u Pull Request-u, i posl
 - [x] `baza.sql` (4 tabele + probni podaci: 3 lokala, 6–8 kesa, nekoliko rezervacija)
 - [x] `includes/db.php` (konekcija, `utf8mb4`, funkcija `e()`)
 - [x] `statistika.php`
+- [x] Redizajn izgleda svih stranica (grana `almedin-redizajn`, sekcija 4, CSS)
 - [ ] Spajanje, završno testiranje, postavljanje na hosting, QR kod
 
 ### Jovana
@@ -374,7 +385,7 @@ Redosljed spajanja u Fazi 2: (1) Almedin A1 (baza), sam u Pull Request-u, i posl
 
 ### Faza 2 – Monika (specifikacija u 11.4)
 - [x] M1 `rezervisi.php`: najviše 2 aktivne rezervacije po broju, najviše 1 po kesi
-- [x] M2 `biznis/statistika.php` + `css/statistika-biznis.css` + link u `biznis/panel.php`
+- [x] M2 `biznis/statistika.php` + `css/statistika-biznis.css` + link „Statistika“ (poslije redizajna u zaglavlju i donjoj traci lokala)
 - [x] M3 „Objavi ponovo“: `biznis/panel.php` + `biznis/nova-kesa.php`
 - [x] M4 „Otvori u mapama“: `js/ponude.js`
 
@@ -448,8 +459,8 @@ Fazu 2 rade Almedin, Jovan i Monika. Almedin: baza, admin panel i obračun (A1�
   GROUP BY b.id, b.provizija_procenat
   ```
   `$stmt->affected_rows` = broj novih obračuna → poruka „Napravljeno obračuna: N“. Ponovni klik ne pravi duplikate (`UNIQUE` + `INSERT IGNORE`). Lokal bez preuzetih kesa ne dobija obračun.
-- Linkovi: „Otvori nalog novom lokalu“ → `novi-biznis.php` (Jovanov J2), „Odjava“ → `odjava.php` (Jovanov J1).
-- Zaglavlje: `$putanjaDoKorijena = '../'`, `$dodatniCss = 'admin.css'`. U `css/admin.css` ide i stil poruka (može se preuzeti pravilo `.poruka` i `.greska` iz `css/biznis.css`).
+- Linkovi: „Novi lokal“ → `novi-biznis.php` (Jovanov J2), „Odjava“ → `odjava.php` (Jovanov J1). Poslije redizajna oba su u admin zaglavlju (`includes/header.php`, `$uloga = 'admin'`), ne u samom panelu.
+- Zaglavlje: `$putanjaDoKorijena = '../'`, `$dodatniCss = 'admin.css'`. Stil poruka `.poruka` i `.greska` je poslije redizajna u `css/style.css`.
 - Mobilni prikaz: tabela u omotaču sa `overflow-x: auto`.
 
 **A3 – obračun za štampu (`admin/obracun.php`, `js/obracun.js`, `css/admin.css`)**
@@ -498,7 +509,7 @@ Fazu 2 rade Almedin, Jovan i Monika. Almedin: baza, admin panel i obračun (A1�
 - Samo u PHP-u; JS ne zna za postojeće rezervacije.
 - Test: isti broj na istoj kesi dvaput; isti broj na tri različite kese; otkaži jednu pa rezerviši ponovo.
 
-**M2 – statistika za biznis (`biznis/statistika.php`, `css/statistika-biznis.css`, link u `biznis/panel.php`)**
+**M2 – statistika za biznis (`biznis/statistika.php`, `css/statistika-biznis.css`, link „Statistika“)**
 - Zaštita i početak kao u `biznis/panel.php`: `session_start()`, `db.php`, provjera `biznis_id`, `require_once` nedolasci, provjera da lokal postoji.
 - Period: GET `period` = `ovaj` (podrazumijevano), `prosli` ili `ukupno`; nepoznata vrijednost → `ovaj`. Mjeseci se računaju sa `DateTimeImmutable('first day of this month')` i `modify('-1 month')`, format `Y-m`. Uslov u upitima: `DATE_FORMAT(k.preuzimanje_do, '%Y-%m') BETWEEN ? AND ?`; za mjesec su obje granice isti mjesec, za `ukupno` su `0000-01` i `9999-12`.
 - Kartice sa brojkama (svi upiti filtriraju `k.biznis_id = ?`):
@@ -511,7 +522,7 @@ Fazu 2 rade Almedin, Jovan i Monika. Almedin: baza, admin panel i obračun (A1�
   7. Provizija (samo za `ovaj` i `prosli`): ako obračun za taj mjesec postoji → `iznos` i status; inače procjena po sekciji 5 uz tekst „procjena, obračun se pravi poslije kraja mjeseca“. Za `ukupno`: zbir svih obračuna lokala i koliko je od toga plaćeno.
 - Tabela „Moji obračuni“: svi redovi iz `obracuni` za taj lokal, najnoviji prvi (mjesec, broj kesa, promet, procenat, iznos, status). Lokal ne vidi admin stranicu `obracun.php`.
 - Iznosi: `number_format(..., 2, ',', '') . ' €'`, svaki ispis kroz `e()`. Izgled kartica kao u `css/statistika.css`, samo sa postojećim promjenljivim iz `style.css`.
-- U `biznis/panel.php` pored „Objavi novu kesu“ dodati link „Statistika“.
+- Link „Statistika“: prvobitno u `biznis/panel.php` pored „Objavi novu kesu“. Poslije redizajna je u zaglavlju lokala (desktop) i u donjoj traci (telefon), na svim stranicama u `biznis/`, a ne u samom panelu.
 - Test sa probnim podacima (Pekara, prošli mjesec): 3 preuzete, prihod 9,00 €, ušteda 18,00 €, 1 nedolazak, 75%, neprodato 1, procjena provizije 1,35 €; u tabeli obračun od prije dva mjeseca: 0,90 €, plaćeno.
 
 **M3 – „Objavi ponovo“ (`biznis/panel.php`, `biznis/nova-kesa.php`)**

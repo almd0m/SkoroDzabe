@@ -201,39 +201,64 @@ while ($lokal = $rezultat->fetch_assoc()) {
     $ukupnoProvizija += $provizija;
 }
 
+// Za kartice iznad tabele: zbirovi iz istih redova, bez novih upita.
+$ukupnoPreuzeto = 0;
+$imaProcjene = false;
+foreach ($redovi as $red) {
+    $ukupnoPreuzeto += $red['preuzeto'];
+    if ($red['procjena']) {
+        $imaProcjene = true;
+    }
+}
+
 $naslovStranice = 'Admin panel – SkoroDzabe';
 $putanjaDoKorijena = '../';
 $dodatniCss = 'admin.css';
+$uloga = 'admin';
+$aktivnaStranica = 'panel';
 require __DIR__ . '/../includes/header.php';
 ?>
-<main class="sadrzaj adminStranica">
-    <h1>Admin panel</h1>
-    <p>
-        <a class="dugme" href="novi-biznis.php">Otvori nalog novom lokalu</a>
-        <a href="odjava.php">Odjava</a>
-    </p>
-
+<main class="sadrzaj adminStranica adminPanel">
     <?php if ($poruka !== ''): ?>
         <p class="poruka" role="status"><?= e($poruka) ?></p>
     <?php endif; ?>
     <?php if ($greska !== ''): ?>
-        <p class="greska" role="alert"><?= e($greska) ?></p>
+        <p class="greska" role="alert"><?= $ikonice['uzvicnik'] ?><span><?= e($greska) ?></span></p>
     <?php endif; ?>
 
-    <form class="izborMjeseca" method="get" action="panel.php">
-        <div class="polje">
-            <label for="mjesec">Mjesec</label>
-            <select id="mjesec" name="mjesec">
-                <?php foreach ($mjeseci as $vrijednost => $tekst): ?>
-                    <option value="<?= e($vrijednost) ?>"<?= $vrijednost === $mjesec ? ' selected' : '' ?>><?= e($tekst) ?></option>
-                <?php endforeach; ?>
-            </select>
-        </div>
-        <button type="submit">Prikaži</button>
-    </form>
+    <div class="naslovPanela">
+        <h1>Prodaja · <?= e(nazivMjeseca($mjesec)) ?></h1>
+        <form class="izborMjeseca" method="get" action="panel.php">
+            <div class="polje">
+                <label for="mjesec">Mjesec</label>
+                <select id="mjesec" name="mjesec">
+                    <?php foreach ($mjeseci as $vrijednost => $tekst): ?>
+                        <option value="<?= e($vrijednost) ?>"<?= $vrijednost === $mjesec ? ' selected' : '' ?>><?= e($tekst) ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+            <button type="submit" class="dugmeSporedno">Prikaži</button>
+        </form>
+    </div>
 
-    <h2>Prodaja za <?= e(nazivMjeseca($mjesec)) ?></h2>
-    <p class="sporedno">Novi procenat važi za obračune koji se tek prave.</p>
+    <div class="karticeAdmina">
+        <div class="kartica">
+            <p class="opisBrojke">Lokala</p>
+            <p class="brojka"><?= e(count($redovi)) ?></p>
+        </div>
+        <div class="kartica">
+            <p class="opisBrojke">Preuzeto kesa</p>
+            <p class="brojka"><?= e($ukupnoPreuzeto) ?></p>
+        </div>
+        <div class="kartica">
+            <p class="opisBrojke">Promet</p>
+            <p class="brojka"><?= e(formatirajIznos($ukupnoPromet)) ?></p>
+        </div>
+        <div class="kartica karticaProvizije">
+            <p class="opisBrojke">Provizija<?= $imaProcjene ? ' · procjena' : '' ?></p>
+            <p class="brojka"><?= e(formatirajIznos($ukupnoProvizija)) ?></p>
+        </div>
+    </div>
 
     <div class="omotacTabele">
         <table class="tabelaLokala">
@@ -251,34 +276,35 @@ require __DIR__ . '/../includes/header.php';
             <tbody>
                 <?php foreach ($redovi as $red): ?>
                     <tr>
-                        <td>
-                            <strong><?= e($red['lokal']['naziv']) ?></strong><br>
+                        <td data-label="Lokal">
+                            <strong><?= e($red['lokal']['naziv']) ?></strong>
                             <span class="sporedno"><?= e($red['lokal']['grad']) ?> · <?= e($naziviTipova[$red['lokal']['tip']]) ?></span>
                         </td>
-                        <td>
+                        <td data-label="Procenat">
                             <form class="formaProcenat" method="post" action="panel.php">
                                 <input type="hidden" name="akcija" value="procenat">
                                 <input type="hidden" name="biznisId" value="<?= e($red['lokal']['id']) ?>">
                                 <input type="hidden" name="mjesec" value="<?= e($mjesec) ?>">
-                                <input type="number" name="procenat" value="<?= e($red['lokal']['provizija_procenat']) ?>" step="0.01" min="0" max="100" aria-label="Procenat za <?= e($red['lokal']['naziv']) ?>">
-                                <button type="submit">Sačuvaj</button>
+                                <input type="number" name="procenat" value="<?= e($red['lokal']['provizija_procenat']) ?>" step="0.01" min="0" max="100" inputmode="decimal" aria-label="Procenat za <?= e($red['lokal']['naziv']) ?>">
+                                <span class="znakProcenta" aria-hidden="true">%</span>
+                                <button type="submit" class="dugmeSporedno dugmeMalo">Sačuvaj</button>
                             </form>
                         </td>
-                        <td class="broj"><?= e($red['objavljeno']) ?></td>
-                        <td class="broj"><?= e($red['preuzeto']) ?></td>
-                        <td class="broj"><?= e(formatirajIznos($red['promet'])) ?></td>
-                        <td class="broj">
-                            <?= e(formatirajIznos($red['provizija'])) ?>
+                        <td class="broj" data-label="Objava"><?= e($red['objavljeno']) ?></td>
+                        <td class="broj" data-label="Preuzeto"><?= e($red['preuzeto']) ?></td>
+                        <td class="broj" data-label="Promet"><?= e(formatirajIznos($red['promet'])) ?></td>
+                        <td class="broj" data-label="Provizija">
+                            <strong><?= e(formatirajIznos($red['provizija'])) ?></strong>
                             <?php if ($red['procjena']): ?>
-                                <br><span class="sporedno">procjena</span>
+                                <span class="sporedno">procjena</span>
                             <?php endif; ?>
                         </td>
-                        <td>
+                        <td data-label="Obračun">
                             <?php if ($red['obracun'] !== null): ?>
-                                <a href="obracun.php?id=<?= e($red['obracun']['id']) ?>">Otvori</a><br>
-                                <span class="obracun<?= e($red['obracun']['status']) ?>"><?= e($naziviStatusa[$red['obracun']['status']]) ?></span>
+                                <span class="oznakaObracuna obracun<?= e($red['obracun']['status']) ?>"><?= e($naziviStatusa[$red['obracun']['status']]) ?></span>
+                                <a href="obracun.php?id=<?= e($red['obracun']['id']) ?>">Otvori</a>
                             <?php else: ?>
-                                —
+                                <span class="sporedno">—</span>
                             <?php endif; ?>
                         </td>
                     </tr>
@@ -287,21 +313,22 @@ require __DIR__ . '/../includes/header.php';
             <tfoot>
                 <tr>
                     <td colspan="4">Ukupno</td>
-                    <td class="broj"><?= e(formatirajIznos($ukupnoPromet)) ?></td>
-                    <td class="broj"><?= e(formatirajIznos($ukupnoProvizija)) ?></td>
+                    <td class="broj" data-label="Promet"><?= e(formatirajIznos($ukupnoPromet)) ?></td>
+                    <td class="broj" data-label="Provizija"><?= e(formatirajIznos($ukupnoProvizija)) ?></td>
                     <td></td>
                 </tr>
             </tfoot>
         </table>
     </div>
+    <p class="sporedno napomenaProcenta">Novi procenat važi za obračune koji se tek prave.</p>
 
     <?php if ($mjesec < $tekuciMjesec): ?>
         <form class="formaObracuni" method="post" action="panel.php">
             <input type="hidden" name="akcija" value="obracuni">
             <input type="hidden" name="mjesec" value="<?= e($mjesec) ?>">
-            <button type="submit">Napravi obračune za <?= e(nazivMjeseca($mjesec)) ?></button>
+            <p class="sporedno">Obračun dobija samo lokal sa bar jednom preuzetom kesom. Postojeći obračuni se ne mijenjaju.</p>
+            <button type="submit" class="dugmeVeliko">Napravi obračune za <?= e(nazivMjeseca($mjesec)) ?></button>
         </form>
-        <p class="sporedno">Obračun dobija samo lokal sa bar jednom preuzetom kesom. Postojeći obračuni se ne mijenjaju.</p>
     <?php endif; ?>
 </main>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

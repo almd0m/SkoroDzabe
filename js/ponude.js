@@ -74,11 +74,11 @@ function napraviKarticu(kesa) {
     naziv.textContent = kesa.naziv;
 
     const tip = document.createElement('p');
-    tip.className = 'kesaPodaci';
+    tip.className = 'kesaPodaci kesaTip';
     tip.textContent = nazivTipa(kesa.tip);
 
     const mjesto = document.createElement('p');
-    mjesto.className = 'kesaPodaci';
+    mjesto.className = 'kesaPodaci kesaMjesto';
     mjesto.textContent = kesa.grad + ', ' + kesa.adresa;
 
     // Običan link ka Google mapama, bez biblioteke za mape. encodeURIComponent pretvara
@@ -89,12 +89,14 @@ function napraviKarticu(kesa) {
     mapa.target = '_blank';
     mapa.rel = 'noopener';
     mapa.textContent = 'Otvori u mapama';
+    mapa.className = 'dugme dugmeSporedno dugmeMalo';
 
     const redMapa = document.createElement('p');
-    redMapa.className = 'kesaPodaci';
+    redMapa.className = 'kesaPodaci kesaMapa';
     redMapa.append(mapa);
 
     const opis = document.createElement('p');
+    opis.className = 'kesaOpis';
     opis.textContent = kesa.opis;
 
     const cijena = document.createElement('p');
@@ -106,6 +108,7 @@ function napraviKarticu(kesa) {
     cijena.append(cijenaPrava, ' ', cijenaPopust);
 
     const preuzimanje = document.createElement('p');
+    preuzimanje.className = 'kesaPreuzimanje';
     preuzimanje.textContent = 'Preuzimanje: ' + formatirajVrijeme(kesa.preuzimanjeOd) +
         ' – ' + formatirajVrijeme(kesa.preuzimanjeDo);
 
@@ -113,6 +116,7 @@ function napraviKarticu(kesa) {
     tekstOdbrojavanja.className = 'odbrojavanje';
 
     const kolicina = document.createElement('p');
+    kolicina.className = 'kesaKolicina';
     kolicina.textContent = 'Slobodnih kesa: ' + kesa.kolicina;
 
     const dugme = document.createElement('a');
@@ -148,6 +152,7 @@ function osvjeziOdbrojavanja() {
 
     for (const stavka of odbrojavanja) {
         const doKrajaPreuzimanja = stavka.krajPreuzimanja.getTime() - sada;
+        stavka.tekstOdbrojavanja.classList.toggle('hitno', doKrajaPreuzimanja > 0 && doKrajaPreuzimanja < 30 * 60 * 1000);
 
         if (doKrajaPreuzimanja > 0) {
             stavka.tekstOdbrojavanja.textContent = 'Do kraja preuzimanja: ' +

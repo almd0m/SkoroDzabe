@@ -98,18 +98,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $naslovStranice = 'Novi lokal – SkoroDzabe';
 $putanjaDoKorijena = '../';
 $dodatniCss = 'biznis.css';
+$uloga = 'admin';
+$aktivnaStranica = 'noviLokal';
 require __DIR__ . '/../includes/header.php';
 ?>
-<main class="sadrzaj biznisStranica">
-    <p><a href="panel.php">&larr; Nazad na panel</a></p>
+<main class="sadrzaj stranicaNovogLokala">
+    <a class="dugmeNazad" href="panel.php"><?= $ikonice['nazad'] ?>Nazad na panel</a>
     <h1>Otvori nalog novom lokalu</h1>
-    <p>Poslije otvaranja naloga pošalji lokalu email i početnu lozinku, da se prijavi i objavi prvu kesu.</p>
+    <p class="sporedno">Poslije otvaranja naloga pošalji lokalu email i početnu lozinku, da se prijavi i objavi prvu kesu.</p>
 
     <?php if ($greska !== ''): ?>
-        <p class="greska" role="alert"><?= e($greska) ?></p>
+        <p class="greska" role="alert"><?= $ikonice['uzvicnik'] ?><span><?= e($greska) ?></span></p>
     <?php endif; ?>
 
-    <form id="formaNoviBiznis" class="forma formaUzana" method="post" action="novi-biznis.php" novalidate>
+    <form id="formaNoviBiznis" class="kartica forma formaNovogLokala" method="post" action="novi-biznis.php" novalidate>
         <div class="polje">
             <label for="naziv">Naziv lokala</label>
             <input type="text" id="naziv" name="naziv" maxlength="100" value="<?= e($naziv) ?>">
@@ -143,7 +145,7 @@ require __DIR__ . '/../includes/header.php';
             <label for="procenat">Provizija (%)</label>
             <input type="number" id="procenat" name="procenat" step="0.01" min="0" max="100" value="<?= e($procenatTekst) ?>">
         </div>
-        <button type="submit">Otvori nalog</button>
+        <button type="submit" class="dugmeVeliko">Otvori nalog</button>
     </form>
 </main>
 <script src="../js/admin.js"></script>

@@ -1,60 +1,105 @@
-/* Stil statistike (Almedin). Koristi samo promjenljive iz style.css. */
+/* Stil javne statistike (Almedin). Koristi samo promjenljive iz style.css. */
 
 .statistika {
-    padding: 4rem 0;
-    background: var(--boja-zuta);
+    padding-bottom: 3rem;
 }
 
-.statistika h1 {
+/* Žuti hero sa naslovom; kartice ispod njega malo ulaze u žutu površinu. */
+.izlogStatistike {
+    padding: 32px 0 64px;
+    background-color: var(--boja-zuta);
+}
+
+.izlogStatistike h1 {
     margin: 0;
-    font-size: clamp(2.4rem, 6vw, 4.5rem);
-    line-height: 1;
-    letter-spacing: -0.05em;
+    font-size: 2.5rem;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
     color: var(--boja-crvena-tamna);
 }
 
 .statistikaUvod {
-    max-width: 45ch;
-    margin: var(--razmak-srednji) 0 3rem;
-    font-size: 1.25rem;
+    max-width: 40ch;
+    margin: 12px 0 0;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    color: var(--boja-logo);
 }
 
-.statistika .kartica {
-    border: none;
-    border-top: 8px solid var(--boja-crvena);
-    box-shadow: 6px 7px 0 var(--boja-sjenke);
-    text-align: center;
+/* Tri kartice: jedna ispod druge na telefonu, tri kolone na širem ekranu. */
+.karticeStatistike {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: -40px;
 }
 
-.brojka {
+.karticeStatistike .kartica {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px;
+    box-shadow: var(--sjenka-panela);
+}
+
+.karticeStatistike p {
     margin: 0;
-    font-size: clamp(3.5rem, 7vw, 6rem);
+}
+
+/* Iznos u eurima ne smije da se prelomi. */
+.karticeStatistike .brojka {
+    font-family: var(--font-naslova);
+    font-size: 3rem;
     font-weight: 800;
-    line-height: 1.1;
-    letter-spacing: -0.05em;
+    line-height: 1;
+    letter-spacing: -0.02em;
     color: var(--boja-crvena-tamna);
     white-space: nowrap;
+    font-variant-numeric: tabular-nums;
 }
 
-.opisBrojke {
-    margin: var(--razmak-mali) 0 0;
-    font-size: 1.3rem;
+.karticeStatistike .opisBrojke {
+    font-size: 0.9375rem;
     font-weight: 600;
+    color: var(--boja-teksta-sporedna);
 }
 
-/* Iznos u eurima ne smije da se prelomi, pa na užim ekranima tri kolone nemaju dovoljno mjesta. */
-@media (max-width: 800px) {
-    .statistika .kartice {
-        grid-template-columns: 1fr;
+@media (min-width: 768px) {
+    .izlogStatistike {
+        padding: 56px 0 96px;
     }
-}
 
-@media (max-width: 600px) {
-    .statistika {
-        padding: 2rem 0;
+    .izlogStatistike h1 {
+        font-size: 4rem;
     }
 
     .statistikaUvod {
-        margin-bottom: 2rem;
+        margin-top: 16px;
+        font-size: 1.25rem;
+    }
+
+    .karticeStatistike {
+        gap: 20px;
+        margin-top: -56px;
+    }
+
+    .karticeStatistike .kartica {
+        gap: 8px;
+        padding: 28px;
+    }
+
+    .karticeStatistike .brojka {
+        font-size: clamp(3rem, 4.4vw, 3.5rem);
+    }
+
+    .karticeStatistike .opisBrojke {
+        font-size: 1.0625rem;
+    }
+}
+
+/* Tri kolone tek od 900 px: iznos u eurima mora stati u jedan red i kad naraste. */
+@media (min-width: 900px) {
+    .karticeStatistike {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }

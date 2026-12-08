@@ -1,88 +1,267 @@
 :root {
-    --boja-pozadine: #fffaf0;
+    --boja-pozadine: #fff8ee;
     --boja-povrsine: #ffffff;
     --boja-teksta: #38221c;
+    --boja-teksta-sporedna: #6e5a50;
     --boja-crvena: #ad201d;
     --boja-crvena-tamna: #831916;
-    --boja-ivice: #8b958c;
+    --boja-crvena-50: #fbeae6;
+    --boja-ivice: #eadccb;
+    --boja-ivice-otkazivanja: #e2b4ac;
     --boja-zuta: #ffcc40;
-    --boja-zuta-svijetla: #ffdc78;
+    --boja-zuta-svijetla: #ffe08a;
+    --boja-zuta-50: #fff3cf;
+    --boja-logo: #4a2814;
+    --boja-neutralna: #f3ece3;
+    --boja-reda: #fffbf3;
+    --boja-trake: rgba(255, 253, 248, 0.96);
     --boja-sjenke: #dfaa32;
     --boja-linije-racuna: #926f59;
     --boja-razdjelnika: #dbcbb9;
-    --font-osnovni: system-ui, sans-serif;
+    --boja-skoro: #6b2a14;
+    --sjenka-kartice: 0 10px 24px -20px rgba(56, 34, 28, 0.6);
+    --sjenka-panela: 0 18px 40px -18px rgba(56, 34, 28, 0.45);
+    --font-osnovni: "Inter", system-ui, sans-serif;
+    --font-naslova: "Fraunces", Georgia, serif;
+    --rub-stranice: 1.5rem;
     --razmak-mali: 0.5rem;
     --razmak-srednji: 1rem;
     --razmak-veliki: 1.5rem;
     --zaobljenje: 0.5rem;
+    --zaobljenje-dugmeta: 6px;
+    --zaobljenje-kartice: 20px;
+    --visina-trake: 64px;
 }
+
+/* Osnova */
 
 * {
     box-sizing: border-box;
 }
 
+/* Stranica je visoka bar koliko ekran, a podnožje (margin-top: auto) ide na dno
+   i kad je sadržaja malo. dvh računa i traku pregledača na telefonu. */
 body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
     margin: 0;
     background-color: var(--boja-pozadine);
     color: var(--boja-teksta);
     font-family: var(--font-osnovni);
+    font-size: 1rem;
     line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+@media print {
+    body {
+        display: block;
+        min-height: 0;
+    }
+}
+
+h1,
+h2 {
+    font-family: var(--font-naslova);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+}
+
+h1 {
+    font-size: 2.125rem;
+    color: var(--boja-crvena-tamna);
+}
+
+h2 {
+    font-size: 1.375rem;
 }
 
 a {
     color: var(--boja-crvena);
 }
 
+a:hover {
+    color: var(--boja-crvena-tamna);
+}
+
+del {
+    color: var(--boja-teksta-sporedna);
+}
+
 :focus-visible {
-    outline: 2px solid var(--boja-crvena);
+    outline: 3px solid var(--boja-crvena);
     outline-offset: 3px;
 }
 
 .sadrzaj {
-    width: calc(100% - 3rem);
-    max-width: 70rem;
+    width: calc(100% - 2 * var(--rub-stranice));
+    max-width: 75rem;
     margin: 0 auto;
 }
+
+/* Čitač ekrana pročita tekst, a na ekranu se ne vidi. */
+.samoCitac {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.ikonica {
+    flex: none;
+    width: 20px;
+    height: 20px;
+}
+
+/* Dugmad */
 
 button,
 .dugme {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: var(--razmak-mali);
     min-height: 44px;
-    padding: var(--razmak-mali) var(--razmak-srednji);
-    border: 1px solid var(--boja-crvena);
-    border-radius: var(--zaobljenje);
+    padding: 0 1.1rem;
+    border: 1.5px solid var(--boja-crvena);
+    border-radius: var(--zaobljenje-dugmeta);
     background-color: var(--boja-crvena);
     color: var(--boja-povrsine);
     font: inherit;
     font-weight: 600;
+    line-height: 1.2;
     text-align: center;
     text-decoration: none;
     cursor: pointer;
+    transition: background-color 0.16s, border-color 0.16s, transform 0.12s;
 }
 
-button:hover:not(:disabled),
+button:hover,
 .dugme:hover {
+    border-color: var(--boja-crvena-tamna);
     background-color: var(--boja-crvena-tamna);
+    color: var(--boja-povrsine);
+}
+
+button:active,
+.dugme:active {
+    transform: scale(0.97);
 }
 
 button:disabled {
     opacity: 0.6;
     cursor: default;
+    pointer-events: none;
 }
 
-.kartice {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--razmak-srednji);
-}
-
-.kartica {
-    padding: var(--razmak-veliki);
-    border: 1px solid var(--boja-ivice);
-    border-radius: var(--zaobljenje);
+.dugmeSporedno {
+    border-color: var(--boja-ivice);
     background-color: var(--boja-povrsine);
+    color: var(--boja-teksta);
+}
+
+.dugmeSporedno:hover {
+    border-color: var(--boja-teksta-sporedna);
+    background-color: var(--boja-pozadine);
+    color: var(--boja-teksta);
+}
+
+.dugmeOtkazi {
+    border-color: var(--boja-ivice-otkazivanja);
+    background-color: var(--boja-povrsine);
+    color: var(--boja-crvena);
+}
+
+.dugmeOtkazi:hover {
+    border-color: var(--boja-crvena);
+    background-color: var(--boja-crvena-50);
+    color: var(--boja-crvena-tamna);
+}
+
+/* Malo dugme u zaglavlju: „Za lokale“, „Odjava“, „Novi lokal“. */
+.dugmeMalo {
+    gap: 6px;
+    min-height: 40px;
+    padding: 0 12px;
+    font-size: 0.875rem;
+}
+
+.dugmeMalo .ikonica {
+    width: 16px;
+    height: 16px;
+}
+
+.dugmeVeliko {
+    min-height: 54px;
+    font-size: 1.0625rem;
+}
+
+/* Tamno dugme: glavna radnja koja nije potvrda, npr. „Objavi novu kesu“ u panelu lokala. */
+.dugmeTamno {
+    gap: 8px;
+    border-color: var(--boja-teksta);
+    background-color: var(--boja-teksta);
+    color: var(--boja-pozadine);
+}
+
+.dugmeTamno:hover {
+    border-color: var(--boja-crvena-tamna);
+    background-color: var(--boja-crvena-tamna);
+}
+
+/* Na telefonu glavno dugme forme ostaje pri dnu ekrana dok se forma popunjava. */
+.dugmeLjepljivo {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    padding: 12px 0 max(16px, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--boja-ivice);
+    background-color: var(--boja-pozadine);
+}
+
+/* Polja */
+
+input,
+select,
+textarea {
+    width: 100%;
+    min-height: 50px;
+    padding: 0 14px;
+    border: 1.5px solid var(--boja-ivice);
+    border-radius: var(--zaobljenje-dugmeta);
+    background-color: var(--boja-povrsine);
+    color: var(--boja-teksta);
+    font: inherit;
+    font-size: 1.0625rem;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    width: auto;
+    min-height: 0;
+}
+
+textarea {
+    min-height: 6rem;
+    padding: 12px 14px;
+    resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--boja-crvena);
+    box-shadow: 0 0 0 3px var(--boja-crvena-50);
 }
 
 .forma {
@@ -94,138 +273,678 @@ button:disabled {
 .polje {
     display: flex;
     flex-direction: column;
-    gap: var(--razmak-mali);
+    gap: 6px;
 }
 
 .polje label {
+    font-size: 0.875rem;
     font-weight: 600;
 }
 
-.polje input:not([type="checkbox"]):not([type="radio"]),
-.polje select,
-.polje textarea {
-    width: 100%;
-    min-height: 44px;
-    padding: var(--razmak-mali);
-    border: 1px solid var(--boja-ivice);
-    border-radius: var(--zaobljenje);
-    background-color: var(--boja-povrsine);
-    color: var(--boja-teksta);
-    font: inherit;
-}
+/* Kartice */
 
-.polje textarea {
-    min-height: 6rem;
-    resize: vertical;
-}
-
-header {
-    background: var(--boja-pozadine);
-}
-
-header .sadrzaj,
-nav ul,
-footer .sadrzaj {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
+.kartice {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: var(--razmak-srednji);
 }
 
-header .sadrzaj,
-footer .sadrzaj {
-    justify-content: space-between;
-    padding: var(--razmak-srednji) 0;
+.kartica {
+    padding: 1.25rem;
+    border: 1px solid var(--boja-ivice);
+    border-radius: var(--zaobljenje-kartice);
+    background-color: var(--boja-povrsine);
 }
 
-header p,
-footer p,
-nav ul {
-    margin: 0;
+.sporedno {
+    color: var(--boja-teksta-sporedna);
 }
 
-header p a {
-    color: var(--boja-crvena);
-    font-size: 1.7rem;
-    letter-spacing: -0.07em;
+/* Poruke */
+
+.poruka,
+.greska {
+    padding: 12px 14px;
+    border-radius: 14px;
+    font-weight: 600;
 }
 
-header a {
-    text-decoration: none;
+.poruka {
+    background-color: var(--boja-zuta-svijetla);
 }
 
-nav ul {
-    padding: 0;
-    list-style: none;
-}
-
-nav a {
-    display: inline-block;
-    padding: 0.65rem 0;
-    color: var(--boja-teksta);
-}
-
-nav a:hover {
-    text-decoration: underline;
-}
-
-.izlog {
-    background: var(--boja-zuta);
-}
-
-.izlogRaspored,
-.donjiDio {
-    display: grid;
-    grid-template-columns: 3fr 2fr;
-    align-items: center;
-    gap: 6%;
-    padding: 4rem 0;
-}
-
-.izlog h1 {
-    margin: 0;
-    font-size: clamp(3.6rem, 8vw, 7rem);
-    line-height: 0.91;
-    letter-spacing: -0.075em;
+.greska {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background-color: var(--boja-crvena-50);
     color: var(--boja-crvena-tamna);
 }
 
-.izlog h1 em {
-    font-family: Georgia, serif;
+.greska .ikonica {
+    margin-top: 2px;
 }
 
-.izlogRaspored > div p {
-    max-width: 45ch;
-    margin: var(--razmak-veliki) 0;
+/* Kiflica koja namiguje. Slojevi su postavljeni u procentima, pa kiflica može biti bilo koje veličine. */
+
+.kiflica {
+    position: relative;
+    flex: none;
+    width: 36px;
+    height: 36px;
 }
 
-.izlog .dugme {
-    border-radius: 2rem;
-    padding: 0.8rem var(--razmak-veliki);
+.kiflica img {
+    position: absolute;
+    display: block;
 }
 
-.racun {
-    background: var(--boja-pozadine);
-    border-top: 8px solid var(--boja-crvena);
-    padding: 2rem;
-    max-width: 22rem;
+.kiflicaBaza {
+    left: 0;
+    top: 0;
     width: 100%;
-    justify-self: center;
-    transform: rotate(2deg);
+    height: 100%;
+}
+
+.kiflicaOko {
+    left: 22.66%;
+    top: 27.34%;
+    width: 17.97%;
+    height: 17.97%;
+}
+
+.okoD {
+    left: 57%;
+    top: 27.34%;
+    width: 17.97%;
+    height: 17.97%;
+    transform-origin: 50% 60%;
+}
+
+.namig {
+    left: 53.12%;
+    top: 28.91%;
+    width: 25.78%;
+    height: 14.84%;
+    opacity: 0;
+}
+
+.iskra {
+    opacity: 0;
+    transform-origin: 0 100%;
+}
+
+.iskra1 {
+    left: 66.8%;
+    top: 1.17%;
+    width: 8.98%;
+    height: 17.58%;
+}
+
+.iskra2 {
+    --pomak-iskre: 0.06s;
+    left: 75%;
+    top: 7.42%;
+    width: 14.84%;
+    height: 15.23%;
+}
+
+.iskra3 {
+    --pomak-iskre: 0.12s;
+    left: 80.86%;
+    top: 20.7%;
+    width: 15.23%;
+    height: 8.98%;
+}
+
+/* Namig se pušta jednom: kad stranica doda klasu namigni (sa kašnjenjem --kasnjenje-namiga)
+   ili kad se miš zadrži iznad kiflice ili logoa. */
+.namigni,
+.logo:hover .kiflica,
+.znakUprave:hover .kiflica,
+.podnozjeZnak:hover .kiflica {
+    animation: nagniKiflicu 0.7s ease-out var(--kasnjenje-namiga, 0s) both;
+}
+
+.namigni .okoD,
+.logo:hover .okoD,
+.znakUprave:hover .okoD,
+.podnozjeZnak:hover .okoD {
+    animation: zatvoriOko 0.7s ease-out var(--kasnjenje-namiga, 0s) both;
+}
+
+.namigni .namig,
+.logo:hover .namig,
+.znakUprave:hover .namig,
+.podnozjeZnak:hover .namig {
+    animation: pokaziNamig 0.7s ease-out var(--kasnjenje-namiga, 0s) both;
+}
+
+.namigni .iskra,
+.logo:hover .iskra,
+.znakUprave:hover .iskra,
+.podnozjeZnak:hover .iskra {
+    animation: iskociIskru 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--kasnjenje-namiga, 0s) + var(--pomak-iskre, 0s)) both;
+}
+
+@keyframes nagniKiflicu {
+    0%,
+    100% {
+        transform: none;
+    }
+
+    25%,
+    60% {
+        transform: rotate(-12deg) scale(1.08);
+    }
+}
+
+@keyframes zatvoriOko {
+    0% {
+        transform: none;
+        opacity: 1;
+    }
+
+    14%,
+    78% {
+        transform: scaleY(0.1);
+        opacity: 0;
+    }
+
+    92%,
+    100% {
+        transform: none;
+        opacity: 1;
+    }
+}
+
+@keyframes pokaziNamig {
+    0% {
+        opacity: 0;
+    }
+
+    12%,
+    78% {
+        opacity: 1;
+    }
+
+    88%,
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes iskociIskru {
+    0%,
+    10% {
+        opacity: 0;
+        transform: scale(0);
+    }
+
+    22% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+
+    30%,
+    72% {
+        opacity: 1;
+        transform: none;
+    }
+
+    88%,
+    100% {
+        opacity: 0;
+        transform: scale(0.6);
+    }
+}
+
+/* Zaglavlje */
+
+.zaglavlje {
+    position: relative;
+    z-index: 10;
+    border-bottom: 1px solid var(--boja-ivice);
+    background-color: var(--boja-pozadine);
+    view-transition-name: zaglavlje;
+}
+
+/* Na početnoj se zaglavlje stapa sa žutim heroem. */
+.zaglavljeZuto {
+    border-bottom-color: var(--boja-zuta);
+    background-color: var(--boja-zuta);
+}
+
+.zaglavljeRed {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 60px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    text-decoration: none;
+}
+
+.logoTekst {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-naslova);
+    line-height: 0.95;
+}
+
+/* „Skoro“ je mali kurziv iznad, nikad precrtan. */
+.logoSkoro {
+    font-size: 11px;
+    font-style: italic;
+    font-weight: 600;
+    color: var(--boja-teksta-sporedna);
+}
+
+.logoDzabe {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--boja-logo);
+}
+
+.dugmeNazad {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
+    padding: 0 10px 0 0;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* Meni na desktopu: details i summary otvaraju i zatvaraju panel bez JavaScripta. */
+.meni {
+    position: relative;
+}
+
+.meni summary {
+    list-style: none;
+}
+
+.meni summary::-webkit-details-marker {
+    display: none;
+}
+
+.meniPanel {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: 280px;
+    padding: 8px;
+    border: 1px solid var(--boja-ivice);
+    border-radius: 8px;
+    background-color: var(--boja-povrsine);
+    box-shadow: var(--sjenka-panela);
+    animation: spustiMeni 0.16s ease-out both;
+}
+
+.meniPanel a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 0 12px;
+    border-radius: var(--zaobljenje-dugmeta);
+    color: var(--boja-teksta);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.meniPanel a:hover {
+    background-color: var(--boja-pozadine);
+    color: var(--boja-teksta);
+}
+
+.meniPanel a[aria-current="page"] {
+    background-color: var(--boja-zuta-50);
+    color: var(--boja-crvena-tamna);
+}
+
+.meniPanel hr {
+    width: 100%;
+    margin: 6px 0;
+    border: 0;
+    border-top: 1px solid var(--boja-ivice);
+}
+
+@keyframes spustiMeni {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+}
+
+/* Zaglavlje lokala i admina: bijelo, sa žutom trakom gore. */
+.zaglavljeUprave {
+    border-top: 4px solid var(--boja-zuta);
+    background-color: var(--boja-povrsine);
+}
+
+.znakUprave {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    min-height: 44px;
+    color: var(--boja-teksta);
+    text-decoration: none;
+}
+
+.znakUprave:hover {
+    color: var(--boja-teksta);
+}
+
+.znakUprave .kiflica {
+    width: 34px;
+    height: 34px;
+}
+
+.znakUpraveTekst {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.15;
+}
+
+.oznakaUprave {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--boja-crvena);
+}
+
+.nazivUprave {
+    overflow: hidden;
+    font-family: var(--font-naslova);
+    font-size: 18px;
+    font-weight: 800;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.oznakaAdmin {
+    font-family: var(--font-osnovni);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--boja-crvena);
+}
+
+.navUprave {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+}
+
+.navUprave > a:not(.dugme) {
+    padding: 10px 14px;
+    border-radius: var(--zaobljenje-dugmeta);
+    color: var(--boja-teksta);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.navUprave > a:not(.dugme):hover {
+    background-color: var(--boja-pozadine);
+}
+
+.navUprave > a[aria-current="page"]:not(.dugme) {
+    background-color: var(--boja-zuta-50);
+    color: var(--boja-crvena-tamna);
+}
+
+/* Podnožje */
+
+.podnozje {
+    margin-top: auto;
+    border-top: 1px solid var(--boja-ivice);
+    background-color: var(--boja-zuta-50);
+}
+
+.podnozjeRed {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--razmak-mali) var(--razmak-srednji);
+    padding: 1.25rem 0;
+}
+
+.podnozjeZnak {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-naslova);
+    font-size: 1.125rem;
+    font-weight: 800;
+    color: var(--boja-logo);
+}
+
+.slogan {
+    margin: 0;
+    font-family: var(--font-naslova);
+    font-size: 1.0625rem;
+    font-style: italic;
+    font-weight: 600;
+    color: var(--boja-crvena-tamna);
+}
+
+/* Donja traka postoji samo na telefonu. */
+.donjaTraka {
+    display: none;
+}
+
+/* Prelaz između stranica: sadržaj se pretopi, a zaglavlje i donja traka stoje. */
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 0.2s;
+}
+
+/* Početna */
+
+.pocetna {
+    padding-bottom: 3rem;
+}
+
+.izlogRaspored {
+    display: grid;
+    gap: 1.75rem;
+}
+
+/* Na telefonu je žut samo dio sa naslovom: ide od ivice do ivice ekrana i zaobljen je dole. */
+.izlogTekst {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin: 0 calc(-1 * var(--rub-stranice));
+    padding: 8px var(--rub-stranice) 32px;
+    border-radius: 0 0 32px 32px;
+    background-color: var(--boja-zuta);
+}
+
+.izlogTekst p {
+    max-width: 44ch;
+    margin: 0;
+    font-size: 1.0625rem;
+}
+
+/* Kiflica u heroju namigne jednom, kad „Džabe“ odskoči. */
+.kiflicaIzloga {
+    --kasnjenje-namiga: 1.2s;
+    position: relative;
+    width: 76px;
+    height: 76px;
+}
+
+.kiflicaIzloga .kiflica {
+    width: 100%;
+    height: 100%;
+}
+
+.naslovPocetne {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    line-height: 0.9;
+    color: var(--boja-crvena-tamna);
+}
+
+/* „Skoro“ se poslije ulaska povuče u pozadinu, ali ostaje vidljivo: jeftino je, a ne besplatno. */
+.naslovSkoro {
+    align-self: flex-start;
+    font-size: clamp(2.25rem, 12vw, 2.75rem);
+    font-style: italic;
+    font-weight: 600;
+    color: var(--boja-skoro);
+    transform-origin: left bottom;
+    animation: povuciSkoro 1.3s ease-out both;
+}
+
+.naslovDzabe {
+    align-self: flex-start;
+    font-size: clamp(4rem, 26vw, 6rem);
+    letter-spacing: -0.025em;
+    transform-origin: left bottom;
+    animation: odskociDzabe 1.5s ease-out both;
+}
+
+@keyframes povuciSkoro {
+    0% {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    23%,
+    62% {
+        opacity: 1;
+        transform: none;
+        filter: none;
+    }
+
+    100% {
+        opacity: 0.32;
+        transform: translateY(-10%) scale(0.6);
+        filter: blur(0.5px);
+    }
+}
+
+@keyframes odskociDzabe {
+    0%,
+    7% {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    27%,
+    80% {
+        opacity: 1;
+        transform: none;
+    }
+
+    90% {
+        transform: scale(1.08);
+        animation-timing-function: cubic-bezier(0.3, 1.5, 0.5, 1);
+    }
+
+    100% {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.dugmadIzloga {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Sekundarno dugme na žutoj pozadini je poluprovidno, da se ne odvaja od heroja. */
+.dugmeNaZutom,
+.zaglavljeZuto .dugmeSporedno {
+    border-color: rgba(131, 25, 22, 0.25);
+    background-color: rgba(255, 255, 255, 0.55);
+    color: var(--boja-crvena-tamna);
+}
+
+.dugmeNaZutom:hover,
+.zaglavljeZuto .dugmeSporedno:hover {
+    border-color: var(--boja-crvena-tamna);
+    background-color: var(--boja-povrsine);
+    color: var(--boja-crvena-tamna);
+}
+
+.zaglavljeZuto .logoSkoro {
+    color: var(--boja-skoro);
+}
+
+.izlogPrimjer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* „Račun“ sa primjerom kese. */
+.racun {
+    width: 100%;
+    max-width: 22rem;
+    padding: 1.25rem 1.25rem 1rem;
+    border-top: 8px solid var(--boja-crvena);
+    border-radius: 4px 4px 16px 16px;
+    background-color: var(--boja-povrsine);
     box-shadow: 6px 7px 0 var(--boja-sjenke);
     font-family: "Courier New", monospace;
+    transform: rotate(2deg);
 }
 
-.racun h2,
+.racun h2 {
+    margin: 0;
+    font-family: inherit;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0;
+}
+
 .racun p {
     margin: 0;
 }
 
+.racun h2 + p {
+    margin: 2px 0 12px;
+    font-size: 0.875rem;
+    color: var(--boja-teksta-sporedna);
+}
+
 .racun ul {
-    list-style: none;
+    margin: 0;
+    padding: 12px 0;
     border-block: 1px dashed var(--boja-linije-racuna);
-    padding: var(--razmak-srednji) 0;
+    list-style: none;
     line-height: 1.9;
+}
+
+.racun .cijena {
+    margin-top: 12px;
 }
 
 .cijena {
@@ -233,76 +952,348 @@ nav a:hover {
 }
 
 .cijena strong {
-    font-size: 2rem;
+    font-family: var(--font-naslova);
+    font-size: 1.875rem;
+    font-weight: 800;
     color: var(--boja-crvena);
 }
 
 .donjiDio {
-    align-items: start;
+    display: grid;
+    gap: 1.5rem;
+    padding-top: 1.75rem;
 }
 
-.donjiDio h2 {
-    margin: 0;
-    font-size: 2rem;
-    letter-spacing: -0.05em;
+.postupak h2 {
+    margin: 0 0 14px;
+    font-size: 1.75rem;
 }
 
 .postupak ol {
-    padding-left: 1.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
 .postupak li {
-    border-top: 1px solid var(--boja-razdjelnika);
-    padding: 0.8rem 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px;
+    border: 1px solid var(--boja-ivice);
+    border-radius: 18px;
+    background-color: var(--boja-povrsine);
 }
 
-.postupak li::marker {
-    color: var(--boja-crvena);
-    font-weight: bold;
+.postupak li p {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+}
+
+.brojKoraka {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--boja-zuta);
+    color: var(--boja-crvena-tamna);
+    font-family: var(--font-naslova);
+    font-weight: 800;
 }
 
 .partneri {
-    padding: 2rem;
-    background: var(--boja-crvena);
+    padding: 22px;
+    border-radius: 24px;
+    background-color: var(--boja-crvena);
     color: var(--boja-pozadine);
 }
 
-.partneri a {
-    color: var(--boja-zuta-svijetla);
-    font-weight: bold;
+.partneri h2 {
+    margin: 0;
+    font-size: 1.5rem;
 }
 
-.partneri a:focus-visible {
+.partneri p {
+    margin: 8px 0 14px;
+    font-size: 0.9375rem;
+}
+
+/* Dugme na crvenom bloku: žuti tekst i okvir, bez pune pozadine. */
+.dugmeNaCrvenom {
+    border-color: rgba(255, 224, 138, 0.6);
+    background-color: transparent;
+    color: var(--boja-zuta-svijetla);
+}
+
+.dugmeNaCrvenom:hover {
+    border-color: var(--boja-zuta-svijetla);
+    background-color: var(--boja-crvena-tamna);
+    color: var(--boja-zuta-svijetla);
+}
+
+.partneri .dugme:focus-visible {
     outline-color: var(--boja-povrsine);
 }
 
-footer {
-    background: var(--boja-teksta);
-    color: var(--boja-pozadine);
-}
+@media (min-width: 768px) {
+    .izlog {
+        background-color: var(--boja-zuta);
+    }
 
-@media (max-width: 700px) {
-    .izlogRaspored,
-    .donjiDio {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-        padding: 2rem 0;
+    .izlogRaspored {
+        grid-template-columns: 7fr 5fr;
+        align-items: center;
+        gap: 48px;
+        padding: 40px 0 72px;
+    }
+
+    .izlogTekst {
+        gap: 24px;
+        margin: 0;
+        padding: 0;
+        border-radius: 0;
+    }
+
+    .izlogTekst p {
+        font-size: 1.25rem;
+    }
+
+    .naslovPocetne {
+        line-height: 0.86;
+    }
+
+    .naslovSkoro {
+        font-size: clamp(3.5rem, 7vw, 5.25rem);
+    }
+
+    .naslovDzabe {
+        font-size: clamp(6rem, 14.5vw, 11.5rem);
+        letter-spacing: -0.03em;
+    }
+
+    .dugmadIzloga {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    /* Kiflica malo prelazi preko „računa“. */
+    .izlogPrimjer .kiflicaIzloga {
+        z-index: 1;
+        width: 150px;
+        height: 150px;
+        margin-bottom: -26px;
     }
 
     .racun {
-        width: 92%;
-        transform: none;
+        max-width: 340px;
+        padding: 34px 26px 22px;
+        box-shadow: 7px 8px 0 var(--boja-sjenke);
     }
 
-    header .sadrzaj,
-    nav ul {
-        gap: 0.2rem 0.9rem;
+    .racun .cijena strong {
+        font-size: 2.25rem;
+    }
+
+    .postupak ol {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .postupak li {
+        flex-direction: column;
+        gap: 10px;
+        padding: 22px;
+        border-radius: 22px;
+    }
+
+    .postupak li p {
+        color: var(--boja-teksta-sporedna);
+    }
+
+    .postupak li strong {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 1.125rem;
+        color: var(--boja-teksta);
+    }
+
+    .brojKoraka {
+        width: 44px;
+        height: 44px;
+        font-size: 1.25rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .donjiDio {
+        grid-template-columns: 3fr 1.2fr;
+        align-items: stretch;
+        gap: 20px;
+        padding-top: 64px;
+    }
+
+    .postupak h2 {
+        margin-bottom: 20px;
+        font-size: 2.5rem;
+    }
+
+    .partneri {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 28px;
+        border-radius: 26px;
+    }
+
+    .partneri h2 {
+        font-size: 1.875rem;
+    }
+
+    .partneri .dugme {
+        align-self: flex-start;
+    }
+}
+
+/* Telefon i desktop */
+
+@media (max-width: 767px) {
+    .samoDesktop {
+        display: none !important;
+    }
+
+    .donjaTraka {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 30;
+        display: flex;
+        align-items: center;
+        /* 3 + 56 (link) + 4 + 1 (ivica) = 64 px, isto kao --visina-trake, za koliko je sadržaj podignut. */
+        padding: 3px 8px max(4px, env(safe-area-inset-bottom));
+        border-top: 1px solid var(--boja-ivice);
+        background-color: var(--boja-trake);
+        box-shadow: 0 -8px 24px -18px rgba(56, 34, 28, 0.5);
+        view-transition-name: donjaTraka;
+    }
+
+    .donjaTraka a {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        min-height: 56px;
+        color: var(--boja-teksta-sporedna);
+        font-size: 11px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .donjaTraka a[aria-current="page"] {
+        color: var(--boja-crvena);
+    }
+
+    .donjaTraka .ikonica {
+        width: 24px;
+        height: 24px;
+    }
+
+    /* „Nova kesa“ je okruglo dugme koje viri iznad trake. */
+    .krugNovaKesa {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 52px;
+        height: 52px;
+        margin-top: -22px;
+        border-radius: 50%;
+        background-color: var(--boja-crvena);
+        color: var(--boja-povrsine);
+        box-shadow: 0 6px 14px -6px var(--boja-crvena-tamna);
+    }
+
+    .donjaTraka .krugNovaKesa .ikonica {
+        width: 26px;
+        height: 26px;
+    }
+
+    /* Prostor ispod sadržaja, da traka ne prekrije zadnje dugme ili podnožje. */
+    .imaTraku {
+        padding-bottom: calc(var(--visina-trake) + env(safe-area-inset-bottom));
+    }
+
+    /* Ljepljivo dugme staje iznad donje trake, a ne ispod nje. */
+    .imaTraku .dugmeLjepljivo {
+        bottom: calc(var(--visina-trake) + env(safe-area-inset-bottom));
+        padding-bottom: 12px;
+    }
+}
+
+@media (min-width: 768px) {
+    .samoTelefon {
+        display: none !important;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    .zaglavljeRed {
+        min-height: 76px;
+    }
+
+    .zaglavljeUprave .zaglavljeRed {
+        min-height: 72px;
+    }
+
+    .logo .kiflica {
+        width: 44px;
+        height: 44px;
+    }
+
+    .logoSkoro {
+        font-size: 13px;
+    }
+
+    .logoDzabe {
+        font-size: 26px;
+    }
+
+    .znakUprave .kiflica {
+        width: 40px;
+        height: 40px;
+    }
+
+    .nazivUprave {
+        font-size: 20px;
+    }
+
+    .oznakaAdmin {
+        margin-left: 6px;
+    }
+
+    .dugmeLjepljivo {
+        position: static;
+        padding: 0;
+        border-top: 0;
+        background-color: transparent;
     }
 }
 
 @media (max-width: 600px) {
-    .sadrzaj {
-        width: calc(100% - 2rem);
+    :root {
+        --rub-stranice: 1rem;
     }
 
     .kartice {
@@ -311,5 +1302,33 @@ footer {
 
     .kartica {
         padding: var(--razmak-srednji);
+    }
+}
+
+/* Kad korisnik u sistemu traži manje pokreta: kiflica stoji u namigu, kao na logou. */
+@media (prefers-reduced-motion: reduce) {
+    .kiflica,
+    .kiflica img {
+        animation: none !important;
+    }
+
+    .kiflica .okoD {
+        opacity: 0;
+    }
+
+    .kiflica .namig,
+    .kiflica .iskra {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }

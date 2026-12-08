@@ -1,48 +1,106 @@
 /* Stil admin panela i obračuna. Koristi samo promjenljive iz style.css. */
 
 .adminStranica {
-    padding: var(--razmak-veliki) 0 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px 0 3rem;
 }
 
-.adminStranica h1 {
-    margin-bottom: var(--razmak-srednji);
-    color: var(--boja-crvena-tamna);
+.adminStranica h1,
+.adminStranica > p {
+    margin: 0;
 }
 
-/* Poruke poslije preusmjerenja, isto kao u biznis.css (taj fajl se ovdje ne učitava). */
-.poruka,
-.greska {
-    max-width: 32rem;
-    padding: var(--razmak-srednji);
-    border-radius: var(--zaobljenje);
+.adminStranica > .dugmeNazad {
+    align-self: flex-start;
 }
 
-.poruka {
-    background: var(--boja-zuta-svijetla);
+/* Naslov sa mjesecom i izbor mjeseca. */
+.naslovPanela {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
-.greska {
-    background: var(--boja-crvena);
-    color: var(--boja-povrsine);
+.naslovPanela h1 {
+    font-size: 1.875rem;
 }
 
 /* Polje i dugme u jednom redu, dugme poravnato sa donjom ivicom polja. */
 .izborMjeseca {
     display: flex;
     align-items: flex-end;
-    gap: var(--razmak-srednji);
-    margin-top: var(--razmak-veliki);
+    gap: 8px;
 }
 
-.adminStranica h2 {
-    margin-top: 2rem;
+.izborMjeseca .polje {
+    flex: 1;
 }
 
-/* Na uskom ekranu tabela se pomjera vodoravno unutar omotača, a stranica ostaje iste širine. */
+.izborMjeseca select {
+    font-weight: 600;
+}
+
+.izborMjeseca button {
+    flex: none;
+    min-height: 50px;
+    padding: 0 18px;
+    border-color: var(--boja-teksta);
+    font-weight: 700;
+}
+
+/* Kartice sa zbirovima: dvije kolone na telefonu, četiri na desktopu. */
+.karticeAdmina {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.karticeAdmina .kartica {
+    padding: 12px 14px;
+    border-radius: 18px;
+}
+
+.karticeAdmina p {
+    margin: 0;
+}
+
+.karticeAdmina .opisBrojke {
+    font-size: 0.8125rem;
+    color: var(--boja-teksta-sporedna);
+}
+
+.karticeAdmina .brojka {
+    font-family: var(--font-naslova);
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1.15;
+    white-space: nowrap;
+}
+
+.karticeAdmina .karticaProvizije {
+    border-color: var(--boja-zuta);
+    background-color: var(--boja-zuta);
+}
+
+.karticeAdmina .karticaProvizije .opisBrojke {
+    color: var(--boja-logo);
+}
+
+.karticeAdmina .karticaProvizije .brojka {
+    color: var(--boja-crvena-tamna);
+}
+
+.napomenaProcenta {
+    font-size: 0.8125rem;
+}
+
+/* Tabela lokala (desktop). Na telefonu je svaki red kartica, vidi @media ispod. */
 .omotacTabele {
     overflow-x: auto;
     border: 1px solid var(--boja-ivice);
-    border-radius: var(--zaobljenje);
+    border-radius: 20px;
     background-color: var(--boja-povrsine);
 }
 
@@ -50,32 +108,25 @@
 .tabelaStavki {
     width: 100%;
     border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
 }
 
 .tabelaLokala th,
-.tabelaLokala td,
-.tabelaStavki th,
-.tabelaStavki td {
-    padding: var(--razmak-mali) var(--razmak-srednji);
-    border-bottom: 1px solid var(--boja-razdjelnika);
+.tabelaStavki th {
+    padding: 12px 16px;
+    background-color: var(--boja-zuta-50);
+    font-size: 0.8125rem;
+    font-weight: 700;
     text-align: left;
-    vertical-align: top;
-}
-
-/* Naziv lokala se ne lomi u tri reda na telefonu; ostatak tabele se pomjera vodoravno. */
-.tabelaLokala td:first-child {
-    min-width: 10rem;
-}
-
-.tabelaLokala thead th,
-.tabelaStavki thead th {
-    background-color: var(--boja-zuta-svijetla);
     white-space: nowrap;
 }
 
-.tabelaLokala tfoot td {
-    border-bottom: none;
-    font-weight: 600;
+.tabelaLokala td,
+.tabelaStavki td {
+    padding: 12px 16px;
+    border-top: 1px solid var(--boja-ivice);
+    text-align: left;
+    vertical-align: middle;
 }
 
 /* Brojevi poravnati desno, da se cifre lako porede odozgo nadolje. */
@@ -85,63 +136,141 @@
     white-space: nowrap;
 }
 
-/* Polje za procenat i dugme u jednom redu, u ćeliji tabele. */
+.tabelaLokala tbody tr {
+    transition: background-color 0.12s;
+}
+
+.tabelaLokala tbody tr:hover {
+    background-color: var(--boja-reda);
+}
+
+.tabelaLokala td:first-child strong,
+.tabelaLokala td:first-child .sporedno {
+    display: block;
+}
+
+.tabelaLokala .sporedno {
+    font-size: 0.8125rem;
+}
+
+.tabelaLokala td.broj .sporedno {
+    display: block;
+    font-size: 0.75rem;
+}
+
+.tabelaLokala tfoot td {
+    background-color: var(--boja-reda);
+    font-weight: 700;
+}
+
+/* Polje za procenat i dugme u jednom redu. */
 .formaProcenat {
     display: flex;
-    gap: var(--razmak-mali);
+    align-items: center;
+    gap: 6px;
 }
 
 .formaProcenat input {
-    width: 6rem;
-    min-height: 44px;
-    padding: var(--razmak-mali);
-    border: 1px solid var(--boja-ivice);
-    border-radius: var(--zaobljenje);
-    background-color: var(--boja-povrsine);
-    color: var(--boja-teksta);
-    font: inherit;
+    width: 84px;
+    min-height: 42px;
+    padding: 0 8px;
+    font-size: 0.9375rem;
+    font-weight: 600;
     text-align: right;
 }
 
-.formaObracuni {
-    margin-top: var(--razmak-veliki);
+.znakProcenta {
+    color: var(--boja-teksta-sporedna);
 }
 
-.sporedno {
-    font-size: 0.85rem;
-    opacity: 0.75;
+.formaProcenat button {
+    min-height: 42px;
+    font-weight: 700;
+}
+
+/* Status obračuna kao mala oznaka, pored nje link na obračun. */
+.oznakaObracuna {
+    display: inline-block;
+    margin-right: 8px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.obracunplaceno {
+    background-color: var(--boja-zuta-50);
+    color: var(--boja-logo);
 }
 
 .obracunneplaceno {
-    color: var(--boja-crvena);
+    background-color: var(--boja-crvena-50);
+    color: var(--boja-crvena-tamna);
+}
+
+.tabelaLokala td a {
     font-weight: 600;
 }
 
-/* U stavkama se naslovi smiju prelomiti, a opis ne smije biti preuzak na telefonu. */
-.tabelaStavki thead th {
-    white-space: normal;
-}
-
-.tabelaStavki td:nth-child(2) {
-    min-width: 10rem;
-}
-
-/* Obračun: jedan bijeli list, da se pri štampi odvoji od ostatka stranice. */
-.obracun {
-    max-width: 50rem;
-    padding: var(--razmak-veliki);
-    border: 1px solid var(--boja-ivice);
-    border-radius: var(--zaobljenje);
+/* Pravljenje obračuna: isprekidana kutija, da se odvoji od ostatka panela. */
+.formaObracuni {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    border: 1.5px dashed var(--boja-razdjelnika);
+    border-radius: 20px;
     background-color: var(--boja-povrsine);
 }
 
+.formaObracuni p {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.formaObracuni button {
+    width: 100%;
+}
+
+/* Obračun: akcije iznad bijelog lista. */
+.stranicaObracuna {
+    align-items: center;
+}
+
+.stranicaObracuna > * {
+    width: 100%;
+    max-width: 50rem;
+}
+
+.akcijeObracuna {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.akcijeObracuna > * {
+    flex: 1 1 auto;
+}
+
+.obracun {
+    padding: 20px;
+    border: 1px solid var(--boja-ivice);
+    border-radius: var(--zaobljenje-kartice);
+    background-color: var(--boja-povrsine);
+    box-shadow: var(--sjenka-panela);
+}
+
 .obracun h1 {
-    margin-top: 0;
+    margin: 0 0 16px;
+    font-size: 1.875rem;
 }
 
 .obracun h2 {
-    margin: var(--razmak-veliki) 0 var(--razmak-mali);
-    font-size: 1.1rem;
+    margin: 24px 0 8px;
+    font-size: 1.125rem;
 }
 
 /* Parovi "naziv: vrijednost" u dvije kolone. */
@@ -149,7 +278,7 @@
 .zbirObracuna {
     display: grid;
     grid-template-columns: auto auto;
-    gap: var(--razmak-mali) var(--razmak-veliki);
+    gap: 6px 24px;
     margin: 0;
 }
 
@@ -158,6 +287,7 @@
 }
 
 .podaciObracuna dt {
+    color: var(--boja-teksta-sporedna);
     font-weight: 600;
 }
 
@@ -166,14 +296,35 @@
     margin: 0;
 }
 
+.zbirObracuna dd {
+    font-variant-numeric: tabular-nums;
+}
+
 .stranke {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--razmak-veliki);
+    grid-template-columns: 1fr;
+    gap: 0 24px;
 }
 
 .stranke p {
     margin: 0;
+}
+
+.obracun .omotacTabele {
+    border-radius: 14px;
+}
+
+/* U stavkama se naslovi smiju prelomiti, a opis ne smije biti preuzak na telefonu. */
+.tabelaStavki th {
+    white-space: normal;
+}
+
+.tabelaStavki td:first-child {
+    white-space: nowrap;
+}
+
+.tabelaStavki td:nth-child(2) {
+    min-width: 10rem;
 }
 
 /* Zbir uz desnu ivicu, ispod kolone sa cijenama. Bez razmaka između kolona,
@@ -181,11 +332,11 @@
 .zbirObracuna {
     justify-content: end;
     column-gap: 0;
-    margin-top: var(--razmak-veliki);
+    margin-top: 20px;
 }
 
 .zbirObracuna dt {
-    padding-right: var(--razmak-veliki);
+    padding-right: 24px;
 }
 
 .zbirObracuna dd {
@@ -193,60 +344,298 @@
 }
 
 .zbirObracuna .zaUplatu {
-    padding-top: var(--razmak-mali);
+    padding-top: 8px;
     border-top: 2px solid var(--boja-teksta);
     font-size: 1.25rem;
     font-weight: 700;
 }
 
-.statusObracuna {
-    margin-top: var(--razmak-veliki);
+.zbirObracuna dd.zaUplatu {
+    color: var(--boja-crvena-tamna);
 }
 
-@media (max-width: 600px) {
-    .adminStranica {
-        padding-top: var(--razmak-srednji);
-    }
+.statusObracuna {
+    margin: 24px 0 0;
+}
 
-    .izborMjeseca {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .obracun {
-        padding: var(--razmak-srednji);
-    }
-
-    .stranke {
-        grid-template-columns: 1fr;
-    }
+.statusObracuna .obracunneplaceno {
+    padding: 2px 8px;
+    border-radius: 999px;
 }
 
 .formaPlaceno {
-    margin-top: var(--razmak-srednji);
+    margin-top: 12px;
 }
 
-/* Link nazad i dugme za štampu u jednom redu iznad obračuna. */
-.akcijeObracuna {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--razmak-srednji);
-    max-width: 50rem;
+.obracun > .sporedno {
+    margin: 24px 0 0;
+    font-size: 0.8125rem;
 }
 
-/* Štampa (i "Sačuvaj kao PDF"): ostaje samo list obračuna, crno na bijelom.
+/* Telefon: svaki red tabele lokala postaje kartica. Naziv kolone dolazi iz data-label. */
+@media (max-width: 767px) {
+    .adminPanel .omotacTabele {
+        overflow: visible;
+        border: 0;
+        border-radius: 0;
+        background-color: transparent;
+    }
+
+    .tabelaLokala,
+    .tabelaLokala tbody,
+    .tabelaLokala tfoot {
+        display: block;
+    }
+
+    /* Zaglavlje tabele se ne vidi, ali ga čitač ekrana pročita. */
+    .tabelaLokala thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+    }
+
+    .tabelaLokala tr {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        row-gap: 10px;
+        margin-bottom: 10px;
+        padding: 14px;
+        border: 1px solid var(--boja-ivice);
+        border-radius: 20px;
+        background-color: var(--boja-povrsine);
+    }
+
+    .tabelaLokala tbody tr:hover {
+        background-color: var(--boja-povrsine);
+    }
+
+    .tabelaLokala td,
+    .tabelaLokala .broj {
+        display: block;
+        padding: 0 6px 0 0;
+        border: 0;
+        text-align: left;
+    }
+
+    .tabelaLokala td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--boja-teksta-sporedna);
+    }
+
+    /* Naziv i procenat nemaju natpis: naziv se vidi, a procenat ima znak %. */
+    .tabelaLokala tbody td:nth-child(-n + 2)::before {
+        content: none;
+    }
+
+    .tabelaLokala tbody td:nth-child(1) {
+        grid-row: 1;
+        grid-column: 1 / 3;
+    }
+
+    .tabelaLokala tbody td:nth-child(1) strong {
+        font-size: 1.0625rem;
+    }
+
+    .tabelaLokala tbody td:nth-child(7) {
+        grid-row: 1;
+        grid-column: 3;
+        padding-right: 0;
+        text-align: right;
+    }
+
+    .tabelaLokala tbody td:nth-child(7) .oznakaObracuna {
+        margin: 2px 0 4px;
+    }
+
+    .tabelaLokala tbody td:nth-child(7) a {
+        display: block;
+    }
+
+    .tabelaLokala tbody td:nth-child(n + 3):nth-child(-n + 5) {
+        grid-row: 2;
+        font-size: 1rem;
+        font-weight: 700;
+    }
+
+    /* Donji red kartice: procenat lijevo, provizija desno, iznad njih isprekidana linija. */
+    .tabelaLokala tbody td:nth-child(2),
+    .tabelaLokala tbody td:nth-child(6) {
+        grid-row: 3;
+        padding-top: 10px;
+        border-top: 1px dashed var(--boja-ivice);
+    }
+
+    .tabelaLokala tbody td:nth-child(2) {
+        grid-column: 1 / 3;
+    }
+
+    .tabelaLokala tbody td:nth-child(6) {
+        grid-column: 3;
+        padding-right: 0;
+        text-align: right;
+    }
+
+    .tabelaLokala tbody td:nth-child(6) strong {
+        font-size: 1.125rem;
+        color: var(--boja-crvena);
+    }
+
+    .formaProcenat input {
+        width: 76px;
+        min-height: 44px;
+    }
+
+    .formaProcenat button {
+        min-height: 44px;
+    }
+
+    .formaObracuni button {
+        padding: 0 12px;
+        font-size: 0.9375rem;
+    }
+
+    /* Stavke obračuna: manji razmaci i uži opis, da i cijena stane na ekran telefona. */
+    .obracun {
+        padding: 16px;
+    }
+
+    .tabelaStavki {
+        font-size: 0.875rem;
+    }
+
+    .tabelaStavki th,
+    .tabelaStavki td {
+        padding: 10px;
+    }
+
+    .tabelaStavki td:nth-child(2) {
+        min-width: 6rem;
+    }
+
+    /* Red „Ukupno“ je zadnja kartica: natpis lijevo, promet i provizija desno. */
+    .tabelaLokala tfoot tr {
+        align-items: end;
+        border-color: var(--boja-zuta-svijetla);
+        background-color: var(--boja-zuta-50);
+    }
+
+    .tabelaLokala tfoot td {
+        background-color: transparent;
+    }
+
+    .tabelaLokala tfoot td:last-child {
+        display: none;
+    }
+
+    .tabelaLokala tfoot td:nth-child(3) {
+        padding-right: 0;
+        text-align: right;
+    }
+}
+
+@media (min-width: 768px) {
+    .adminStranica {
+        gap: 22px;
+        padding-top: 32px;
+    }
+
+    .naslovPanela {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+    }
+
+    .naslovPanela h1 {
+        font-size: 2.75rem;
+    }
+
+    .izborMjeseca select {
+        min-width: 200px;
+    }
+
+    .karticeAdmina {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .karticeAdmina .kartica {
+        padding: 16px 18px;
+        border-radius: 20px;
+    }
+
+    .karticeAdmina .brojka {
+        font-size: 2.125rem;
+    }
+
+    .tabelaLokala {
+        font-size: 0.9375rem;
+    }
+
+    .formaObracuni {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 18px 20px;
+    }
+
+    .formaObracuni p {
+        max-width: 60ch;
+    }
+
+    .formaObracuni button {
+        flex: none;
+        width: auto;
+        padding: 0 26px;
+    }
+
+    .akcijeObracuna > * {
+        flex: none;
+    }
+
+    .obracun {
+        padding: 40px;
+    }
+
+    .obracun h1 {
+        font-size: 2.5rem;
+    }
+
+    .stranke {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* Štampa (i "Sačuvaj kao PDF"): ostaje samo list obračuna, crno na bijelom, na jednoj A4 strani.
    Crna i bijela ovdje nijesu boje dizajna, nego papir, pa se ne uzimaju iz :root. */
+@page {
+    size: A4;
+    margin: 15mm;
+}
+
 @media print {
-    header,
-    footer,
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .zaglavlje,
+    .meni,
+    .podnozje,
+    .donjaTraka,
     .samoEkran,
     button,
     form,
     .poruka,
     .greska {
-        display: none;
+        display: none !important;
     }
 
     body,
@@ -259,33 +648,56 @@
     .sadrzaj {
         width: 100%;
         max-width: none;
+        margin: 0;
     }
 
     .adminStranica {
+        display: block;
         padding: 0;
     }
 
-    .obracun {
+    .stranicaObracuna > * {
         max-width: none;
+    }
+
+    .obracun {
         padding: 0;
         border: none;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    /* Naslovi štampani sistemskim serifom, da PDF ne zavisi od fonta sa interneta. */
+    .obracun h1,
+    .obracun h2 {
+        font-family: Georgia, "Times New Roman", serif;
     }
 
     .obracun h1,
     .obracun a,
+    .obracun .sporedno,
+    .podaciObracuna dt,
+    .zbirObracuna dd.zaUplatu,
     .obracunneplaceno {
+        background: none;
         color: black;
     }
 
-    .omotacTabele {
+    .omotacTabele,
+    .obracun .omotacTabele {
         overflow: visible;
         border: none;
+        border-radius: 0;
     }
 
     /* Pregledači pozadine pri štampi podrazumijevano ne štampaju, pa zaglavlje tabele dobija liniju. */
-    .tabelaStavki thead th {
+    .tabelaStavki th {
         background: none;
         border-bottom: 2px solid black;
+    }
+
+    .tabelaStavki td {
+        border-top-color: black;
     }
 
     .tabelaStavki tr {

@@ -165,25 +165,28 @@ $naziviPerioda = ['ovaj' => 'Ovaj mjesec', 'prosli' => 'Prošli mjesec', 'ukupno
 $naslovStranice = 'Statistika – ' . $biznis['naziv'];
 $putanjaDoKorijena = '../';
 $dodatniCss = 'statistika-biznis.css';
+$uloga = 'biznis';
+$aktivnaStranica = 'statistika';
+$nazivLokala = $biznis['naziv'];
 require __DIR__ . '/../includes/header.php';
 ?>
 <main class="sadrzaj statistikaBiznisa">
-    <p><a href="panel.php">&larr; Nazad na panel</a></p>
+    <a class="dugmeNazad" href="panel.php"><?= $ikonice['nazad'] ?>Nazad na panel</a>
     <h1>Statistika: <?= e($biznis['naziv']) ?></h1>
 
     <nav class="izborPerioda" aria-label="Period">
         <?php foreach ($naziviPerioda as $vrijednost => $tekst): ?>
             <?php if ($vrijednost === $period): ?>
-                <a class="dugme" href="statistika.php?period=<?= e($vrijednost) ?>" aria-current="page"><?= e($tekst) ?></a>
+                <a href="statistika.php?period=<?= e($vrijednost) ?>" aria-current="page"><?= e($tekst) ?></a>
             <?php else: ?>
-                <a class="dugme dugmeSporedno" href="statistika.php?period=<?= e($vrijednost) ?>"><?= e($tekst) ?></a>
+                <a href="statistika.php?period=<?= e($vrijednost) ?>"><?= e($tekst) ?></a>
             <?php endif; ?>
         <?php endforeach; ?>
     </nav>
 
     <h2>Period: <?= e($nazivPerioda) ?></h2>
 
-    <div class="kartice">
+    <div class="karticeBrojki">
         <div class="kartica">
             <p class="brojka"><?= e($preuzeto) ?></p>
             <p class="opisBrojke">preuzetih kesa (spaseni obroci)</p>
@@ -209,7 +212,7 @@ require __DIR__ . '/../includes/header.php';
             <p class="brojka"><?= e($neprodato) ?></p>
             <p class="opisBrojke">neprodatih kesa</p>
         </div>
-        <div class="kartica">
+        <div class="kartica karticaProvizije">
             <p class="brojka"><?= e(formatirajIznos($provizija)) ?></p>
             <p class="opisBrojke">provizija platforme</p>
             <p class="napomena"><?= e($napomenaProvizije) ?></p>
@@ -218,7 +221,7 @@ require __DIR__ . '/../includes/header.php';
 
     <h2>Moji obračuni</h2>
     <?php if (count($obracuni) === 0): ?>
-        <p>Još nema obračuna. Obračun se pravi poslije kraja mjeseca u kojem je bar jedna kesa preuzeta.</p>
+        <p class="sporedno">Još nema obračuna. Obračun se pravi poslije kraja mjeseca u kojem je bar jedna kesa preuzeta.</p>
     <?php else: ?>
         <div class="omotacTabele">
             <table class="tabelaObracuna">

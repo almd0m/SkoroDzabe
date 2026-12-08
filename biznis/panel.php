@@ -24,6 +24,19 @@ function formatirajVrijeme($vrijeme)
     return (new DateTimeImmutable($vrijeme))->format('d.m.Y. H:i');
 }
 
+// Vrijeme preuzimanja za prikaz: isti dan kraće („08.12. · 15:23–17:23“), preko ponoći puni oblik.
+function formatirajPeriod($od, $do)
+{
+    $pocetak = new DateTimeImmutable($od);
+    $kraj = new DateTimeImmutable($do);
+
+    if ($pocetak->format('Y-m-d') === $kraj->format('Y-m-d')) {
+        return $pocetak->format('d.m.') . ' · ' . $pocetak->format('H:i') . '–' . $kraj->format('H:i');
+    }
+
+    return formatirajVrijeme($od) . ' – ' . formatirajVrijeme($do);
+}
+
 // Potvrda preuzimanja unosom koda.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $kod = trim($_POST['kod'] ?? '');
@@ -139,96 +152,149 @@ $nazivStatusa = [
 
 $sada = new DateTimeImmutable('now', new DateTimeZone('Europe/Podgorica'));
 
+// Za prikaz: rezervacije koje čekaju idu na vrh, a ostale u sklopljeni dio sa kratkim zbirom po statusu.
+$cekajuPreuzimanje = [];
+$ranijeRezervacije = [];
+$brojPoStatusu = ['preuzeto' => 0, 'nije_preuzeto' => 0, 'otkazano' => 0];
+foreach ($rezervacije as $rezervacija) {
+    if ($rezervacija['status'] === 'rezervisano') {
+        $cekajuPreuzimanje[] = $rezervacija;
+    } else {
+        $ranijeRezervacije[] = $rezervacija;
+        $brojPoStatusu[$rezervacija['status']]++;
+    }
+}
+
+$dijeloviZbira = [];
+$naziviUZbiru = ['preuzeto' => 'preuzeto', 'nije_preuzeto' => 'nije preuzeto', 'otkazano' => 'otkazano'];
+foreach ($naziviUZbiru as $status => $tekst) {
+    if ($brojPoStatusu[$status] > 0) {
+        $dijeloviZbira[] = $tekst . ' ' . $brojPoStatusu[$status];
+    }
+}
+
 $naslovStranice = 'Panel – ' . $biznis['naziv'];
 $putanjaDoKorijena = '../';
 $dodatniCss = 'biznis.css';
+$uloga = 'biznis';
+$aktivnaStranica = 'panel';
+$nazivLokala = $biznis['naziv'];
 require __DIR__ . '/../includes/header.php';
 ?>
-<main class="sadrzaj biznisStranica">
-    <h1><?= e($biznis['naziv']) ?></h1>
-    <p><?= e($biznis['grad']) ?></p>
-    <p>
-        <a class="dugme" href="nova-kesa.php">Objavi novu kesu</a>
-        <a href="statistika.php">Statistika</a>
-        <a href="odjava.php">Odjava</a>
-    </p>
+<main class="sadrzaj panelLokala">
+    <aside class="lijeviStubac">
+        <?php if ($poruka !== ''): ?>
+            <p class="poruka" role="status"><?= e($poruka) ?></p>
+        <?php endif; ?>
 
-    <?php if ($poruka !== ''): ?>
-        <p class="poruka" role="status"><?= e($poruka) ?></p>
-    <?php endif; ?>
+        <section class="potvrdaPreuzimanja">
+            <h1>Potvrda preuzimanja</h1>
+            <p>Kupac ti pokaže kod od 4 cifre. Upiši ga da potvrdiš preuzimanje.</p>
 
-    <h2>Potvrda preuzimanja</h2>
-    <p>Kupac ti pokaže kod od 4 cifre. Upiši ga da potvrdiš preuzimanje.</p>
+            <?php if ($greska !== ''): ?>
+                <p class="greska" role="alert"><?= $ikonice['uzvicnik'] ?><span><?= e($greska) ?></span></p>
+            <?php endif; ?>
 
-    <?php if ($greska !== ''): ?>
-        <p class="greska" role="alert"><?= e($greska) ?></p>
-    <?php endif; ?>
-
-    <form id="formaKod" class="forma formaUzana" method="post" action="panel.php" novalidate>
-        <div class="polje">
-            <label for="kod">Kod kupca</label>
-            <input type="text" id="kod" name="kod" inputmode="numeric" maxlength="4" autocomplete="off">
-        </div>
-        <button type="submit">Potvrdi preuzimanje</button>
-    </form>
-
-    <?php if (count($viseRezervacija) > 0): ?>
-        <?php foreach ($viseRezervacija as $izbor): ?>
-            <form class="formaIzbor" method="post" action="panel.php">
-                <input type="hidden" name="kod" value="<?= e($kod) ?>">
-                <input type="hidden" name="rezervacijaId" value="<?= (int) $izbor['id'] ?>">
-                <button type="submit">Potvrdi: <?= e($izbor['ime_kupca']) ?> (<?= e($izbor['telefon']) ?>)</button>
+            <form id="formaKod" class="formaKod" method="post" action="panel.php" novalidate>
+                <label for="kod">Kod kupca</label>
+                <input type="text" id="kod" name="kod" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000">
+                <button type="submit">Potvrdi <span class="samoDesktop">preuzimanje</span></button>
             </form>
-        <?php endforeach; ?>
-    <?php endif; ?>
 
-    <h2>Rezervacije</h2>
-    <?php if (count($rezervacije) === 0): ?>
-        <p>Još nema rezervacija.</p>
-    <?php else: ?>
-        <div class="kartice">
-            <?php foreach ($rezervacije as $rezervacija): ?>
-                <article class="kartica">
-                    <p class="status status<?= e($rezervacija['status']) ?>"><?= e($nazivStatusa[$rezervacija['status']]) ?></p>
-                    <h3><?= e($rezervacija['ime_kupca']) ?></h3>
-                    <p><?= e($rezervacija['telefon']) ?></p>
-                    <p><?= e($rezervacija['opis']) ?></p>
-                    <p>Preuzimanje: <?= e(formatirajVrijeme($rezervacija['preuzimanje_od'])) ?> – <?= e(formatirajVrijeme($rezervacija['preuzimanje_do'])) ?></p>
-                </article>
-            <?php endforeach; ?>
-        </div>
-    <?php endif; ?>
+            <?php if (count($viseRezervacija) > 0): ?>
+                <?php foreach ($viseRezervacija as $izbor): ?>
+                    <form class="formaIzbor" method="post" action="panel.php">
+                        <input type="hidden" name="kod" value="<?= e($kod) ?>">
+                        <input type="hidden" name="rezervacijaId" value="<?= (int) $izbor['id'] ?>">
+                        <button type="submit" class="dugmeSporedno">Potvrdi: <?= e($izbor['ime_kupca']) ?> (<?= e($izbor['telefon']) ?>)</button>
+                    </form>
+                <?php endforeach; ?>
+            <?php endif; ?>
+        </section>
 
-    <h2>Moje kese</h2>
-    <?php if (count($kese) === 0): ?>
-        <p>Još nisi objavio nijednu kesu.</p>
-    <?php else: ?>
-        <div class="kartice">
-            <?php foreach ($kese as $kesa): ?>
-                <?php
-                $zavrsetak = new DateTimeImmutable($kesa['preuzimanje_do']);
-                $kolicina = (int) $kesa['kolicina'];
-                if ($zavrsetak <= $sada) {
-                    $stanje = 'Završena';
-                } elseif ($kolicina === 0) {
-                    $stanje = 'Rasprodata';
-                } else {
-                    $stanje = 'Aktivna, slobodno: ' . $kolicina;
-                }
-                ?>
-                <article class="kartica">
-                    <p class="status"><?= e($stanje) ?></p>
-                    <h3><?= e($kesa['opis']) ?></h3>
-                    <p>
-                        <s><?= e(number_format((float) $kesa['cijena_prava'], 2, ',', '') . ' €') ?></s>
-                        <strong><?= e(number_format((float) $kesa['cijena_popust'], 2, ',', '') . ' €') ?></strong>
-                    </p>
-                    <p>Preuzimanje: <?= e(formatirajVrijeme($kesa['preuzimanje_od'])) ?> – <?= e(formatirajVrijeme($kesa['preuzimanje_do'])) ?></p>
-                    <p><a href="nova-kesa.php?kopija=<?= (int) $kesa['id'] ?>">Objavi ponovo</a></p>
-                </article>
-            <?php endforeach; ?>
-        </div>
-    <?php endif; ?>
+        <a class="dugme dugmeVeliko dugmeTamno samoDesktop" href="nova-kesa.php"><?= $ikonice['plus'] ?>Objavi novu kesu</a>
+    </aside>
+
+    <div class="desniStubac">
+        <section class="dioPanela">
+            <h2>Čeka preuzimanje <span class="brojUNaslovu">(<?= count($cekajuPreuzimanje) ?>)</span></h2>
+            <?php if (count($rezervacije) === 0): ?>
+                <p class="sporedno">Još nema rezervacija.</p>
+            <?php elseif (count($cekajuPreuzimanje) === 0): ?>
+                <p class="sporedno">Trenutno niko ne čeka preuzimanje.</p>
+            <?php else: ?>
+                <?php foreach ($cekajuPreuzimanje as $rezervacija): ?>
+                    <article class="kartica karticaRezervacije karticaCeka">
+                        <div>
+                            <p class="status statusrezervisano"><?= e($nazivStatusa[$rezervacija['status']]) ?></p>
+                            <h3><?= e($rezervacija['ime_kupca']) ?> <span class="telefonKupca"><?= e($rezervacija['telefon']) ?></span></h3>
+                            <p><?= e($rezervacija['opis']) ?></p>
+                        </div>
+                        <p class="vrijemeRezervacije">Preuzimanje <strong><?= e(formatirajPeriod($rezervacija['preuzimanje_od'], $rezervacija['preuzimanje_do'])) ?></strong></p>
+                    </article>
+                <?php endforeach; ?>
+            <?php endif; ?>
+
+            <?php if (count($ranijeRezervacije) > 0): ?>
+                <details class="kartica ranijeRezervacije">
+                    <summary>
+                        <span>Ranije rezervacije (<?= count($ranijeRezervacije) ?>)</span>
+                        <span class="sporedno"><?= e(implode(' · ', $dijeloviZbira)) ?></span>
+                    </summary>
+                    <div class="listaRanijih">
+                        <?php foreach ($ranijeRezervacije as $rezervacija): ?>
+                            <article class="karticaRezervacije">
+                                <div>
+                                    <p class="status status<?= e($rezervacija['status']) ?>"><?= e($nazivStatusa[$rezervacija['status']]) ?></p>
+                                    <h3><?= e($rezervacija['ime_kupca']) ?> <span class="telefonKupca"><?= e($rezervacija['telefon']) ?></span></h3>
+                                    <p><?= e($rezervacija['opis']) ?></p>
+                                </div>
+                                <p class="vrijemeRezervacije">Preuzimanje <strong><?= e(formatirajPeriod($rezervacija['preuzimanje_od'], $rezervacija['preuzimanje_do'])) ?></strong></p>
+                            </article>
+                        <?php endforeach; ?>
+                    </div>
+                </details>
+            <?php endif; ?>
+        </section>
+
+        <section class="dioPanela">
+            <div class="naslovSaDugmetom">
+                <h2>Moje kese</h2>
+                <a class="dugme dugmeMalo" href="nova-kesa.php"><?= $ikonice['plus'] ?>Nova kesa</a>
+            </div>
+            <?php if (count($kese) === 0): ?>
+                <p class="sporedno">Još nisi objavio nijednu kesu.</p>
+            <?php else: ?>
+                <div class="mojeKese">
+                    <?php foreach ($kese as $kesa): ?>
+                        <?php
+                        $zavrsetak = new DateTimeImmutable($kesa['preuzimanje_do']);
+                        $kolicina = (int) $kesa['kolicina'];
+                        if ($zavrsetak <= $sada) {
+                            $stanje = 'Završena';
+                        } elseif ($kolicina === 0) {
+                            $stanje = 'Rasprodata';
+                        } else {
+                            $stanje = 'Aktivna, slobodno: ' . $kolicina;
+                        }
+                        // Aktivna kesa ima žutu oznaku, a rasprodata i završena sivu.
+                        $klasaStanja = str_starts_with($stanje, 'Aktivna') ? 'stanjeAktivna' : 'stanjeGotova';
+                        ?>
+                        <article class="kartica karticaKese">
+                            <p class="status <?= $klasaStanja ?>"><?= e($stanje) ?></p>
+                            <h3><?= e($kesa['opis']) ?></h3>
+                            <p class="cijeneKese">
+                                <s><?= e(number_format((float) $kesa['cijena_prava'], 2, ',', '') . ' €') ?></s>
+                                <strong><?= e(number_format((float) $kesa['cijena_popust'], 2, ',', '') . ' €') ?></strong>
+                            </p>
+                            <p class="sporedno">Preuzimanje <span><?= e(formatirajPeriod($kesa['preuzimanje_od'], $kesa['preuzimanje_do'])) ?></span></p>
+                            <a class="dugme dugmeSporedno dugmeMalo" href="nova-kesa.php?kopija=<?= (int) $kesa['id'] ?>">Objavi ponovo</a>
+                        </article>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
+        </section>
+    </div>
 </main>
 <script src="../js/biznis.js"></script>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

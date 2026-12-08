@@ -42,26 +42,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $naslovStranice = 'Prijava za biznise – SkoroDzabe';
 $putanjaDoKorijena = '../';
 $dodatniCss = 'biznis.css';
+$aktivnaStranica = 'lokali';
 require __DIR__ . '/../includes/header.php';
 ?>
-<main class="sadrzaj biznisStranica">
-    <h1>Prijava za biznise</h1>
-    <p>Pekare, restorani i kafići se ovdje prijavljuju da objave kese i potvrde preuzimanje.</p>
+<main class="sadrzaj stranicaPrijave">
+    <div class="kartica karticaPrijave">
+        <div class="kiflicaPrijave namigni"><?= $kiflica ?></div>
+        <h1>Prijava za biznise</h1>
+        <p>Pekare, restorani i kafići se ovdje prijavljuju da objave kese i potvrde preuzimanje.</p>
 
-    <?php if ($greska !== ''): ?>
-        <p class="greska" role="alert"><?= e($greska) ?></p>
-    <?php endif; ?>
+        <?php if ($greska !== ''): ?>
+            <p class="greska" role="alert"><?= $ikonice['uzvicnik'] ?><span><?= e($greska) ?></span></p>
+        <?php endif; ?>
 
-    <form class="forma formaUzana" method="post" action="prijava.php">
-        <div class="polje">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" value="<?= e($email) ?>" autocomplete="username">
-        </div>
-        <div class="polje">
-            <label for="lozinka">Lozinka</label>
-            <input type="password" id="lozinka" name="lozinka" autocomplete="current-password">
-        </div>
-        <button type="submit">Prijavi se</button>
-    </form>
+        <form class="forma" method="post" action="prijava.php">
+            <div class="polje">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" value="<?= e($email) ?>" autocomplete="username">
+            </div>
+            <div class="polje">
+                <label for="lozinka">Lozinka</label>
+                <input type="password" id="lozinka" name="lozinka" autocomplete="current-password">
+            </div>
+            <button type="submit" class="dugmeVeliko">Prijavi se</button>
+        </form>
+    </div>
 </main>
 <?php require __DIR__ . '/../includes/footer.php'; ?>
