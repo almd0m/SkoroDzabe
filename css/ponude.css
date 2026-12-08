@@ -1,81 +1,370 @@
 /* Stil liste ponuda (Jovan). Koristi samo promjenljive iz style.css. */
 
 .ponudeStranica {
-    padding: var(--razmak-veliki) 0 3rem;
+    padding: 18px 0 3rem;
 }
 
-.ponudeStranica h1 {
-    margin-bottom: 0;
-    color: var(--boja-crvena-tamna);
+.naslovPonuda {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--razmak-srednji);
 }
 
+.naslovPonuda h1 {
+    margin: 0;
+    font-size: 2.125rem;
+    letter-spacing: -0.01em;
+}
+
+.naslovPonuda div p {
+    margin: 6px 0 0;
+    color: var(--boja-teksta-sporedna);
+}
+
+.brojKesa {
+    flex: none;
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--boja-teksta-sporedna);
+}
+
+/* Alatke: na telefonu pretraga preko cijele širine, a grad i sortiranje u jednom redu ispod. */
 .alatiPonuda {
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
-    gap: var(--razmak-srednji);
-    margin: var(--razmak-veliki) 0;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: 8px;
+    margin: 16px 0;
 }
 
-/* Kartica je kolona, da bi dugme moglo stati na dno. */
+.poljePretrage {
+    position: relative;
+    grid-column: 1 / -1;
+}
+
+.poljePretrage .ikonica {
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    color: var(--boja-teksta-sporedna);
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.poljePretrage input {
+    min-height: 48px;
+    padding-left: 46px;
+    font-size: 1rem;
+    appearance: none;
+}
+
+.alatiPonuda select {
+    min-height: 44px;
+    padding: 0 10px;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+/* Lista: 1 kolona na telefonu, 2 od 600 px, 3 od 900 px. */
+.ponudeStranica .kartice {
+    grid-template-columns: 1fr;
+    gap: 14px;
+}
+
+/* Kartica je mreža sa tri kolone: oznaka tipa i dugme za mapu zauzimaju koliko im treba,
+   a srednja kolona ostatak. Svaki dio kartice ima svoj red, pa redosljed ne zavisi od
+   toga da li kartica ima oznaku rane ponude. Zadnji red (dugme) se širi, da dugmad
+   u istom redu kartica budu poravnata. */
 .ponudeStranica .kartica {
-    display: flex;
-    flex-direction: column;
-    gap: var(--razmak-mali);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: repeat(9, auto) 1fr;
+    align-items: center;
+    gap: 10px 8px;
+    padding: 16px;
+    border-radius: 22px;
+    box-shadow: var(--sjenka-kartice);
+    transition: transform 0.16s, box-shadow 0.16s;
+    animation: ulazKartice 0.26s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
 }
 
-.ponudeStranica .kartica h2,
-.ponudeStranica .kartica p {
+/* Prvih šest kartica ulazi jedna za drugom. */
+.ponudeStranica .kartica:nth-child(2) {
+    animation-delay: 50ms;
+}
+
+.ponudeStranica .kartica:nth-child(3) {
+    animation-delay: 100ms;
+}
+
+.ponudeStranica .kartica:nth-child(4) {
+    animation-delay: 150ms;
+}
+
+.ponudeStranica .kartica:nth-child(5) {
+    animation-delay: 200ms;
+}
+
+.ponudeStranica .kartica:nth-child(6) {
+    animation-delay: 250ms;
+}
+
+@keyframes ulazKartice {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+.ponudeStranica .kartica > * {
+    grid-column: 1 / -1;
     margin: 0;
 }
 
-.ponudeStranica .kartica h2 {
-    color: var(--boja-crvena-tamna);
-}
-
-.kesaPodaci {
-    font-size: 0.9rem;
-}
-
-.ponudeStranica .cijena del {
-    margin-right: var(--razmak-mali);
+/* Okrugle oznake: tip lokala i rana ponuda. */
+.ponudeStranica .kesaTip {
+    grid-row: 1;
+    grid-column: 1 / 2;
+    justify-self: start;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background-color: var(--boja-neutralna);
+    color: var(--boja-teksta-sporedna);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
 }
 
 /* Cifre iste širine, da se tekst ne pomjera svake sekunde. */
-.odbrojavanje {
-    font-weight: 600;
-    color: var(--boja-crvena);
-    font-variant-numeric: tabular-nums;
-}
-
-.ranaPonuda {
-    align-self: flex-start;
-    padding: 0.2rem var(--razmak-mali);
-    border-radius: var(--zaobljenje);
+.ponudeStranica .ranaPonuda {
+    grid-row: 1;
+    grid-column: 2 / 4;
+    justify-self: start;
+    padding: 4px 10px;
+    border-radius: 999px;
     background-color: var(--boja-zuta);
-    font-size: 0.85rem;
-    font-weight: 600;
+    color: var(--boja-logo);
+    font-size: 12px;
+    font-weight: 700;
     font-variant-numeric: tabular-nums;
 }
 
-/* Dugme ide na dno kartice, pa su dugmad u istom redu bez obzira na dužinu opisa. */
-.ponudeStranica .kartica .dugme {
-    margin-top: auto;
+.ponudeStranica .kartica h2 {
+    grid-row: 2;
+    font-size: 1.4375rem;
+    color: var(--boja-teksta);
+}
+
+.ponudeStranica .kesaMjesto {
+    display: flex;
+    grid-row: 3;
+    grid-column: 1 / 3;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 0.875rem;
+    color: var(--boja-teksta-sporedna);
+}
+
+/* Pribadača ispred adrese. SVG služi kao maska, pa ikonica uzima boju teksta. */
+.ponudeStranica .kesaMjesto::before {
+    content: "";
+    flex: none;
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.ponudeStranica .kesaMapa {
+    grid-row: 3;
+    grid-column: 3 / 4;
+}
+
+.ponudeStranica .kesaMapa .dugme::after {
+    content: "↗";
+}
+
+.ponudeStranica .kesaOpis {
+    grid-row: 4;
+    line-height: 1.45;
+}
+
+/* Isprekidana linija iznad cijene. */
+.ponudeStranica .kartica::before {
+    content: "";
+    grid-row: 5;
+    grid-column: 1 / -1;
+    border-top: 1px dashed var(--boja-ivice);
+}
+
+.ponudeStranica .cijena {
+    display: flex;
+    grid-row: 6;
+    align-items: baseline;
+    justify-self: start;
+    gap: 8px;
+    text-align: left;
+}
+
+.ponudeStranica .cijena del {
+    font-size: 0.875rem;
+}
+
+.ponudeStranica .cijena strong {
+    font-size: 1.875rem;
+    line-height: 1;
+}
+
+/* Tekst odbrojavanja je duži od mjesta pored cijene, pa oznaka stoji u svom redu ispod nje. */
+.ponudeStranica .odbrojavanje {
+    grid-row: 7;
+    justify-self: start;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background-color: var(--boja-crvena-50);
+    color: var(--boja-crvena-tamna);
+    font-size: 13px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Manje od 30 minuta do kraja preuzimanja: crvena oznaka sa blagim pulsom. */
+.ponudeStranica .odbrojavanje.hitno {
+    background-color: var(--boja-crvena);
+    color: var(--boja-povrsine);
+    animation: pulsiraj 1.6s infinite;
+}
+
+@keyframes pulsiraj {
+    0% {
+        box-shadow: 0 0 0 0 rgba(173, 32, 29, 0.35);
+    }
+
+    70%,
+    100% {
+        box-shadow: 0 0 0 7px rgba(173, 32, 29, 0);
+    }
+}
+
+.ponudeStranica .kesaPreuzimanje,
+.ponudeStranica .kesaKolicina {
+    font-size: 13px;
+    color: var(--boja-teksta-sporedna);
+    font-variant-numeric: tabular-nums;
+}
+
+.ponudeStranica .kesaPreuzimanje {
+    grid-row: 8;
+}
+
+.ponudeStranica .kesaKolicina {
+    grid-row: 9;
+    margin-top: -6px;
+}
+
+/* Dugme „Rezerviši“ ide na dno kartice, pa su dugmad u istom redu bez obzira na dužinu opisa. */
+.ponudeStranica .kartica > .dugme {
+    grid-row: 10;
+    align-self: end;
     width: 100%;
+    min-height: 50px;
 }
 
-@media (max-width: 900px) {
-    .ponudeStranica .kartice {
-        grid-template-columns: repeat(2, 1fr);
+/* Poruka kad filter ništa ne nađe. */
+.ponudeStranica #listaKesa > p {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 2rem 1rem;
+    border: 1px solid var(--boja-ivice);
+    border-radius: 22px;
+    background-color: var(--boja-povrsine);
+    color: var(--boja-teksta-sporedna);
+    text-align: center;
+}
+
+/* Podizanje kartice samo na uređajima sa mišem, da na telefonu ne ostane „zaglavljeno“. */
+@media (hover: hover) {
+    .ponudeStranica .kartica:hover {
+        box-shadow: 0 16px 30px -18px rgba(56, 34, 28, 0.55);
+        transform: translateY(-3px);
     }
 }
 
-@media (max-width: 600px) {
+/* Pritisak kartice (dodir ili klik). */
+.ponudeStranica .kartica:active {
+    transform: scale(0.98);
+}
+
+@media (min-width: 600px) {
+    .ponudeStranica .kartice {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 768px) {
+    .ponudeStranica {
+        padding-top: 32px;
+    }
+
+    .naslovPonuda {
+        align-items: flex-end;
+    }
+
+    .naslovPonuda h1 {
+        font-size: 3.25rem;
+        letter-spacing: -0.015em;
+    }
+
+    .naslovPonuda div p {
+        font-size: 1.0625rem;
+    }
+
+    .brojKesa {
+        font-size: 0.9375rem;
+    }
+
+    /* Na desktopu su sve tri alatke u jednoj bijeloj traci. */
     .alatiPonuda {
-        grid-template-columns: 1fr;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 12px;
+        margin: 24px 0;
+        padding: 12px;
+        border: 1px solid var(--boja-ivice);
+        border-radius: 10px;
+        background-color: var(--boja-povrsine);
     }
 
-    /* Ponavljamo jednu kolonu: pravilo iznad je jače od onog u style.css. */
+    .poljePretrage {
+        grid-column: auto;
+    }
+
+    .poljePretrage input {
+        border-color: var(--boja-pozadine);
+        background-color: var(--boja-pozadine);
+    }
+
+    .alatiPonuda select {
+        min-height: 48px;
+        padding: 0 14px;
+    }
+
+    .ponudeStranica .kartica {
+        padding: 20px;
+        border-radius: 24px;
+    }
+
+    .ponudeStranica .kartica h2 {
+        font-size: 1.5625rem;
+    }
+}
+
+@media (min-width: 900px) {
     .ponudeStranica .kartice {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
     }
 }
