@@ -1,24 +1,5 @@
-/* Stil stranica lokala: prijava, panel i nova kesa. Admin prijava i novi lokal koriste klase
-   biznisStranica i formaUzana. Koristi samo promjenljive iz style.css. */
-
-/* Jednostavna stranica sa formom (admin prijava, novi lokal). */
-.biznisStranica {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: 18px 0 3rem;
-}
-
-.biznisStranica h1,
-.biznisStranica p {
-    margin: 0;
-}
-
-.biznisStranica .poruka,
-.biznisStranica .greska,
-.formaUzana {
-    max-width: 32rem;
-}
+/* Stil stranica lokala (prijava, panel, nova kesa) i admin stranica sa formom
+   (prijava admina, novi lokal). Koristi samo promjenljive iz style.css. */
 
 .formaIzbor {
     margin: 0;
@@ -372,8 +353,9 @@
     grid-column: 2;
 }
 
-/* Nova kesa */
-.stranicaNoveKese {
+/* Nova kesa i novi lokal: forma u bijeloj kartici. */
+.stranicaNoveKese,
+.stranicaNovogLokala {
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -381,18 +363,30 @@
     padding: 12px 0 2rem;
 }
 
+.stranicaNovogLokala {
+    max-width: 48rem;
+}
+
 .stranicaNoveKese h1,
-.stranicaNoveKese > p {
+.stranicaNoveKese > p,
+.stranicaNovogLokala h1,
+.stranicaNovogLokala > p {
     margin: 0;
 }
 
-.stranicaNoveKese > .dugmeNazad {
+.stranicaNoveKese > .dugmeNazad,
+.stranicaNovogLokala > .dugmeNazad {
     align-self: flex-start;
 }
 
-.formaNoveKese {
+.formaNoveKese,
+.formaNovogLokala {
     padding: 16px;
     box-shadow: var(--sjenka-kartice);
+}
+
+.formaNovogLokala button {
+    width: 100%;
 }
 
 .parPolja {
@@ -415,7 +409,6 @@
 }
 
 @media (min-width: 768px) {
-    .biznisStranica,
     .stranicaPrijave {
         padding-top: 40px;
     }
@@ -535,13 +528,27 @@
         justify-self: start;
     }
 
-    .stranicaNoveKese {
+    .stranicaNoveKese,
+    .stranicaNovogLokala {
         gap: 14px;
         padding-top: 32px;
     }
 
-    .formaNoveKese {
+    .formaNoveKese,
+    .formaNovogLokala {
         padding: 24px;
+    }
+
+    /* Novi lokal: polja u dvije kolone, dugme preko cijele širine. */
+    .formaNovogLokala {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--razmak-srednji) 16px;
+    }
+
+    .formaNovogLokala button {
+        grid-column: 1 / -1;
+        margin-top: 4px;
     }
 
     .parPolja {

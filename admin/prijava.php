@@ -46,24 +46,27 @@ $uloga = 'admin';
 $aktivnaStranica = 'prijava';
 require __DIR__ . '/../includes/header.php';
 ?>
-<main class="sadrzaj biznisStranica">
-    <h1>Prijava za admina</h1>
-    <p>Ova stranica je samo za administratora platforme: otvaranje naloga lokalima i obračun provizije.</p>
+<main class="sadrzaj stranicaPrijave">
+    <div class="kartica karticaPrijave">
+        <div class="kiflicaPrijave namigni"><?= $kiflica ?></div>
+        <h1>Prijava za admina</h1>
+        <p>Ova stranica je samo za administratora platforme: otvaranje naloga lokalima i obračun provizije.</p>
 
-    <?php if ($greska !== ''): ?>
-        <p class="greska" role="alert"><?= e($greska) ?></p>
-    <?php endif; ?>
+        <?php if ($greska !== ''): ?>
+            <p class="greska" role="alert"><?= $ikonice['uzvicnik'] ?><span><?= e($greska) ?></span></p>
+        <?php endif; ?>
 
-    <form class="forma formaUzana" method="post" action="prijava.php">
-        <div class="polje">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" value="<?= e($email) ?>" autocomplete="username">
-        </div>
-        <div class="polje">
-            <label for="lozinka">Lozinka</label>
-            <input type="password" id="lozinka" name="lozinka" autocomplete="current-password">
-        </div>
-        <button type="submit">Prijavi se</button>
-    </form>
+        <form class="forma" method="post" action="prijava.php">
+            <div class="polje">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" value="<?= e($email) ?>" autocomplete="username">
+            </div>
+            <div class="polje">
+                <label for="lozinka">Lozinka</label>
+                <input type="password" id="lozinka" name="lozinka" autocomplete="current-password">
+            </div>
+            <button type="submit" class="dugmeVeliko">Prijavi se</button>
+        </form>
+    </div>
 </main>
 <?php require __DIR__ . '/../includes/footer.php'; ?>
