@@ -73,7 +73,6 @@
     flex-direction: column;
     gap: 4px;
     padding: 14px;
-    border-radius: 18px;
 }
 
 .karticeBrojki .karticaProvizije {
@@ -106,7 +105,7 @@
 .omotacTabele {
     overflow-x: auto;
     border: 1px solid var(--boja-ivice);
-    border-radius: 18px;
+    border-radius: var(--zaobljenje-kartice);
     background-color: var(--boja-povrsine);
 }
 

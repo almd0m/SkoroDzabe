@@ -73,9 +73,9 @@ require __DIR__ . '/includes/header.php';
         </select>
         <label class="samoCitac" for="sortiranje">Sortiranje</label>
         <select id="sortiranje">
-            <option value="vrijeme">Najskorije preuzimanje</option>
-            <option value="cijenaRastuce">Cijena: od najniže</option>
-            <option value="cijenaOpadajuce">Cijena: od najviše</option>
+            <option value="vrijeme">Najskorije</option>
+            <option value="cijenaRastuce">Najjeftinije</option>
+            <option value="cijenaOpadajuce">Najskuplje</option>
         </select>
     </div>
 

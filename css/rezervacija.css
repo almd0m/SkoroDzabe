@@ -35,7 +35,6 @@
     flex-direction: column;
     gap: 12px;
     padding: 16px;
-    border-radius: 22px;
 }
 
 .kesaZaglavlje {
@@ -172,7 +171,7 @@
     align-items: center;
     gap: 12px;
     padding: 20px 18px 22px;
-    border-radius: 26px;
+    border-radius: var(--zaobljenje-bloka);
     background-color: var(--boja-zuta);
     text-align: center;
     animation: ulazListica 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
@@ -410,7 +409,6 @@
     .kesaRezervacije,
     .detaljiRezervacije {
         padding: 20px;
-        border-radius: 24px;
     }
 
     .kesaZaglavlje h2 {
@@ -429,7 +427,6 @@
 
     .listic {
         padding: 30px;
-        border-radius: 28px;
     }
 
     .listic h2 {

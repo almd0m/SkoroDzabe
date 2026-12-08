@@ -60,9 +60,10 @@ $kiflica = '<div class="kiflica" aria-hidden="true">'
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Inter:wght@400;600;700&display=swap">
-    <link rel="stylesheet" href="<?= $putanjaDoKorijena ?>css/style.css">
+<?php // ?v= je vrijeme posljednje izmjene fajla: kad se CSS promijeni, mijenja se i adresa, pa pregledač ne koristi stari iz keša. ?>
+    <link rel="stylesheet" href="<?= $putanjaDoKorijena ?>css/style.css?v=<?= filemtime(__DIR__ . '/../css/style.css') ?>">
 <?php if ($dodatniCss !== ''): ?>
-    <link rel="stylesheet" href="<?= $putanjaDoKorijena ?>css/<?= htmlspecialchars($dodatniCss, ENT_QUOTES, 'UTF-8') ?>">
+    <link rel="stylesheet" href="<?= $putanjaDoKorijena ?>css/<?= htmlspecialchars($dodatniCss, ENT_QUOTES, 'UTF-8') ?>?v=<?= filemtime(__DIR__ . '/../css/' . $dodatniCss) ?>">
 <?php endif; ?>
 </head>
 <body<?= $imaDonjuTraku ? ' class="imaTraku"' : '' ?>>
