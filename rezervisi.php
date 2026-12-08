@@ -143,58 +143,90 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $kesa !== null) {
 }
 
 $naslovStranice = 'Rezervacija kese | SkoroDzabe';
+$dodatniCss = 'rezervacija.css';
 $aktivnaStranica = 'rezervisi';
 require __DIR__ . '/includes/header.php';
 ?>
 
-<main class="sadrzaj">
+<main class="sadrzaj rezervacijaStranica">
+    <a class="dugmeNazad samoDesktop" href="ponude.php"><?= $ikonice['nazad'] ?>Nazad na ponude</a>
     <h1>Rezervacija kese</h1>
 
     <?php if ($kesa === null): ?>
-        <p>Tražena kesa ne postoji.</p>
-        <p><a href="ponude.php">Nazad na ponude</a></p>
+        <div class="kartica obavjestenje">
+            <p>Tražena kesa ne postoji.</p>
+            <a class="dugme dugmeSporedno" href="ponude.php">Nazad na ponude</a>
+        </div>
     <?php else: ?>
         <?php
         $preuzimanjeOd = new DateTimeImmutable($kesa['preuzimanje_od'], new DateTimeZone('Europe/Podgorica'));
         $preuzimanjeDo = new DateTimeImmutable($kesa['preuzimanje_do'], new DateTimeZone('Europe/Podgorica'));
+        $cijenaPopust = number_format((float) $kesa['cijena_popust'], 2, ',', '') . ' €';
         ?>
-        <section class="kartica">
-            <h2><?= e($kesa['naziv']) ?></h2>
-            <p><?= e($kesa['adresa']) ?>, <?= e($kesa['grad']) ?></p>
-            <p><strong>Sadržaj:</strong> <?= e($kesa['opis']) ?></p>
-            <p class="cijena">
-                <del><?= e(number_format((float) $kesa['cijena_prava'], 2, ',', '')) ?> €</del>
-                <strong><?= e(number_format((float) $kesa['cijena_popust'], 2, ',', '')) ?> €</strong>
-            </p>
-            <p><strong>Preuzimanje:</strong> <?= e($preuzimanjeOd->format('d.m.Y. H:i')) ?> – <?= e($preuzimanjeDo->format('H:i')) ?></p>
-            <p><strong>Slobodnih kesa:</strong> <?= e((int) $kesa['kolicina']) ?></p>
-            <?php if ((int) $kesa['rana_ponuda'] === 1): ?>
-                <p><strong>Rana ponuda:</strong> prvih <?= MINUTA_RANE_PONUDE ?> minuta od objave kesu mogu rezervisati samo vjerni kupci (<?= PREUZIMANJA_ZA_VJERNOG_KUPCA ?> preuzimanja zaredom).</p>
-            <?php endif; ?>
-        </section>
-
-        <?php if ($greska !== ''): ?>
-            <p role="alert"><strong><?= e($greska) ?></strong></p>
-        <?php endif; ?>
-
-        <?php if ((int) $kesa['aktivna'] === 0 || (int) $kesa['kolicina'] === 0): ?>
-            <p>Ova kesa više nije dostupna.</p>
-            <p><a href="ponude.php">Pogledaj druge ponude</a></p>
-        <?php else: ?>
-            <form id="formaRezervacije" class="forma" method="post" action="rezervisi.php">
-                <input type="hidden" name="kesaId" value="<?= (int) $kesa['id'] ?>">
-                <div class="polje">
-                    <label for="ime">Ime</label>
-                    <input type="text" id="ime" name="ime" maxlength="60" value="<?= e($ime) ?>" required>
+        <div class="rezervacijaRaspored">
+            <section class="kartica kesaRezervacije">
+                <div class="kesaZaglavlje">
+                    <div>
+                        <h2><?= e($kesa['naziv']) ?></h2>
+                        <p class="sporedno"><?= e($kesa['adresa']) ?>, <?= e($kesa['grad']) ?></p>
+                    </div>
+                    <p class="cijena">
+                        <del><?= e(number_format((float) $kesa['cijena_prava'], 2, ',', '')) ?> €</del>
+                        <strong><?= e($cijenaPopust) ?></strong>
+                    </p>
                 </div>
-                <div class="polje">
-                    <label for="telefon">Broj telefona</label>
-                    <input type="tel" id="telefon" name="telefon" maxlength="20" placeholder="067 123 456" value="<?= e($telefonUnos) ?>" required>
+                <p class="sadrzajKese"><strong>U kesi:</strong> <?= e($kesa['opis']) ?></p>
+                <div class="kesaCinjenice">
+                    <div>
+                        <p>Preuzimanje</p>
+                        <p><?= e($preuzimanjeOd->format('d.m.Y. H:i')) ?> – <?= e($preuzimanjeDo->format('H:i')) ?></p>
+                    </div>
+                    <div>
+                        <p>Slobodnih kesa</p>
+                        <p><?= e((int) $kesa['kolicina']) ?></p>
+                    </div>
                 </div>
-                <p>Plaćanje je na licu mjesta. Ako ne možeš doći, otkaži rezervaciju prije početka preuzimanja. Tri nedolaska u 30 dana blokiraju broj na 7 dana.</p>
-                <button type="submit">Rezerviši</button>
-            </form>
-        <?php endif; ?>
+                <?php if ((int) $kesa['rana_ponuda'] === 1): ?>
+                    <p class="napomenaRane"><strong>Rana ponuda:</strong> prvih <?= MINUTA_RANE_PONUDE ?> minuta od objave kesu mogu rezervisati samo vjerni kupci (<?= PREUZIMANJA_ZA_VJERNOG_KUPCA ?> preuzimanja zaredom).</p>
+                <?php endif; ?>
+            </section>
+
+            <div class="stubacForme">
+                <?php if ($greska !== ''): ?>
+                    <p class="greska" role="alert"><?= $ikonice['uzvicnik'] ?><span><?= e($greska) ?></span></p>
+                <?php endif; ?>
+
+                <?php if ((int) $kesa['aktivna'] === 0 || (int) $kesa['kolicina'] === 0): ?>
+                    <div class="kartica obavjestenje">
+                        <p>Ova kesa više nije dostupna.</p>
+                        <a class="dugme dugmeSporedno" href="ponude.php">Pogledaj druge ponude</a>
+                    </div>
+                <?php else: ?>
+                    <form id="formaRezervacije" class="forma" method="post" action="rezervisi.php">
+                        <input type="hidden" name="kesaId" value="<?= (int) $kesa['id'] ?>">
+                        <div class="poljaKupca">
+                            <div class="polje">
+                                <label for="ime">Ime</label>
+                                <input type="text" id="ime" name="ime" maxlength="60" autocomplete="given-name" value="<?= e($ime) ?>" required>
+                            </div>
+                            <div class="polje">
+                                <label for="telefon">Broj telefona</label>
+                                <input type="tel" id="telefon" name="telefon" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="067 123 456" aria-describedby="pomocTelefon" value="<?= e($telefonUnos) ?>" required>
+                                <p class="pomocniTekst" id="pomocTelefon">Uz broj i kod pronalaziš rezervaciju.</p>
+                            </div>
+                        </div>
+                        <ul class="pravilaRezervacije">
+                            <li>Plaćanje je na licu mjesta.</li>
+                            <li>Ako ne možeš doći, otkaži rezervaciju prije početka preuzimanja.</li>
+                            <li>Tri nedolaska u 30 dana blokiraju broj na 7 dana.</li>
+                        </ul>
+                        <div class="dugmeLjepljivo">
+                            <button type="submit" class="dugmeVeliko dugmeSaCijenom"><span>Rezerviši</span><span class="cijenaDugmeta"><?= e($cijenaPopust) ?></span></button>
+                        </div>
+                    </form>
+                <?php endif; ?>
+            </div>
+        </div>
     <?php endif; ?>
 </main>
 
