@@ -17,10 +17,12 @@
     --boja-sjenke: #dfaa32;
     --boja-linije-racuna: #926f59;
     --boja-razdjelnika: #dbcbb9;
+    --boja-skoro: #6b2a14;
     --sjenka-kartice: 0 10px 24px -20px rgba(56, 34, 28, 0.6);
     --sjenka-panela: 0 18px 40px -18px rgba(56, 34, 28, 0.45);
     --font-osnovni: "Inter", system-ui, sans-serif;
     --font-naslova: "Fraunces", Georgia, serif;
+    --rub-stranice: 1.5rem;
     --razmak-mali: 0.5rem;
     --razmak-srednji: 1rem;
     --razmak-veliki: 1.5rem;
@@ -81,7 +83,7 @@ del {
 }
 
 .sadrzaj {
-    width: calc(100% - 3rem);
+    width: calc(100% - 2 * var(--rub-stranice));
     max-width: 75rem;
     margin: 0 auto;
 }
@@ -717,60 +719,190 @@ textarea:focus {
     animation-duration: 0.2s;
 }
 
-/* Početna (do redizajna početne) */
+/* Početna */
 
-.izlog {
-    background: var(--boja-zuta);
+.pocetna {
+    padding-bottom: 3rem;
 }
 
-.izlogRaspored,
-.donjiDio {
+.izlogRaspored {
     display: grid;
-    grid-template-columns: 3fr 2fr;
-    align-items: center;
-    gap: 6%;
-    padding: 4rem 0;
+    gap: 1.75rem;
 }
 
-.izlog h1 {
+/* Na telefonu je žut samo dio sa naslovom: ide od ivice do ivice ekrana i zaobljen je dole. */
+.izlogTekst {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin: 0 calc(-1 * var(--rub-stranice));
+    padding: 8px var(--rub-stranice) 32px;
+    border-radius: 0 0 32px 32px;
+    background-color: var(--boja-zuta);
+}
+
+.izlogTekst p {
+    max-width: 44ch;
     margin: 0;
-    font-size: clamp(3.6rem, 8vw, 7rem);
-    line-height: 0.91;
-    letter-spacing: -0.075em;
+    font-size: 1.0625rem;
+}
+
+/* Kiflica u heroju namigne jednom, kad „Džabe“ odskoči. */
+.kiflicaIzloga {
+    --kasnjenje-namiga: 1.2s;
+    position: relative;
+    width: 76px;
+    height: 76px;
+}
+
+.kiflicaIzloga .kiflica {
+    width: 100%;
+    height: 100%;
+}
+
+.naslovPocetne {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    line-height: 0.9;
     color: var(--boja-crvena-tamna);
 }
 
-.izlog h1 em {
-    font-family: Georgia, serif;
+/* „Skoro“ se poslije ulaska povuče u pozadinu, ali ostaje vidljivo: jeftino je, a ne besplatno. */
+.naslovSkoro {
+    align-self: flex-start;
+    font-size: clamp(2.25rem, 12vw, 2.75rem);
+    font-style: italic;
+    font-weight: 600;
+    color: var(--boja-skoro);
+    transform-origin: left bottom;
+    animation: povuciSkoro 1.3s ease-out both;
 }
 
-.izlogRaspored > div p {
-    max-width: 45ch;
-    margin: var(--razmak-veliki) 0;
+.naslovDzabe {
+    align-self: flex-start;
+    font-size: clamp(4rem, 26vw, 6rem);
+    letter-spacing: -0.025em;
+    transform-origin: left bottom;
+    animation: odskociDzabe 1.5s ease-out both;
 }
 
+@keyframes povuciSkoro {
+    0% {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    23%,
+    62% {
+        opacity: 1;
+        transform: none;
+        filter: none;
+    }
+
+    100% {
+        opacity: 0.32;
+        transform: translateY(-10%) scale(0.6);
+        filter: blur(0.5px);
+    }
+}
+
+@keyframes odskociDzabe {
+    0%,
+    7% {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    27%,
+    80% {
+        opacity: 1;
+        transform: none;
+    }
+
+    90% {
+        transform: scale(1.08);
+        animation-timing-function: cubic-bezier(0.3, 1.5, 0.5, 1);
+    }
+
+    100% {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.dugmadIzloga {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Sekundarno dugme na žutoj pozadini je poluprovidno, da se ne odvaja od heroja. */
+.dugmeNaZutom,
+.zaglavljeZuto .dugmeSporedno {
+    border-color: rgba(131, 25, 22, 0.25);
+    background-color: rgba(255, 255, 255, 0.55);
+    color: var(--boja-crvena-tamna);
+}
+
+.dugmeNaZutom:hover,
+.zaglavljeZuto .dugmeSporedno:hover {
+    border-color: var(--boja-crvena-tamna);
+    background-color: var(--boja-povrsine);
+    color: var(--boja-crvena-tamna);
+}
+
+.zaglavljeZuto .logoSkoro {
+    color: var(--boja-skoro);
+}
+
+.izlogPrimjer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* „Račun“ sa primjerom kese. */
 .racun {
-    background: var(--boja-pozadine);
-    border-top: 8px solid var(--boja-crvena);
-    padding: 2rem;
-    max-width: 22rem;
     width: 100%;
-    justify-self: center;
-    transform: rotate(2deg);
+    max-width: 22rem;
+    padding: 1.25rem 1.25rem 1rem;
+    border-top: 8px solid var(--boja-crvena);
+    border-radius: 4px 4px 16px 16px;
+    background-color: var(--boja-povrsine);
     box-shadow: 6px 7px 0 var(--boja-sjenke);
     font-family: "Courier New", monospace;
+    transform: rotate(2deg);
 }
 
-.racun h2,
+.racun h2 {
+    margin: 0;
+    font-family: inherit;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0;
+}
+
 .racun p {
     margin: 0;
 }
 
+.racun h2 + p {
+    margin: 2px 0 12px;
+    font-size: 0.875rem;
+    color: var(--boja-teksta-sporedna);
+}
+
 .racun ul {
-    list-style: none;
+    margin: 0;
+    padding: 12px 0;
     border-block: 1px dashed var(--boja-linije-racuna);
-    padding: var(--razmak-srednji) 0;
+    list-style: none;
     line-height: 1.9;
+}
+
+.racun .cijena {
+    margin-top: 12px;
 }
 
 .cijena {
@@ -778,60 +910,214 @@ textarea:focus {
 }
 
 .cijena strong {
-    font-size: 2rem;
+    font-family: var(--font-naslova);
+    font-size: 1.875rem;
+    font-weight: 800;
     color: var(--boja-crvena);
 }
 
 .donjiDio {
-    align-items: start;
+    display: grid;
+    gap: 1.5rem;
+    padding-top: 1.75rem;
 }
 
-.donjiDio h2 {
-    margin: 0;
-    font-size: 2rem;
-    letter-spacing: -0.05em;
+.postupak h2 {
+    margin: 0 0 14px;
+    font-size: 1.75rem;
 }
 
 .postupak ol {
-    padding-left: 1.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
 .postupak li {
-    border-top: 1px solid var(--boja-razdjelnika);
-    padding: 0.8rem 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px;
+    border: 1px solid var(--boja-ivice);
+    border-radius: 18px;
+    background-color: var(--boja-povrsine);
 }
 
-.postupak li::marker {
-    color: var(--boja-crvena);
-    font-weight: bold;
+.postupak li p {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+}
+
+.brojKoraka {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--boja-zuta);
+    color: var(--boja-crvena-tamna);
+    font-family: var(--font-naslova);
+    font-weight: 800;
 }
 
 .partneri {
-    padding: 2rem;
-    background: var(--boja-crvena);
+    padding: 22px;
+    border-radius: 24px;
+    background-color: var(--boja-crvena);
     color: var(--boja-pozadine);
 }
 
-.partneri a {
-    color: var(--boja-zuta-svijetla);
-    font-weight: bold;
+.partneri h2 {
+    margin: 0;
+    font-size: 1.5rem;
 }
 
-.partneri a:focus-visible {
+.partneri p {
+    margin: 8px 0 14px;
+    font-size: 0.9375rem;
+}
+
+/* Dugme na crvenom bloku: žuti tekst i okvir, bez pune pozadine. */
+.dugmeNaCrvenom {
+    border-color: rgba(255, 224, 138, 0.6);
+    background-color: transparent;
+    color: var(--boja-zuta-svijetla);
+}
+
+.dugmeNaCrvenom:hover {
+    border-color: var(--boja-zuta-svijetla);
+    background-color: var(--boja-crvena-tamna);
+    color: var(--boja-zuta-svijetla);
+}
+
+.partneri .dugme:focus-visible {
     outline-color: var(--boja-povrsine);
 }
 
-@media (max-width: 700px) {
-    .izlogRaspored,
-    .donjiDio {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-        padding: 2rem 0;
+@media (min-width: 768px) {
+    .izlog {
+        background-color: var(--boja-zuta);
+    }
+
+    .izlogRaspored {
+        grid-template-columns: 7fr 5fr;
+        align-items: center;
+        gap: 48px;
+        padding: 40px 0 72px;
+    }
+
+    .izlogTekst {
+        gap: 24px;
+        margin: 0;
+        padding: 0;
+        border-radius: 0;
+    }
+
+    .izlogTekst p {
+        font-size: 1.25rem;
+    }
+
+    .naslovPocetne {
+        line-height: 0.86;
+    }
+
+    .naslovSkoro {
+        font-size: clamp(3.5rem, 7vw, 5.25rem);
+    }
+
+    .naslovDzabe {
+        font-size: clamp(6rem, 14.5vw, 11.5rem);
+        letter-spacing: -0.03em;
+    }
+
+    .dugmadIzloga {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    /* Kiflica malo prelazi preko „računa“. */
+    .izlogPrimjer .kiflicaIzloga {
+        z-index: 1;
+        width: 150px;
+        height: 150px;
+        margin-bottom: -26px;
     }
 
     .racun {
-        width: 92%;
-        transform: none;
+        max-width: 340px;
+        padding: 34px 26px 22px;
+        box-shadow: 7px 8px 0 var(--boja-sjenke);
+    }
+
+    .racun .cijena strong {
+        font-size: 2.25rem;
+    }
+
+    .postupak ol {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .postupak li {
+        flex-direction: column;
+        gap: 10px;
+        padding: 22px;
+        border-radius: 22px;
+    }
+
+    .postupak li p {
+        color: var(--boja-teksta-sporedna);
+    }
+
+    .postupak li strong {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 1.125rem;
+        color: var(--boja-teksta);
+    }
+
+    .brojKoraka {
+        width: 44px;
+        height: 44px;
+        font-size: 1.25rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .donjiDio {
+        grid-template-columns: 3fr 1.2fr;
+        align-items: stretch;
+        gap: 20px;
+        padding-top: 64px;
+    }
+
+    .postupak h2 {
+        margin-bottom: 20px;
+        font-size: 2.5rem;
+    }
+
+    .partneri {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 28px;
+        border-radius: 26px;
+    }
+
+    .partneri h2 {
+        font-size: 1.875rem;
+    }
+
+    .partneri .dugme {
+        align-self: flex-start;
     }
 }
 
@@ -950,8 +1236,8 @@ textarea:focus {
 }
 
 @media (max-width: 600px) {
-    .sadrzaj {
-        width: calc(100% - 2rem);
+    :root {
+        --rub-stranice: 1rem;
     }
 
     .kartice {
