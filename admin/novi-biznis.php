@@ -98,6 +98,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $naslovStranice = 'Novi lokal – SkoroDzabe';
 $putanjaDoKorijena = '../';
 $dodatniCss = 'biznis.css';
+$uloga = 'admin';
+$aktivnaStranica = 'noviLokal';
 require __DIR__ . '/../includes/header.php';
 ?>
 <main class="sadrzaj biznisStranica">

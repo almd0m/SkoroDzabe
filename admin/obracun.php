@@ -108,6 +108,8 @@ if ($obracun === null) {
 
 $putanjaDoKorijena = '../';
 $dodatniCss = 'admin.css';
+$uloga = 'admin';
+$aktivnaStranica = 'obracun';
 require __DIR__ . '/../includes/header.php';
 ?>
 <main class="sadrzaj adminStranica">

@@ -42,6 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $naslovStranice = 'Prijava za biznise – SkoroDzabe';
 $putanjaDoKorijena = '../';
 $dodatniCss = 'biznis.css';
+$aktivnaStranica = 'lokali';
 require __DIR__ . '/../includes/header.php';
 ?>
 <main class="sadrzaj biznisStranica">

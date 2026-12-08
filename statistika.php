@@ -20,6 +20,7 @@ $usteda = number_format((float) $statistika['usteda'], 2, ',', '') . ' €';
 
 $naslovStranice = 'Statistika | SkoroDzabe';
 $dodatniCss = 'statistika.css';
+$aktivnaStranica = 'statistika';
 require __DIR__ . '/includes/header.php';
 ?>
 

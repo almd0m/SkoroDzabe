@@ -40,6 +40,7 @@ foreach ($rezultat as $red) {
 
 $naslovStranice = 'Ponude | SkoroDzabe';
 $dodatniCss = 'ponude.css';
+$aktivnaStranica = 'ponude';
 require __DIR__ . '/includes/header.php';
 ?>
 <main class="sadrzaj ponudeStranica">

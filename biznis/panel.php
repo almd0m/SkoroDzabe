@@ -142,6 +142,9 @@ $sada = new DateTimeImmutable('now', new DateTimeZone('Europe/Podgorica'));
 $naslovStranice = 'Panel – ' . $biznis['naziv'];
 $putanjaDoKorijena = '../';
 $dodatniCss = 'biznis.css';
+$uloga = 'biznis';
+$aktivnaStranica = 'panel';
+$nazivLokala = $biznis['naziv'];
 require __DIR__ . '/../includes/header.php';
 ?>
 <main class="sadrzaj biznisStranica">

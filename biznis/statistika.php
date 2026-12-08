@@ -165,6 +165,9 @@ $naziviPerioda = ['ovaj' => 'Ovaj mjesec', 'prosli' => 'Prošli mjesec', 'ukupno
 $naslovStranice = 'Statistika – ' . $biznis['naziv'];
 $putanjaDoKorijena = '../';
 $dodatniCss = 'statistika-biznis.css';
+$uloga = 'biznis';
+$aktivnaStranica = 'statistika';
+$nazivLokala = $biznis['naziv'];
 require __DIR__ . '/../includes/header.php';
 ?>
 <main class="sadrzaj statistikaBiznisa">

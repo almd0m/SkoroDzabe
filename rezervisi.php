@@ -143,6 +143,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $kesa !== null) {
 }
 
 $naslovStranice = 'Rezervacija kese | SkoroDzabe';
+$aktivnaStranica = 'rezervisi';
 require __DIR__ . '/includes/header.php';
 ?>
 

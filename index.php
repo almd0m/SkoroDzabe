@@ -1,5 +1,6 @@
 <?php
 $naslovStranice = 'SkoroDzabe | Hljeb se ne baca';
+$aktivnaStranica = 'pocetna';
 require __DIR__ . '/includes/header.php';
 ?>
 

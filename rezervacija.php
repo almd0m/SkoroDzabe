@@ -86,6 +86,7 @@ $naziviStatusa = [
 ];
 
 $naslovStranice = 'Moja rezervacija | SkoroDzabe';
+$aktivnaStranica = 'rezervacija';
 require __DIR__ . '/includes/header.php';
 ?>
 

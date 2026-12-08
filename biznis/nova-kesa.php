@@ -133,6 +133,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $naslovStranice = 'Nova kesa – SkoroDzabe';
 $putanjaDoKorijena = '../';
 $dodatniCss = 'biznis.css';
+$uloga = 'biznis';
+$aktivnaStranica = 'novaKesa';
 require __DIR__ . '/../includes/header.php';
 ?>
 <main class="sadrzaj biznisStranica">

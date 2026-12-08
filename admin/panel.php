@@ -204,6 +204,8 @@ while ($lokal = $rezultat->fetch_assoc()) {
 $naslovStranice = 'Admin panel – SkoroDzabe';
 $putanjaDoKorijena = '../';
 $dodatniCss = 'admin.css';
+$uloga = 'admin';
+$aktivnaStranica = 'panel';
 require __DIR__ . '/../includes/header.php';
 ?>
 <main class="sadrzaj adminStranica">
