@@ -29,7 +29,8 @@
     --razmak-veliki: 1.5rem;
     --zaobljenje: 0.5rem;
     --zaobljenje-dugmeta: 6px;
-    --zaobljenje-kartice: 20px;
+    --zaobljenje-kartice: 18px;
+    --zaobljenje-bloka: 28px;
     --visina-trake: 64px;
 }
 
@@ -779,7 +780,7 @@ textarea:focus {
     gap: 18px;
     margin: 0 calc(-1 * var(--rub-stranice));
     padding: 8px var(--rub-stranice) 32px;
-    border-radius: 0 0 32px 32px;
+    border-radius: 0 0 var(--zaobljenje-bloka) var(--zaobljenje-bloka);
     background-color: var(--boja-zuta);
 }
 
@@ -984,7 +985,7 @@ textarea:focus {
     gap: 14px;
     padding: 14px;
     border: 1px solid var(--boja-ivice);
-    border-radius: 18px;
+    border-radius: var(--zaobljenje-kartice);
     background-color: var(--boja-povrsine);
 }
 
@@ -1010,7 +1011,7 @@ textarea:focus {
 
 .partneri {
     padding: 22px;
-    border-radius: 24px;
+    border-radius: var(--zaobljenje-bloka);
     background-color: var(--boja-crvena);
     color: var(--boja-pozadine);
 }
@@ -1112,7 +1113,6 @@ textarea:focus {
         flex-direction: column;
         gap: 10px;
         padding: 22px;
-        border-radius: 22px;
     }
 
     .postupak li p {
@@ -1151,7 +1151,6 @@ textarea:focus {
         flex-direction: column;
         justify-content: flex-end;
         padding: 28px;
-        border-radius: 26px;
     }
 
     .partneri h2 {
@@ -1226,6 +1225,20 @@ textarea:focus {
     .donjaTraka .krugNovaKesa .ikonica {
         width: 26px;
         height: 26px;
+    }
+
+    /* Na samoj stranici „Nova kesa“ krug je manji i ostaje u traci, da ne prekrije
+       ljepljivo dugme „Objavi kesu“ iznad trake. */
+    .donjaTraka a[aria-current="page"] .krugNovaKesa {
+        width: 30px;
+        height: 30px;
+        margin-top: 0;
+        box-shadow: none;
+    }
+
+    .donjaTraka a[aria-current="page"] .krugNovaKesa .ikonica {
+        width: 20px;
+        height: 20px;
     }
 
     /* Prostor ispod sadržaja, da traka ne prekrije zadnje dugme ili podnožje. */

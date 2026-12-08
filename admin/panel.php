@@ -302,7 +302,7 @@ require __DIR__ . '/../includes/header.php';
                         <td data-label="Obračun">
                             <?php if ($red['obracun'] !== null): ?>
                                 <span class="oznakaObracuna obracun<?= e($red['obracun']['status']) ?>"><?= e($naziviStatusa[$red['obracun']['status']]) ?></span>
-                                <a href="obracun.php?id=<?= e($red['obracun']['id']) ?>">Otvori</a>
+                                <a class="dugme dugmeSporedno dugmeMalo" href="obracun.php?id=<?= e($red['obracun']['id']) ?>">Otvori</a>
                             <?php else: ?>
                                 <span class="sporedno">—</span>
                             <?php endif; ?>

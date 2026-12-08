@@ -59,7 +59,6 @@
 
 .karticeAdmina .kartica {
     padding: 12px 14px;
-    border-radius: 18px;
 }
 
 .karticeAdmina p {
@@ -100,7 +99,7 @@
 .omotacTabele {
     overflow-x: auto;
     border: 1px solid var(--boja-ivice);
-    border-radius: 20px;
+    border-radius: var(--zaobljenje-kartice);
     background-color: var(--boja-povrsine);
 }
 
@@ -208,8 +207,9 @@
     color: var(--boja-crvena-tamna);
 }
 
-.tabelaLokala td a {
-    font-weight: 600;
+/* Oznaka statusa i dugme „Otvori“ u jednom redu, a u uskoj ćeliji jedno ispod drugog. */
+.tabelaLokala td .dugmeMalo {
+    margin: 2px 0;
 }
 
 /* Pravljenje obračuna: isprekidana kutija, da se odvoji od ostatka panela. */
@@ -219,7 +219,7 @@
     gap: 12px;
     padding: 16px;
     border: 1.5px dashed var(--boja-razdjelnika);
-    border-radius: 20px;
+    border-radius: var(--zaobljenje-kartice);
     background-color: var(--boja-povrsine);
 }
 
@@ -404,7 +404,7 @@
         margin-bottom: 10px;
         padding: 14px;
         border: 1px solid var(--boja-ivice);
-        border-radius: 20px;
+        border-radius: var(--zaobljenje-kartice);
         background-color: var(--boja-povrsine);
     }
 
@@ -453,8 +453,8 @@
         margin: 2px 0 4px;
     }
 
-    .tabelaLokala tbody td:nth-child(7) a {
-        display: block;
+    .tabelaLokala tbody td:nth-child(7) .dugme {
+        margin-top: 4px;
     }
 
     .tabelaLokala tbody td:nth-child(n + 3):nth-child(-n + 5) {
@@ -567,7 +567,6 @@
 
     .karticeAdmina .kartica {
         padding: 16px 18px;
-        border-radius: 20px;
     }
 
     .karticeAdmina .brojka {
