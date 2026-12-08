@@ -1,60 +1,579 @@
-/* Stil biznis panela (Lazar). Koristi samo promjenljive iz style.css. */
+/* Stil stranica lokala: prijava, panel i nova kesa. Admin prijava i novi lokal koriste klase
+   biznisStranica i formaUzana. Koristi samo promjenljive iz style.css. */
 
+/* Jednostavna stranica sa formom (admin prijava, novi lokal). */
 .biznisStranica {
-    padding: var(--razmak-veliki) 0 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px 0 3rem;
 }
 
-.biznisStranica h1 {
-    margin-bottom: 0;
-    color: var(--boja-crvena-tamna);
+.biznisStranica h1,
+.biznisStranica p {
+    margin: 0;
 }
 
-.biznisStranica h2 {
-    margin-top: 2.5rem;
-}
-
+.biznisStranica .poruka,
+.biznisStranica .greska,
 .formaUzana {
     max-width: 32rem;
 }
 
 .formaIzbor {
-    margin-top: var(--razmak-mali);
+    margin: 0;
 }
 
-.poruka,
-.greska {
-    max-width: 32rem;
-    padding: var(--razmak-srednji);
-    border-radius: var(--zaobljenje);
+.formaIzbor button {
+    width: 100%;
 }
 
-.poruka {
-    background: var(--boja-zuta-svijetla);
+/* Prijava: bijela kartica na sredini, kiflica gore. */
+.stranicaPrijave {
+    display: flex;
+    justify-content: center;
+    padding: 24px 0 3rem;
 }
 
-.greska {
-    background: var(--boja-crvena);
-    color: var(--boja-povrsine);
+.karticaPrijave {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    max-width: 420px;
+    padding: 24px 20px;
+    box-shadow: var(--sjenka-panela);
 }
 
-.kartica h3,
-.kartica p {
-    margin: 0 0 var(--razmak-mali);
+.karticaPrijave h1,
+.karticaPrijave p {
+    margin: 0;
 }
 
-.status {
-    font-size: 0.85rem;
+.karticaPrijave h1,
+.karticaPrijave h1 + p {
+    text-align: center;
+}
+
+.karticaPrijave h1 {
+    font-size: 1.875rem;
+}
+
+.karticaPrijave h1 + p {
+    color: var(--boja-teksta-sporedna);
+}
+
+.kiflicaPrijave {
+    --kasnjenje-namiga: 0.4s;
+    align-self: center;
+    width: 64px;
+    height: 64px;
+}
+
+.kiflicaPrijave .kiflica {
+    width: 100%;
+    height: 100%;
+}
+
+.karticaPrijave button {
+    width: 100%;
+}
+
+/* Panel lokala */
+.panelLokala {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 16px 0 3rem;
+}
+
+.lijeviStubac {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.desniStubac {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.panelLokala .poruka,
+.panelLokala .greska {
+    margin: 0;
+}
+
+.panelLokala p,
+.panelLokala h3 {
+    margin: 0;
+}
+
+.panelLokala .kartica {
+    padding: 14px;
+    border-radius: 18px;
+}
+
+/* Žuti blok za potvrdu koda: najvažnija radnja u panelu, zato je na vrhu. */
+.potvrdaPreuzimanja {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px;
+    border-radius: 0;
+    background-color: var(--boja-zuta);
+}
+
+.potvrdaPreuzimanja h1 {
+    margin: 0;
+    font-size: 1.625rem;
+}
+
+.potvrdaPreuzimanja > p {
+    font-size: 0.875rem;
+    line-height: 1.4;
+}
+
+.formaKod {
+    display: flex;
+    gap: 8px;
+}
+
+/* Na telefonu se natpis polja ne vidi (rečenica iznad objašnjava šta se upisuje), ali ga čitač ekrana pročita. */
+.formaKod label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+/* Kod se upisuje krupno, cifre razmaknute kao na listiću kupca. */
+.formaKod #kod {
+    flex: 1;
+    min-width: 0;
+    min-height: 60px;
+    padding: 0 0 0 0.3em;
+    border: 2px solid var(--boja-teksta);
+    color: var(--boja-teksta);
+    font-family: var(--font-naslova);
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: 0.3em;
+    text-align: center;
+}
+
+.formaKod #kod::placeholder {
+    color: var(--boja-razdjelnika);
+}
+
+.formaKod button {
+    flex: none;
+    min-height: 60px;
+    padding: 0 18px;
+    font-weight: 700;
+    gap: 0.3em;
+}
+
+.dioPanela {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.dioPanela h2 {
+    margin: 0;
+}
+
+.brojUNaslovu {
+    font-family: var(--font-osnovni);
+    font-size: 0.9375rem;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    color: var(--boja-teksta-sporedna);
 }
 
-.statusrezervisano {
+.naslovSaDugmetom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+/* Oznaka statusa rezervacije ili stanja kese. */
+.panelLokala .status {
+    align-self: flex-start;
+    justify-self: start;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background-color: var(--boja-neutralna);
+    color: var(--boja-teksta-sporedna);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.panelLokala .statusrezervisano {
+    background-color: var(--boja-crvena-50);
+    color: var(--boja-crvena-tamna);
+}
+
+.panelLokala .statuspreuzeto,
+.panelLokala .stanjeAktivna {
+    background-color: var(--boja-zuta-50);
+    color: var(--boja-logo);
+}
+
+/* Rezervacija: ime i telefon u istom redu, ispod sadržaj kese i vrijeme preuzimanja. */
+.karticaRezervacije,
+.karticaRezervacije > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.karticaRezervacije h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 8px;
+    font-size: 1.125rem;
+}
+
+.telefonKupca {
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--boja-teksta-sporedna);
+}
+
+.vrijemeRezervacije {
+    font-size: 0.8125rem;
+    color: var(--boja-teksta-sporedna);
+    font-variant-numeric: tabular-nums;
+}
+
+.vrijemeRezervacije strong {
+    font-weight: 600;
+    color: var(--boja-teksta);
+}
+
+/* Rezervacija koja čeka ima crvenkasti okvir, da se izdvoji od ostalih kartica. */
+.karticaCeka {
+    border-color: var(--boja-crvena-50);
+    box-shadow: inset 0 0 0 1px var(--boja-crvena-50);
+}
+
+/* Ranije rezervacije su sklopljene, a u naslovu je kratak zbir po statusu. */
+.panelLokala .ranijeRezervacije {
+    padding: 2px 14px;
+}
+
+.ranijeRezervacije summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 12px;
+    min-height: 52px;
+    padding: 8px 0;
+    font-weight: 700;
+    list-style: none;
+    cursor: pointer;
+}
+
+.ranijeRezervacije summary::-webkit-details-marker {
+    display: none;
+}
+
+.ranijeRezervacije summary .sporedno {
+    font-size: 0.8125rem;
+    font-weight: 500;
+}
+
+/* Znak pokazuje da se dio otvara (+) i zatvara (−). */
+.ranijeRezervacije summary::after {
+    content: "+";
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--boja-teksta-sporedna);
+}
+
+.ranijeRezervacije[open] summary::after {
+    content: "−";
+}
+
+.listaRanijih {
+    padding-bottom: 6px;
+}
+
+.listaRanijih .karticaRezervacije {
+    padding: 12px 0;
+    border-top: 1px solid var(--boja-ivice);
+}
+
+/* Moje kese: cijena i vrijeme lijevo, dugme „Objavi ponovo“ desno. */
+.mojeKese {
+    display: grid;
+    gap: 10px;
+}
+
+.karticaKese {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 6px 10px;
+}
+
+.karticaKese > * {
+    grid-column: 1 / -1;
+}
+
+.karticaKese h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.cijeneKese {
+    display: flex;
+    grid-column: 1;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 0.875rem;
+}
+
+.cijeneKese s {
+    color: var(--boja-teksta-sporedna);
+}
+
+.cijeneKese strong {
+    font-family: var(--font-naslova);
+    font-size: 1.25rem;
+    font-weight: 800;
     color: var(--boja-crvena);
 }
 
-@media (max-width: 600px) {
-    .biznisStranica {
-        padding-top: var(--razmak-srednji);
+.karticaKese > .sporedno {
+    grid-column: 1;
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Datum i sati preuzimanja ostaju u jednom redu, a riječ „Preuzimanje“ može otići red iznad. */
+.karticaKese > .sporedno span {
+    white-space: nowrap;
+}
+
+.karticaKese > .dugme {
+    grid-row: 3 / span 2;
+    grid-column: 2;
+}
+
+/* Nova kesa */
+.stranicaNoveKese {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 40rem;
+    padding: 12px 0 2rem;
+}
+
+.stranicaNoveKese h1,
+.stranicaNoveKese > p {
+    margin: 0;
+}
+
+.stranicaNoveKese > .dugmeNazad {
+    align-self: flex-start;
+}
+
+.formaNoveKese {
+    padding: 16px;
+    box-shadow: var(--sjenka-kartice);
+}
+
+.parPolja {
+    display: flex;
+    flex-direction: column;
+    gap: var(--razmak-srednji);
+}
+
+/* Ljepljivo dugme je u bijeloj kartici, pa dobija njenu boju i ide do njenih ivica. */
+.formaNoveKese .dugmeLjepljivo {
+    margin: 0 -16px -16px;
+    padding-right: 16px;
+    padding-left: 16px;
+    border-radius: 0 0 var(--zaobljenje-kartice) var(--zaobljenje-kartice);
+    background-color: var(--boja-povrsine);
+}
+
+.formaNoveKese button {
+    width: 100%;
+}
+
+@media (min-width: 768px) {
+    .biznisStranica,
+    .stranicaPrijave {
+        padding-top: 40px;
+    }
+
+    .karticaPrijave {
+        padding: 32px 28px;
+    }
+
+    .kiflicaPrijave {
+        width: 84px;
+        height: 84px;
+    }
+
+    .panelLokala {
+        padding-top: 32px;
+    }
+
+    .potvrdaPreuzimanja {
+        gap: 12px;
+        padding: 24px;
+    }
+
+    .potvrdaPreuzimanja h1 {
+        font-size: 1.875rem;
+    }
+
+    .potvrdaPreuzimanja > p {
+        font-size: 0.9375rem;
+    }
+
+    /* Na desktopu su natpis, polje i dugme jedno ispod drugog. */
+    .formaKod {
+        flex-direction: column;
+    }
+
+    .formaKod label {
+        position: static;
+        width: auto;
+        height: auto;
+        overflow: visible;
+        clip: auto;
+        font-size: 0.8125rem;
+        font-weight: 600;
+    }
+
+    .formaKod #kod {
+        min-height: 72px;
+        padding-left: 0.35em;
+        font-size: 2.5rem;
+        letter-spacing: 0.35em;
+    }
+
+    .formaKod button {
+        min-height: 54px;
+    }
+
+    .lijeviStubac .dugmeTamno {
+        min-height: 56px;
+    }
+
+    .dioPanela {
+        gap: 12px;
+    }
+
+    .dioPanela h2 {
+        font-size: 1.625rem;
+    }
+
+    .brojUNaslovu {
+        font-size: 1rem;
+    }
+
+    .panelLokala .kartica {
+        padding: 16px;
+    }
+
+    .panelLokala .ranijeRezervacije {
+        padding: 2px 16px;
+    }
+
+    /* Rezervacija u jednom redu: podaci lijevo, vrijeme preuzimanja desno. */
+    .karticaRezervacije {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+    }
+
+    .karticaRezervacije > div {
+        gap: 4px;
+    }
+
+    .karticaRezervacije h3 {
+        justify-content: flex-start;
+        font-size: 1.1875rem;
+    }
+
+    .vrijemeRezervacije {
+        flex: none;
+        font-size: 0.875rem;
+        text-align: right;
+    }
+
+    .vrijemeRezervacije strong {
+        display: block;
+        font-size: 1.125rem;
+    }
+
+    .mojeKese {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .karticaKese > .dugme {
+        grid-row: auto;
+        grid-column: 1 / -1;
+        justify-self: start;
+    }
+
+    .stranicaNoveKese {
+        gap: 14px;
+        padding-top: 32px;
+    }
+
+    .formaNoveKese {
+        padding: 24px;
+    }
+
+    .parPolja {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .formaNoveKese .dugmeLjepljivo {
+        margin: 4px 0 0;
+        padding: 0;
+    }
+}
+
+/* Na širem ekranu: potvrda koda lijevo i uvijek vidljiva, rezervacije i kese desno. */
+@media (min-width: 1024px) {
+    .panelLokala {
+        display: grid;
+        grid-template-columns: 380px minmax(0, 1fr);
+        align-items: start;
+        gap: 32px;
+    }
+
+    .lijeviStubac {
+        position: sticky;
+        top: 24px;
+    }
+
+    .lijeviStubac .poruka {
+        order: 2;
+    }
+
+    .lijeviStubac .dugmeTamno {
+        order: 3;
     }
 }

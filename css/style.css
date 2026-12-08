@@ -190,6 +190,29 @@ button:disabled {
     font-size: 1.0625rem;
 }
 
+/* Tamno dugme: glavna radnja koja nije potvrda, npr. „Objavi novu kesu“ u panelu lokala. */
+.dugmeTamno {
+    gap: 8px;
+    border-color: var(--boja-teksta);
+    background-color: var(--boja-teksta);
+    color: var(--boja-pozadine);
+}
+
+.dugmeTamno:hover {
+    border-color: var(--boja-crvena-tamna);
+    background-color: var(--boja-crvena-tamna);
+}
+
+/* Na telefonu glavno dugme forme ostaje pri dnu ekrana dok se forma popunjava. */
+.dugmeLjepljivo {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    padding: 12px 0 max(16px, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--boja-ivice);
+    background-color: var(--boja-pozadine);
+}
+
 /* Polja */
 
 input,
@@ -257,6 +280,10 @@ textarea:focus {
     border: 1px solid var(--boja-ivice);
     border-radius: var(--zaobljenje-kartice);
     background-color: var(--boja-povrsine);
+}
+
+.sporedno {
+    color: var(--boja-teksta-sporedna);
 }
 
 /* Poruke */
@@ -1189,6 +1216,12 @@ textarea:focus {
     .imaTraku {
         padding-bottom: calc(var(--visina-trake) + env(safe-area-inset-bottom));
     }
+
+    /* Ljepljivo dugme staje iznad donje trake, a ne ispod nje. */
+    .imaTraku .dugmeLjepljivo {
+        bottom: calc(var(--visina-trake) + env(safe-area-inset-bottom));
+        padding-bottom: 12px;
+    }
 }
 
 @media (min-width: 768px) {
@@ -1232,6 +1265,13 @@ textarea:focus {
 
     .oznakaAdmin {
         margin-left: 6px;
+    }
+
+    .dugmeLjepljivo {
+        position: static;
+        padding: 0;
+        border-top: 0;
+        background-color: transparent;
     }
 }
 

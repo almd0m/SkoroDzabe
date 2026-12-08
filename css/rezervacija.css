@@ -17,10 +17,6 @@
     margin: 0;
 }
 
-.sporedno {
-    color: var(--boja-teksta-sporedna);
-}
-
 .obavjestenje {
     display: flex;
     flex-direction: column;
@@ -146,15 +142,6 @@
     background-color: var(--boja-povrsine);
     font-size: 0.875rem;
     line-height: 1.55;
-}
-
-/* Na telefonu dugme ostaje pri dnu ekrana dok kupac popunjava formu. */
-.dugmeLjepljivo {
-    position: sticky;
-    bottom: 0;
-    padding: 12px 0 max(16px, env(safe-area-inset-bottom));
-    border-top: 1px solid var(--boja-ivice);
-    background-color: var(--boja-pozadine);
 }
 
 .dugmeSaCijenom {
@@ -438,13 +425,6 @@
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         align-items: start;
-    }
-
-    .dugmeLjepljivo {
-        position: static;
-        padding: 0;
-        border-top: 0;
-        background-color: transparent;
     }
 
     .listic {

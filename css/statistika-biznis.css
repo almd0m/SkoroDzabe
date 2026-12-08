@@ -1,40 +1,90 @@
-/* Stil statistike za biznis (Monika). Kartice kao u statistika.css, samo sa promjenljivim iz style.css. */
+/* Stil statistike za biznis (Monika). Koristi samo promjenljive iz style.css. */
 
 .statistikaBiznisa {
-    padding: var(--razmak-veliki) 0 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 12px 0 3rem;
+}
+
+.statistikaBiznisa h1,
+.statistikaBiznisa h2,
+.statistikaBiznisa p {
+    margin: 0;
 }
 
 .statistikaBiznisa h1 {
-    margin-bottom: var(--razmak-srednji);
-    color: var(--boja-crvena-tamna);
+    font-size: 1.875rem;
 }
 
 .statistikaBiznisa h2 {
-    margin-top: 2rem;
+    margin-top: 10px;
 }
 
-/* Tri dugmeta za period u jednom redu; izabrani period je puno dugme, ostali samo okvir. */
+.statistikaBiznisa > .dugmeNazad {
+    align-self: flex-start;
+}
+
+/* Tri spojena dugmeta sa zajedničkim okvirom; izabrani period je crven. */
 .izborPerioda {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--razmak-mali);
-}
-
-.dugmeSporedno {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 4px;
+    border: 1.5px solid var(--boja-ivice);
+    border-radius: 10px;
     background-color: var(--boja-povrsine);
-    color: var(--boja-crvena);
 }
 
-.statistikaBiznisa .kartica {
-    border: none;
-    border-top: 8px solid var(--boja-crvena);
-    box-shadow: 6px 7px 0 var(--boja-sjenke);
+.izborPerioda a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 8px;
+    border-radius: var(--zaobljenje-dugmeta);
+    color: var(--boja-teksta);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.2;
     text-align: center;
+    text-decoration: none;
 }
 
+.izborPerioda a:hover {
+    background-color: var(--boja-pozadine);
+    color: var(--boja-teksta);
+}
+
+.izborPerioda a[aria-current="page"] {
+    background-color: var(--boja-crvena);
+    color: var(--boja-povrsine);
+}
+
+/* Kartice sa brojkama: dvije kolone na telefonu, četiri na desktopu.
+   Provizija zauzima cijeli red na telefonu, a dva mjesta na desktopu. */
+.karticeBrojki {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.karticeBrojki .kartica {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px;
+    border-radius: 18px;
+}
+
+.karticeBrojki .karticaProvizije {
+    grid-column: 1 / -1;
+    background-color: var(--boja-zuta-50);
+}
+
+/* Iznos u eurima ne smije da se prelomi. */
 .statistikaBiznisa .brojka {
-    margin: 0;
-    font-size: clamp(2rem, 5vw, 3rem);
+    font-family: var(--font-naslova);
+    font-size: 1.75rem;
     font-weight: 800;
     line-height: 1.1;
     color: var(--boja-crvena-tamna);
@@ -42,38 +92,48 @@
 }
 
 .statistikaBiznisa .opisBrojke {
-    margin: var(--razmak-mali) 0 0;
+    font-size: 0.8125rem;
     font-weight: 600;
+    color: var(--boja-teksta-sporedna);
 }
 
 .statistikaBiznisa .napomena {
-    margin: var(--razmak-mali) 0 0;
-    font-size: 0.85rem;
+    font-size: 0.75rem;
+    color: var(--boja-teksta-sporedna);
 }
 
 /* Na uskom ekranu tabela se pomjera vodoravno unutar omotača, a stranica ostaje iste širine. */
 .omotacTabele {
     overflow-x: auto;
     border: 1px solid var(--boja-ivice);
-    border-radius: var(--zaobljenje);
+    border-radius: 18px;
     background-color: var(--boja-povrsine);
 }
 
 .tabelaObracuna {
     width: 100%;
     border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
 }
 
 .tabelaObracuna th,
 .tabelaObracuna td {
-    padding: var(--razmak-mali) var(--razmak-srednji);
-    border-bottom: 1px solid var(--boja-razdjelnika);
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--boja-ivice);
     text-align: left;
     white-space: nowrap;
 }
 
 .tabelaObracuna thead th {
-    background-color: var(--boja-zuta-svijetla);
+    background-color: var(--boja-zuta-50);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.tabelaObracuna tbody tr:last-child td {
+    border-bottom: 0;
 }
 
 /* Brojevi poravnati desno, da se cifre lako porede odozgo nadolje. */
@@ -81,24 +141,53 @@
     text-align: right;
 }
 
+.obracunplaceno,
+.obracunneplaceno {
+    font-weight: 700;
+}
+
 .obracunneplaceno {
     color: var(--boja-crvena);
-    font-weight: 600;
 }
 
-/* Iznos u eurima ne smije da se prelomi, pa na užim ekranima idu dvije kolone. */
-@media (max-width: 800px) {
-    .statistikaBiznisa .kartice {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 600px) {
+@media (min-width: 768px) {
     .statistikaBiznisa {
-        padding-top: var(--razmak-srednji);
+        gap: 16px;
+        padding-top: 32px;
     }
 
-    .statistikaBiznisa .kartice {
-        grid-template-columns: 1fr;
+    .statistikaBiznisa h1 {
+        font-size: 2.5rem;
+    }
+
+    .izborPerioda {
+        align-self: flex-start;
+        grid-template-columns: repeat(3, auto);
+    }
+
+    .izborPerioda a {
+        padding: 0 18px;
+        font-size: 0.9375rem;
+    }
+
+    .karticeBrojki {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .karticeBrojki .kartica {
+        padding: 18px;
+    }
+
+    .karticeBrojki .karticaProvizije {
+        grid-column: span 2;
+    }
+
+    .statistikaBiznisa .brojka {
+        font-size: 2.25rem;
+    }
+
+    .statistikaBiznisa .opisBrojke {
+        font-size: 0.875rem;
     }
 }

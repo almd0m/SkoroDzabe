@@ -137,44 +137,50 @@ $uloga = 'biznis';
 $aktivnaStranica = 'novaKesa';
 require __DIR__ . '/../includes/header.php';
 ?>
-<main class="sadrzaj biznisStranica">
-    <p><a href="panel.php">&larr; Nazad na panel</a></p>
+<main class="sadrzaj stranicaNoveKese">
+    <a class="dugmeNazad" href="panel.php"><?= $ikonice['nazad'] ?>Nazad na panel</a>
     <h1>Objavi novu kesu</h1>
-    <p>Upiši tačno šta je u kesi, da kupac zna šta dobija.</p>
+    <p class="sporedno">Upiši tačno šta je u kesi, da kupac zna šta dobija.</p>
     <?php if ($kopirano): ?>
         <p class="poruka" role="status">Podaci su prepisani iz ranije kese. Upiši broj kesa i provjeri vrijeme preuzimanja.</p>
     <?php endif; ?>
 
     <?php if ($greska !== ''): ?>
-        <p class="greska" role="alert"><?= e($greska) ?></p>
+        <p class="greska" role="alert"><?= $ikonice['uzvicnik'] ?><span><?= e($greska) ?></span></p>
     <?php endif; ?>
 
-    <form id="formaNovaKesa" class="forma formaUzana" method="post" action="nova-kesa.php" novalidate>
+    <form id="formaNovaKesa" class="kartica forma formaNoveKese" method="post" action="nova-kesa.php" novalidate>
         <div class="polje">
             <label for="opis">Sadržaj kese</label>
             <textarea id="opis" name="opis" maxlength="255" placeholder="2 bureka sa sirom, 3 kifle, 1 jogurt"><?= e($opis) ?></textarea>
         </div>
-        <div class="polje">
-            <label for="cijenaPrava">Prava cijena (€)</label>
-            <input type="number" id="cijenaPrava" name="cijenaPrava" step="0.01" min="0" value="<?= e($cijenaPravaTekst) ?>">
-        </div>
-        <div class="polje">
-            <label for="cijenaPopust">Snižena cijena (€)</label>
-            <input type="number" id="cijenaPopust" name="cijenaPopust" step="0.01" min="0" value="<?= e($cijenaPopustTekst) ?>">
+        <div class="parPolja">
+            <div class="polje">
+                <label for="cijenaPrava">Prava cijena (€)</label>
+                <input type="number" id="cijenaPrava" name="cijenaPrava" step="0.01" min="0" inputmode="decimal" value="<?= e($cijenaPravaTekst) ?>">
+            </div>
+            <div class="polje">
+                <label for="cijenaPopust">Snižena cijena (€)</label>
+                <input type="number" id="cijenaPopust" name="cijenaPopust" step="0.01" min="0" inputmode="decimal" value="<?= e($cijenaPopustTekst) ?>">
+            </div>
         </div>
         <div class="polje">
             <label for="kolicina">Broj kesa (1 do <?= MAX_KESA ?>)</label>
-            <input type="number" id="kolicina" name="kolicina" step="1" min="1" max="<?= MAX_KESA ?>" value="<?= e($kolicinaTekst) ?>">
+            <input type="number" id="kolicina" name="kolicina" step="1" min="1" max="<?= MAX_KESA ?>" inputmode="numeric" value="<?= e($kolicinaTekst) ?>">
         </div>
-        <div class="polje">
-            <label for="preuzimanjeOd">Preuzimanje od</label>
-            <input type="datetime-local" id="preuzimanjeOd" name="preuzimanjeOd" value="<?= e($odTekst) ?>">
+        <div class="parPolja">
+            <div class="polje">
+                <label for="preuzimanjeOd">Preuzimanje od</label>
+                <input type="datetime-local" id="preuzimanjeOd" name="preuzimanjeOd" value="<?= e($odTekst) ?>">
+            </div>
+            <div class="polje">
+                <label for="preuzimanjeDo">Preuzimanje do</label>
+                <input type="datetime-local" id="preuzimanjeDo" name="preuzimanjeDo" value="<?= e($doTekst) ?>">
+            </div>
         </div>
-        <div class="polje">
-            <label for="preuzimanjeDo">Preuzimanje do</label>
-            <input type="datetime-local" id="preuzimanjeDo" name="preuzimanjeDo" value="<?= e($doTekst) ?>">
+        <div class="dugmeLjepljivo">
+            <button type="submit" class="dugmeVeliko">Objavi kesu</button>
         </div>
-        <button type="submit">Objavi kesu</button>
     </form>
 </main>
 <script src="../js/biznis.js"></script>
