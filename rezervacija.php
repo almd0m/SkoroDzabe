@@ -95,7 +95,8 @@ require __DIR__ . '/includes/header.php';
     <h1<?= $rezervacija !== null ? ' class="samoCitac"' : '' ?>>Moja rezervacija</h1>
 
     <?php if ($poruka === 'nova' && $rezervacija !== null): ?>
-        <p class="poruka" role="status"><strong>Rezervacija je uspjela. Tvoj kod je <?= e($rezervacija['kod']) ?>.</strong> Zapamti ga i pokaži u lokalu pri preuzimanju.</p>
+        <?php /* Listić sa kodom je vidljiva potvrda; ova rečenica ostaje samo za čitač ekrana. */ ?>
+        <p class="samoCitac" role="status"><strong>Rezervacija je uspjela. Tvoj kod je <?= e($rezervacija['kod']) ?>.</strong> Zapamti ga i pokaži u lokalu pri preuzimanju.</p>
     <?php elseif ($poruka === 'otkazano'): ?>
         <p class="poruka" role="status"><strong>Rezervacija je otkazana.</strong></p>
     <?php elseif ($poruka === 'nijeOtkazano'): ?>
@@ -106,6 +107,12 @@ require __DIR__ . '/includes/header.php';
         <?php
         $preuzimanjeOd = new DateTimeImmutable($rezervacija['preuzimanje_od'], new DateTimeZone('Europe/Podgorica'));
         $preuzimanjeDo = new DateTimeImmutable($rezervacija['preuzimanje_do'], new DateTimeZone('Europe/Podgorica'));
+        // Isti dan: kraći zapis „08.12. · 16:23–18:23“. Preko ponoći ostaje puni oblik.
+        if ($preuzimanjeOd->format('Y-m-d') === $preuzimanjeDo->format('Y-m-d')) {
+            $vrijemePreuzimanja = $preuzimanjeOd->format('d.m.') . ' · ' . $preuzimanjeOd->format('H:i') . '–' . $preuzimanjeDo->format('H:i');
+        } else {
+            $vrijemePreuzimanja = $preuzimanjeOd->format('d.m.Y. H:i') . ' – ' . $preuzimanjeDo->format('H:i');
+        }
         // Svaka cifra koda ide u svoju pločicu.
         $cifreKoda = str_split($rezervacija['kod']);
         $linkMape = 'https://www.google.com/maps/search/?api=1&query=' . urlencode($rezervacija['adresa'] . ', ' . $rezervacija['grad'] . ', Crna Gora');
@@ -141,7 +148,7 @@ require __DIR__ . '/includes/header.php';
                     </div>
                     <p class="sadrzajKese"><strong>U kesi:</strong> <?= e($rezervacija['opis']) ?></p>
                     <div class="preuzimanjeRed">
-                        <span>Preuzimanje <strong><?= e($preuzimanjeOd->format('d.m.Y. H:i')) ?> – <?= e($preuzimanjeDo->format('H:i')) ?></strong></span>
+                        <span>Preuzimanje <strong><?= e($vrijemePreuzimanja) ?></strong></span>
                         <span class="sporedno">plaćaš u lokalu</span>
                     </div>
                     <a class="dugme dugmeSporedno" href="<?= e($linkMape) ?>" target="_blank" rel="noopener">Otvori u mapama ↗</a>

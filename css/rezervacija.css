@@ -82,9 +82,10 @@
 }
 
 /* Dva mala polja: vrijeme preuzimanja i broj slobodnih kesa. */
+/* Kućica sa brojem kesa uzima koliko joj treba, a vrijeme preuzimanja ostatak, da stane u jedan red. */
 .kesaCinjenice {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 8px;
 }
 

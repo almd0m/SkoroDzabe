@@ -161,6 +161,12 @@ require __DIR__ . '/includes/header.php';
         <?php
         $preuzimanjeOd = new DateTimeImmutable($kesa['preuzimanje_od'], new DateTimeZone('Europe/Podgorica'));
         $preuzimanjeDo = new DateTimeImmutable($kesa['preuzimanje_do'], new DateTimeZone('Europe/Podgorica'));
+        // Isti dan: kraći zapis „08.12. · 16:23–18:23“. Preko ponoći ostaje puni oblik.
+        if ($preuzimanjeOd->format('Y-m-d') === $preuzimanjeDo->format('Y-m-d')) {
+            $vrijemePreuzimanja = $preuzimanjeOd->format('d.m.') . ' · ' . $preuzimanjeOd->format('H:i') . '–' . $preuzimanjeDo->format('H:i');
+        } else {
+            $vrijemePreuzimanja = $preuzimanjeOd->format('d.m.Y. H:i') . ' – ' . $preuzimanjeDo->format('H:i');
+        }
         $cijenaPopust = number_format((float) $kesa['cijena_popust'], 2, ',', '') . ' €';
         ?>
         <div class="rezervacijaRaspored">
@@ -179,7 +185,7 @@ require __DIR__ . '/includes/header.php';
                 <div class="kesaCinjenice">
                     <div>
                         <p>Preuzimanje</p>
-                        <p><?= e($preuzimanjeOd->format('d.m.Y. H:i')) ?> – <?= e($preuzimanjeDo->format('H:i')) ?></p>
+                        <p><?= e($vrijemePreuzimanja) ?></p>
                     </div>
                     <div>
                         <p>Slobodnih kesa</p>
