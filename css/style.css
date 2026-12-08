@@ -39,7 +39,13 @@
     box-sizing: border-box;
 }
 
+/* Stranica je visoka bar koliko ekran, a podnožje (margin-top: auto) ide na dno
+   i kad je sadržaja malo. dvh računa i traku pregledača na telefonu. */
 body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
     margin: 0;
     background-color: var(--boja-pozadine);
     color: var(--boja-teksta);
@@ -47,6 +53,13 @@ body {
     font-size: 1rem;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
+}
+
+@media print {
+    body {
+        display: block;
+        min-height: 0;
+    }
 }
 
 h1,
@@ -700,6 +713,7 @@ textarea:focus {
 /* Podnožje */
 
 .podnozje {
+    margin-top: auto;
     border-top: 1px solid var(--boja-ivice);
     background-color: var(--boja-zuta-50);
 }
@@ -1164,7 +1178,8 @@ textarea:focus {
         z-index: 30;
         display: flex;
         align-items: center;
-        padding: 4px 8px max(4px, env(safe-area-inset-bottom));
+        /* 3 + 56 (link) + 4 + 1 (ivica) = 64 px, isto kao --visina-trake, za koliko je sadržaj podignut. */
+        padding: 3px 8px max(4px, env(safe-area-inset-bottom));
         border-top: 1px solid var(--boja-ivice);
         background-color: var(--boja-trake);
         box-shadow: 0 -8px 24px -18px rgba(56, 34, 28, 0.5);
