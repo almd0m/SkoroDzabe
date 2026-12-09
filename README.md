@@ -18,16 +18,20 @@ Plan projekta, podjela posla i pravila pisanja koda su u [PLAN.md](PLAN.md).
 5. Lijevo izaberi bazu `skorodzabe` → **Import** → izaberi fajl `baza.sql` → **Import**.
 6. Otvori `http://localhost/SkoroDzabe/` (ne preko Live Servera).
 
-Probni nalog za biznis: `pekara@skorodzabe.me` / `demo1234`. Istu lozinku imaju i `restoran@skorodzabe.me` i `kafic@skorodzabe.me`.
+Probni nalozi za lokale (svi sa lozinkom `demo1234`): `sicilia@skorodzabe.me` (Sicilia Bakery, Podgorica), `trastevere@skorodzabe.me` (Restoran Trastevere, Podgorica), `student@skorodzabe.me` (Pekara Student, Podgorica), `sar@skorodzabe.me` (Pekara Šar, Bijelo Polje) i `topolica@skorodzabe.me` (Pekara Topolica, Bar).
 
 Probni nalog za admina: `admin@skorodzabe.me` / `admin1234`, prijava na `http://localhost/SkoroDzabe/admin/prijava.php`. Link ka adminu nije u zaglavlju sajta, adresa se otvara direktno.
 
-## Probni podaci za obračune
+## Probni podaci
 
-- Pekara Centar ima kese i prije dva mjeseca (sa već plaćenim obračunom od 0,90 €) i prošlog mjeseca (3 preuzete, 1 nedolazak, 1 neprodata, bez obračuna, da se obračun napravi na demo-u).
-- Kafić Lungo ima procenat provizije 10%, a ostali lokali 15%.
-- Za provjeru brojeva po mjesecima koristi **Pekaru Centar**: njeni brojevi za prošli mjesec su uvijek isti.
-- Ako se Import radi **1. u mjesecu**, jučerašnja kesa Kafića i kesa Restorana kojoj je preuzimanje završilo prije sat vremena padaju u prošli mjesec, pa se brojevi Kafića i Restorana za prošli mjesec povećaju. To je očekivano, nije greška.
+Baza je napunjena kao da platforma već radi oko dva mjeseca, sa 5 lokala iz Podgorice, Bijelog Polja i Bara. Datumi se računaju od trenutka Import-a, pa su mjeseci uvijek tačni.
+
+- **Pretprošli mjesec:** lokali se priključuju postepeno, a obračuni su već napravljeni. Svi su plaćeni osim Pekare Topolica, da se vidi i „Neplaćeno“.
+- **Prošli mjesec:** rade svi lokali, a obračuna još nema, jer se pravi uživo na demo-u. Očekivano u admin panelu: promet **2222,30 €**, provizija **302,17 €** (Sicilia 82,13 €, Pekara Student 67,76 €, Restoran Trastevere 63,18 €, Pekara Šar 58,32 €, Pekara Topolica 30,78 €).
+- **Tekući mjesec:** prodaja za zadnjih 6 dana i današnje kese za demo (aktivna rezervacija sa kodom 2457, rana ponuda, rasprodata kesa, nedolazak).
+- Procenti provizije: Restoran Trastevere 12 %, Pekara Topolica 10 %, ostali 15 %.
+- Javna statistika poslije svježeg Import-a pokazuje oko 1200 spašenih obroka.
+- Ako se Import radi u **prvih 7 dana mjeseca**, dio prodaje „zadnjih 6 dana“ pada u prošli mjesec, pa su brojevi za prošli mjesec veći od navedenih. To je očekivano, nije greška.
 
 ## Ponovni Import baze
 

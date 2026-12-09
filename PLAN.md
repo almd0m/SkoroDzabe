@@ -309,7 +309,7 @@ SkoroDzabe/
 
 Stranice u korijenu: `require __DIR__ . '/includes/db.php';`. Stranice u `biznis/` i `admin/`: `require __DIR__ . '/../includes/db.php';`. Uvijek `__DIR__`, da putanje rade i na hostingu.
 
-Probni nalog za biznis (iz `baza.sql`): `pekara@skorodzabe.me` / `demo1234`.
+Probni nalozi za lokale (iz `baza.sql`): `sicilia@`, `trastevere@`, `student@`, `sar@` i `topolica@skorodzabe.me`, svi sa lozinkom `demo1234` (spisak u README-u).
 Probni nalog za admina (Faza 2): `admin@skorodzabe.me` / `admin1234`. **Na hostingu se lozinka admina odmah mijenja**, jer je ovaj nalog javan u repou.
 
 ---
@@ -393,12 +393,12 @@ Redosljed spajanja u Fazi 2: (1) Almedin A1 (baza), sam u Pull Request-u, i posl
 
 ## 10. Demo na prezentaciji
 
-1. Lazar se prijavi kao „Pekara Centar“ i uživo objavi kesu (može preko „Objavi ponovo“). Na listi ponuda pokaže oznaku rane ponude: prvih 15 minuta tu kesu mogu rezervisati samo vjerni kupci.
+1. Lazar se prijavi kao „Sicilia Bakery“ (`sicilia@skorodzabe.me`) i uživo objavi kesu (može preko „Objavi ponovo“). Na listi ponuda pokaže oznaku rane ponude: prvih 15 minuta tu kesu mogu rezervisati samo vjerni kupci.
 2. QR kod na platnu → neko iz publike rezerviše jednu od kesa koje su već aktivne poslije Import-a i dobije kod.
 3. Jovan pokaže listu: broj slobodnih kesa se smanjio.
 4. Monika pokaže „moja rezervacija“.
 5. Lazar unese kod → „preuzeto“.
-6. Monika pokaže statistiku za biznis „Pekara Centar“: prodato, prihod, procenat preuzimanja, provizija.
+6. Monika pokaže statistiku za biznis „Sicilia Bakery“: prodato, prihod, procenat preuzimanja, provizija.
 7. Jovan se prijavi kao admin i otvori nalog novom lokalu.
 8. Almedin u admin panelu pokaže lokale i procente provizije, klikne „Napravi obračune“ za prošli mjesec, otvori obračun i sačuva ga kao PDF. Zatim pokaže javnu statistiku.
 9. Jovana zatvara: korist za biznise i model zarade (procenat provizije po preuzetoj kesi, mjesečni obračun).
@@ -408,6 +408,8 @@ Rezerva: isti demo sa WAMP-a na Almedinovom laptopu.
 ---
 
 ## 11. Faza 2: nadogradnja (Almedin, Jovan i Monika)
+
+> Napomena: probni podaci su poslije Faze 2 zamijenjeni podacima „platforma koja već radi“ (5 lokala, vidi README). Brojevi u testovima ispod odnose se na raniji, manji skup podataka.
 
 Sve iz sekcija 3 i 4 i dalje važi bez izuzetka. Pravila iz sekcije 5 („Mjesec prodaje“ i „Provizija“) koriste svi zadaci ispod, da brojevi u admin panelu, obračunu i statistici za biznis budu isti.
 
